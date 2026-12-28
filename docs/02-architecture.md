@@ -51,7 +51,7 @@ flowchart TB
 | `found` | 조회한 사실(출처 포함), 경로, 조건에 맞지 않아 뺀 것, 확인하지 못한 저장소(`unknown`) |
 | `answer`, `names` | 답과 답에 든 이름 |
 | `calls`, `tokens` | 모델 호출 수와 토큰 |
-| `failure_stage` | `link`, `retrieve`, `answer` 가운데 멈춘 곳 |
+| `failure_stage` | `link`, `retrieve`, `declined`, `answer` 가운데 멈춘 곳 |
 
 `failure_stage`가 있으면 틀린 문항의 원인을 바로 나눌 수 있습니다. LLM은 질문 하나에 최대 2번 부릅니다. `check`에서 근거에 없는 이름이 나오면 모델의 답을 버리고 조회 결과를 그대로 보여 줍니다.
 
