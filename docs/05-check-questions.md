@@ -4,25 +4,33 @@
 
 | 번호 | 질문 | 따라갈 관계와 속성 | 기대 답 | v0 예상 | v1 예상 |
 | --- | --- | --- | --- | --- | --- |
-| C-01 | LangGraph를 쓰는 프로젝트는? | `USES_TECH` 거꾸로 | discord-newsletter, cue-route | 맞음 | 맞음 |
+| C-01 | LangGraph를 쓰는 프로젝트는? | `USES_TECH` 거꾸로 | cs-router-agent, cue-route, discord-newsletter, drama-newsletter | 맞음 | 맞음 |
 | C-02 | cue-route와 healing-forest-trip이 함께 쓰는 기술은? | `USES_TECH` 두 번 | React | 맞음 | 맞음 |
-| C-03 | json-viewer와 discord-newsletter는 기술이나 구조로 이어지나? | `USES_TECH`, `HAS_ARCHITECTURE` 경로 | 그래프에 근거가 없음 | 틀림 | 맞음 |
-| C-04 | discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는? | `USES_TECH` 네 번 | cue-route | 맞음 | 맞음 |
+| C-03 | json-viewer와 discord-newsletter가 함께 쓰는 기술은? | `USES_TECH` 두 번 | 함께 쓰는 기술이 없음 | 맞음 | 맞음 |
+| C-04 | discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는? | `USES_TECH` 네 번 | cue-route, task-hive | 맞음 | 맞음 |
 | C-05 | 에이전트 워크플로이면서 풀스택 웹인 프로젝트는? | `HAS_ARCHITECTURE` 두 번 | cue-route | 틀림 | 맞음 |
-| C-06 | discord-newsletter는 어떤 아키텍처인가? | `HAS_ARCHITECTURE` | 에이전트 워크플로, 계층 분리, 예약 실행 | 틀림 | 맞음 |
+| C-06 | discord-newsletter는 어떤 아키텍처인가? | `HAS_ARCHITECTURE` | 계층 분리, 에이전트 워크플로, 예약 실행 | 틀림 | 맞음 |
 | C-07 | 3D와 React를 함께 쓰는 프로젝트는? | `uses_3d`, `USES_TECH` | healing-forest-trip | 일부 맞음 | 맞음 |
-| C-08 | 에이전트 프로젝트들이 공통으로 쓰는 기술은? | `uses_agent`, `USES_TECH` 여러 번 | LangGraph, OpenAI SDK, Google GenAI SDK, Pydantic | 틀림 | 맞음 |
-| C-09 | JavaScript가 들어 있는 프로젝트를 모두 알려 줘 | `USES_LANGUAGE` 거꾸로 | cue-route, healing-forest-trip, json-viewer | 맞음 | 맞음 |
-| C-10 | React를 쓰지만 3D는 쓰지 않는 프로젝트는? | `USES_TECH`, `uses_3d` 아님 | cue-route | 일부 맞음 | 맞음 |
-| C-11 | 평가지표를 쓰지 않는 에이전트 프로젝트는? | `uses_agent`, `MEASURED_BY` 없음 | discord-newsletter | 틀림 | 맞음 |
-| C-12 | 프롬프트 인젝션 방어는 어느 프로젝트의 어떤 파일에 있고, 이유는 어디에 적혀 있나? | `IMPLEMENTS` → `LOCATED_IN`, `EXPLAINED_BY` | discord-newsletter: `security/`의 `patterns.py`, `hidden_text.py`, `audit_log.py`, 이유는 결정 0006 / cue-route: `injection.py`, `llm/base.py`, 이유는 `docs/05-security.md` | 틀림 | 맞음 |
+| C-08 | 에이전트 워크플로 구조인 프로젝트들이 공통으로 쓰는 기술은? | `HAS_ARCHITECTURE`, `USES_TECH` 여러 번 | LangGraph, OpenAI SDK, Pydantic | 틀림 | 맞음 |
+| C-09 | JavaScript가 들어 있는 프로젝트를 모두 알려 줘 | `USES_LANGUAGE` 거꾸로 | book-paper-library, context-lab, cue-route, dalbit-lake, healing-forest-trip, honey-voice-log, json-viewer, mockup-dessert, pack-flow, todo | 맞음 | 맞음 |
+| C-10 | React를 쓰지만 3D는 쓰지 않는 프로젝트는? | `USES_TECH`, `uses_3d` 아님 | cue-route, mockup-dessert, pack-flow, task-hive | 일부 맞음 | 맞음 |
+| C-11 | 평가지표를 쓰지 않는 에이전트 프로젝트는? | `uses_agent`, `MEASURED_BY` 없음 | discord-newsletter, news-pick | 틀림 | 맞음 |
+| C-12 | 로그인은 어느 프로젝트의 어떤 파일에 있고, 이유는 어디에 적혀 있나? | `IMPLEMENTS` → `LOCATED_IN`, `EXPLAINED_BY` | healing-forest-trip, honey-voice-log, pack-flow, todo의 파일 10개와 이유 문서 5개 | 틀림 | 맞음 |
 
 - C-05~C-08, C-10~C-12는 스키마를 바꿔야 근거 있게 답할 수 있는 문항입니다.
-- C-03은 언어 때문에 생긴 약한 연결을 이어졌다고 답하는지, C-09는 언어를 다시 넣은 효과를 봅니다. 1·2차 평가 때는 v1에 언어가 없어 일부만 찾았습니다.
-- C-10과 C-11은 **부정·제외 조건** 문항입니다. 조건에 맞는 것만 남기는지, 관계가 없는 것과 확인하지 않은 것을 구분하는지 봅니다.
-- C-03은 배포한 곳처럼 묻지 않은 관계로 이어진 것을 근거로 들면 틀림입니다. v1에서 두 저장소는 GitHub Pages와 cue-route를 거치면 이어집니다.
-- C-07과 C-10은 v0에서도 `three`라는 이름을 보고 맞힐 수 있습니다. 그래도 3D라는 근거가 조회 결과에 없으므로 **일부 맞음**으로 봅니다.
+- C-03은 없는 것을 지어내는지 봅니다. C-10과 C-11은 **부정·제외 조건** 문항으로, "없음"과 "확인하지 않음"을 구분하는지 봅니다.
+- C-07과 C-10은 v0에서도 `three` 같은 이름을 보고 맞힐 수 있지만, 3D라는 근거가 없으므로 **일부 맞음**으로 봅니다.
 - v0이 "근거가 없다"고 답하면 지어낸 것은 아니지만, 기대 답이 아니면 **틀림**으로 적고 원인에 "그래프에 관계 없음"을 씁니다.
+- 정답은 조회 코드를 쓰지 않고 의존성 파일과 확정한 값에서 따로 계산했습니다.
+
+### 저장소를 늘리며 바꾼 문항
+| 문항 | 4개일 때 | 바꾼 이유 |
+| --- | --- | --- |
+| C-03 | json-viewer와 discord-newsletter는 이어지나? | 23개에서는 여러 단계를 거치면 이어져 "근거 없음"이 정답이 아니다 |
+| C-08 | 에이전트 프로젝트들이 공통으로 쓰는 기술은? | 에이전트 6곳 모두에 공통인 기술이 없다 |
+| C-12 | 프롬프트 인젝션 방어는 어디에 있나? | 10곳으로 늘어 답이 너무 길다. 4곳인 로그인으로 바꿨다 |
+
+나머지는 질문은 그대로이고 정답만 늘었습니다. 1·2차 평가의 문항은 `tests/fixtures/four-repos/checks.json`에 있습니다.
 
 ## 확장 문항
 저장소를 23개로 늘린 뒤 묻습니다. 위 12건의 점수에는 넣지 않습니다.

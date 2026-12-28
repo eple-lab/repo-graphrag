@@ -8,7 +8,7 @@
 | 비즈니스 | 저장소를 처음 보는 사람이 어떤 기술과 구조로 만들었는지, 프로젝트가 어떻게 이어지는지 찾는다 |
 | 애플리케이션 | 수집 → 추출 → 그래프 → 에이전트 → 화면 |
 | 데이터 | 저장소 스냅샷, 확인한 저장소별 값, 삼중항 JSON(v0, v1), 확인 문항 JSON |
-| 기술 | Python 3.12, uv, `networkx`, LangGraph, `pyvis`, 배포는 Render([D-0006](decisions/0006-deploy-demo.md)). LLM은 [D-0008](decisions/0008-llm-providers.md) |
+| 기술 | Python 3.12, uv, `networkx`, LangGraph, `vis-network`, 배포는 Render([D-0006](decisions/0006-deploy-demo.md)). LLM은 [D-0008](decisions/0008-llm-providers.md) |
 
 ## 데이터 흐름
 ```mermaid
@@ -87,7 +87,7 @@ repo-graphrag/
 │   ├── evaluation/           # 지표 계산
 │   ├── commands.py           # 맨 위 실행 파일이 부르는 명령
 │   ├── llm/                  # LLM 연결. 약속(Protocol) 뒤에 둠
-│   ├── viz/                  # pyvis 그리기
+│   ├── viz/                  # 그래프 화면에 줄 데이터와 HTML. 그리는 스크립트는 web/static/graph.js
 │   └── web/                  # 서버, 둘러보기 화면(static/), 결과 확인 화면(check.py)
 ├── data/
 │   ├── repos.json            # 허용 목록과 고정 SHA

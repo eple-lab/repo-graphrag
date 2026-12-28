@@ -1,6 +1,8 @@
 # repo-graphrag
 
-GitHub 공개 저장소의 기술과 아키텍처를 지식 그래프로 만들고, 그래프를 조회해 근거와 함께 답하는 에이전트입니다. [eple-lab](https://github.com/eple-lab)의 작업을 처음 보는 사람이 어떤 기술과 구조로 무엇을 만들었는지, 프로젝트가 서로 어떻게 이어지는지 찾도록 돕습니다. 지금은 공개 저장소 4개([discord-newsletter](https://github.com/eple-lab/discord-newsletter), [cue-route](https://github.com/eple-lab/cue-route), [healing-forest-trip](https://github.com/eple-lab/healing-forest-trip), [json-viewer](https://github.com/eple-lab/json-viewer))를 담았습니다.
+GitHub 공개 저장소의 기술과 아키텍처를 지식 그래프로 만들고, 그래프를 조회해 근거와 함께 답하는 에이전트입니다. [eple-lab](https://github.com/eple-lab)의 작업을 처음 보는 사람이 어떤 기술과 구조로 무엇을 만들었는지, 프로젝트가 서로 어떻게 이어지는지 찾도록 돕습니다. fork와 빈 저장소를 뺀 공개 저장소 23개와 구현 사례 79건을 담았습니다.
+
+![사이트의 그래프 화면. 프로젝트 23개가 기술, 아키텍처, 도메인, 외부 서비스, DB로 이어져 있습니다](output/screen_graph.png)
 
 ## 할 수 있는 질문
 
@@ -8,10 +10,10 @@ GitHub 공개 저장소의 기술과 아키텍처를 지식 그래프로 만들�
 
 | 질문 | 그래프로 찾을 수 있는 답 |
 | --- | --- |
-| discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는? | cue-route |
+| discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는? | cue-route, task-hive |
 | 에이전트 워크플로이면서 풀스택 웹인 프로젝트는? | cue-route |
-| 평가지표를 쓰지 않는 에이전트 프로젝트는? | discord-newsletter |
-| 프롬프트 인젝션 방어는 어느 프로젝트의 어떤 파일에 있고, 이유는 어디에 적혀 있나? | discord-newsletter의 `security/` 파일들(이유는 결정 0006), cue-route의 `injection.py`와 `llm/base.py`(이유는 `docs/05-security.md`) |
+| 평가지표를 쓰지 않는 에이전트 프로젝트는? | discord-newsletter, news-pick |
+| 로그인은 어느 프로젝트의 어떤 파일에 있고, 이유는 어디에 적혀 있나? | healing-forest-trip, honey-voice-log, pack-flow, todo의 파일과 보안 문서 |
 
 ## 스키마를 바꾼 이유
 
@@ -27,7 +29,7 @@ v1에는 저장소 안으로 들어가는 **구현 사례 층**도 있어, 기�
 
 ![cue-route의 상세 그래프. 구현 사례 다섯 개가 기능, 파일, 이유 문서로 이어져 있습니다](output/graph_detail_cue-route.png)
 
-움직여 볼 수 있는 HTML은 저장소를 받은 뒤 `output/graph_v1.html`을 브라우저로 열면 됩니다.
+`app.py`를 켜고 `/graph`를 열면 종류별로 켜고 끄며 움직여 볼 수 있습니다.
 
 ## 구조
 
@@ -44,11 +46,11 @@ flowchart TB
 
 LLM은 고르기와 쓰기만 하고, 찾기와 검사는 코드가 합니다. 질문 하나에 LLM은 최대 2번 부릅니다. 답에 근거 없는 이름이 나오면 모델의 답을 버리고 조회 결과를 그대로 보여 줍니다. 그래프를 만들 때는 LLM을 쓰지 않습니다.
 
-Python 3.12, LangGraph, `networkx`, FastAPI, `pyvis`를 씁니다. LLM은 Gemini(기본)와 OpenAI 가운데 고릅니다. OpenAI 연결은 아직 가짜 응답으로만 시험했습니다.
+Python 3.12, LangGraph, `networkx`, FastAPI, `vis-network`, Gradio를 씁니다. LLM은 Gemini(기본)와 OpenAI 가운데 고릅니다. OpenAI 연결은 아직 가짜 응답으로만 시험했습니다.
 
 ## 평가
 
-확인 문항 12건과 없는 저장소를 묻는 1건을 실제 Gemini(`gemini-3.5-flash-lite`)로 바꾸기 전(v0)과 후(v1) 그래프에 돌렸습니다. 언어를 v1에 다시 넣기 전의 결과이며, 저장소를 늘린 뒤 다시 잽니다. 1차에서 v0에 불리한 실수를 찾아 고친 뒤 다시 잰 2차 결과입니다.
+확인 문항 12건과 없는 저장소를 묻는 1건을 실제 Gemini(`gemini-3.5-flash-lite`)로 바꾸기 전(v0)과 후(v1) 그래프에 돌렸습니다. 저장소가 4개이고 언어가 v1에 없던 때의 결과입니다. 23개로 늘린 뒤 다시 잽니다. 1차에서 v0에 불리한 실수를 찾아 고친 뒤 다시 잰 2차 결과입니다.
 
 | 지표 | v0 | v1 |
 | --- | ---: | ---: |
@@ -127,6 +129,7 @@ uv run --env-file .env python evaluate.py --yes
 | 이름 | 하는 일 | 키 |
 | --- | --- | --- |
 | 둘러보기 (`/`) | 프로젝트를 눌러 구현 사례와 파일까지 펼치고, 이름과 별칭으로 찾고, Agent·3D·주요 언어로 거릅니다 | 필요 없음 |
+| 그래프 (`/graph`) | 기술, 아키텍처, 언어 같은 종류를 켜고 끄며 이어진 모습을 봅니다. 프로젝트를 누르면 상세로 갑니다 | 필요 없음 |
 | 질문하기 (`/` 안의 탭) | 새 질문에 답하고 조회한 사실, 원문 링크, 이어진 길을 보여 줍니다. 키는 저장하지 않습니다 | 방문자의 키 |
 | 결과 확인 (`/check`) | 문항마다 v0·v1의 답, 조회한 사실, 부분 그래프를 나란히 봅니다. `CHECK_SCREEN=0`이면 꺼집니다 | 필요 없음 |
 | [tools/](tools/README.md) | 공개 저장소를 모으고 관계를 뽑습니다. LLM 없이 표준 라이브러리만 씁니다 | 필요 없음 |
@@ -155,4 +158,3 @@ uv run --env-file .env python evaluate.py --yes
 - 평가 답의 사람 판정
 - 준비된 질문의 저장된 답
 - 인터넷 배포. 배포 주소는 아직 없습니다
-- 저장소 확장
