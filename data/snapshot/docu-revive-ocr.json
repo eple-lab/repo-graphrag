@@ -1,0 +1,58 @@
+{
+  "repo": "docu-revive-ocr",
+  "url": "https://github.com/eple-lab/docu-revive-ocr",
+  "sha": "02fbcd757289a7928d11333fa067b458ee377781",
+  "languages": {
+    "Jupyter Notebook": 278047,
+    "Python": 42409
+  },
+  "dependencies": [],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [
+      "notebooks/ocr_table_colab.ipynb"
+    ],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": false
+  },
+  "paths": [
+    ".gitignore",
+    "PRD.md",
+    "README.md",
+    "docs/README.md",
+    "docs/TODO.md",
+    "docs/architecture.md",
+    "docs/dataset/census-table.gt.json",
+    "docs/dataset/dataset1.gt.txt",
+    "docs/dataset/dataset2.gt.txt",
+    "docs/decisions/0001-ocr-engine.md",
+    "docs/decisions/0002-browser-ocr.md",
+    "docs/decisions/0003-colab-pipeline-for-assignment.md",
+    "docs/decisions/0004-rule-based-table-restore.md",
+    "docs/decisions/0005-review-csv-format.md",
+    "docs/decisions/0006-strict-number-matching.md",
+    "docs/decisions/0007-cpu-runtime.md",
+    "docs/decisions/0008-commit-and-permissions.md",
+    "docs/decisions/README.md",
+    "docs/ocr-checklist.md",
+    "docs/review.md",
+    "docs/sources.md",
+    "docs/usage.md",
+    "docs/worklog.md",
+    "notebooks/ocr_table_colab.ipynb",
+    "outputs/ocr/census-table/document.md",
+    "outputs/ocr/census-table/manifest.json",
+    "outputs/ocr/census-table/raw_ocr.json",
+    "outputs/ocr/census-table/restored_table.json",
+    "outputs/ocr/census-table/review.csv",
+    "outputs/ocr/census-table/review_draft.csv",
+    "outputs/ocr/census-table/table.csv",
+    "pipeline/__init__.py",
+    "pipeline/ocr_table.py",
+    "pipeline/rebuild.py",
+    "tests/test_ocr_table.py"
+  ],
+  "problems": []
+}

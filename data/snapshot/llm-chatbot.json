@@ -1,0 +1,49 @@
+{
+  "repo": "llm-chatbot",
+  "url": "https://github.com/eple-lab/llm-chatbot",
+  "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7",
+  "languages": {
+    "Python": 45966,
+    "HTML": 14388,
+    "Shell": 1482
+  },
+  "dependencies": [],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": false
+  },
+  "paths": [
+    ".env.example",
+    ".githooks/allow-patterns",
+    ".githooks/pre-commit",
+    ".gitignore",
+    "README.md",
+    "config.py",
+    "docs/API.md",
+    "docs/ARCHITECTURE.md",
+    "docs/CHANGELOG.md",
+    "docs/DEPLOYMENT.md",
+    "docs/PRD.md",
+    "docs/ROADMAP.md",
+    "docs/TESTING.md",
+    "inspect_chat_schema.py",
+    "inspect_spec.py",
+    "server.py",
+    "static/index.html",
+    "test_api.py",
+    "test_e2e.py",
+    "test_e2e_quality.py",
+    "test_filter.py",
+    "test_limits.py",
+    "test_rag.py",
+    "test_rag_classify.py",
+    "test_rag_off.py",
+    "test_thinking.py",
+    "test_weather.py"
+  ],
+  "problems": []
+}

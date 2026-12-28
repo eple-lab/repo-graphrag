@@ -6,8 +6,8 @@
     "카드 이미지 만들기",
     "예약 실행",
     "문장 분류 라우터",
-    "분류 성능 평가",
-    "저장된 결과로 공개 데모",
+    "LLM 성능 평가",
+    "서버 없는 공개 데모",
     "실시간 멀티플레이",
     "로그인",
     "클라우드 DB 연결",
@@ -15,7 +15,36 @@
     "3D 공간 걷기",
     "큰 데이터 트리 보기",
     "화면 안 검색",
-    "JSON 읽기와 오류 위치"
+    "JSON 읽기와 오류 위치",
+    "영상에서 3D 복원",
+    "3D 파일 줄이기",
+    "3D 장면 웹 뷰어",
+    "하이브리드 검색",
+    "답변 거절 단계",
+    "에이전트가 읽은 파일 판정",
+    "에이전트 도구 제한",
+    "개인정보 가리기",
+    "LLM 도구 호출",
+    "3D 두 시점 동시 화면",
+    "효과음 합성",
+    "표 구조 복원",
+    "원본 대조 기록",
+    "점수와 라벨 선별",
+    "로컬 전용 글쓰기 화면",
+    "포즈 조건 이미지 생성",
+    "저메모리 모델 실행",
+    "음성 받아쓰기",
+    "모호하면 되묻기",
+    "LLM 응답 스트리밍",
+    "웹 검색 근거 답변",
+    "다룬 뉴스 중복 제외",
+    "AI 실행 전 사람 확인",
+    "DB 함수로 정합성 지키기",
+    "규칙 기반 게임 AI",
+    "QR 코드 이미지 내려받기",
+    "사용자 주소 검사(SSRF 방어)",
+    "웹캠 손 동작 인식",
+    "동작 타격 판정"
   ],
   "implementations": [
     {
@@ -132,7 +161,7 @@
     },
     {
       "repo": "cue-route",
-      "feature": "분류 성능 평가",
+      "feature": "LLM 성능 평가",
       "summary": "정확도, macro F1, 혼동 행렬을 라이브러리 없이 계산하고, 최종 확인용 문항은 한 번만 연다",
       "limit": "1차 평가셋이 48건으로 작다",
       "files": [
@@ -147,7 +176,7 @@
     },
     {
       "repo": "cue-route",
-      "feature": "저장된 결과로 공개 데모",
+      "feature": "서버 없는 공개 데모",
       "summary": "실제 모델로 돌린 결과를 저장해 키와 서버 없이 GitHub Pages에 보여 준다",
       "limit": "방문자가 새 입력을 넣을 수 없다",
       "files": [
@@ -264,6 +293,858 @@
       ],
       "docs": [
         "docs/PRD.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "3d-viewer",
+      "feature": "영상에서 3D 복원",
+      "summary": "16초 영상에서 24장을 뽑아 MapAnything으로 점과 카메라를 복원하고, 점마다 가우시안 알갱이를 만든다",
+      "limit": "카메라가 앞쪽만 지나가 물체 뒷면과 밑면은 비어 있다",
+      "files": [
+        "notebook/room3d.ipynb"
+      ],
+      "docs": [
+        "docs/ARCHITECTURE.md",
+        "docs/LIMITATIONS.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "3d-viewer",
+      "feature": "3D 파일 줄이기",
+      "summary": "splat-transform으로 .ply(237.8MB)를 .sog(17.5MB)로 줄여 GitHub 파일 한도 안에 올린다",
+      "limit": "각도별 색이 없어 시점을 돌려도 반사가 변하지 않는다",
+      "files": [
+        "notebook/room3d.ipynb"
+      ],
+      "docs": [
+        "docs/MEASUREMENTS.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "3d-viewer",
+      "feature": "3D 장면 웹 뷰어",
+      "summary": "three.js와 Spark로 .sog를 브라우저에서 돌려 보고, 불러오기 단계마다 성공·실패를 화면에 표시한다",
+      "limit": "안드로이드 Chrome에서는 로딩 뒤 물체가 보이지 않았다",
+      "files": [
+        "index.html"
+      ],
+      "docs": [
+        "README.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "book-paper-library",
+      "feature": "하이브리드 검색",
+      "summary": "브라우저에서 임베딩한 코사인 점수와 BM25를 가중합해 근거 3개를 고른다. 임베딩이 안 되면 BM25만 쓴다",
+      "limit": "첫 질문 때 임베딩 모델 약 200MB를 내려받는다",
+      "files": [
+        "src/search/hybrid.ts",
+        "src/search/bm25.ts",
+        "src/embedding/browser.ts"
+      ],
+      "docs": [
+        "docs/03-architecture.md",
+        "docs/02-decisions.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "book-paper-library",
+      "feature": "답변 거절 단계",
+      "summary": "인젝션·위기 표현·정보 요청·근거 약함·모델 거절을 순서대로 걸러 추천 없이 안내한다",
+      "limit": "거절 기준 점수는 질문 57개에 맞춘 값이라 자료가 늘면 다시 재야 한다",
+      "files": [
+        "src/refusal/layers.ts",
+        "src/refusal/config.ts"
+      ],
+      "docs": [
+        "docs/03-architecture.md",
+        "docs/02-decisions.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "book-paper-library",
+      "feature": "LLM 결과 검수",
+      "summary": "답변마다 모델에게 근거성과 답변 유형만 묻고, 거절이 맞았는지는 코드가 계산해 배지로 보인다",
+      "limit": "답을 만든 모델이 스스로 판정해 관대하거나 거칠 수 있다",
+      "files": [
+        "src/judge/judge.ts"
+      ],
+      "docs": [
+        "docs/08-judge-comparison.md",
+        "docs/03-architecture.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "book-paper-library",
+      "feature": "LLM 제공자 바꾸기",
+      "summary": "화면에서 Ollama·vLLM·Gemini 가운데 하나를 골라 같은 어댑터 모양으로 부른다",
+      "limit": "사용자가 엔진을 직접 띄우거나 API 키를 넣어야 질문할 수 있다",
+      "files": [
+        "src/engines/index.ts",
+        "src/engines/types.ts"
+      ],
+      "docs": [
+        "docs/09-engine-setup.md",
+        "docs/02-decisions.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "book-paper-library",
+      "feature": "프롬프트 인젝션 방어",
+      "summary": "질문에서 지시문 패턴을 찾으면 LLM 호출 없이 거절하고, 자료는 external_content 태그로 감싼다",
+      "limit": "정해 둔 표현 패턴으로 찾으므로 새로운 표현은 놓칠 수 있다",
+      "files": [
+        "src/rag/prompt.ts",
+        "src/refusal/layers.ts"
+      ],
+      "docs": [
+        "docs/04-security.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "context-lab",
+      "feature": "에이전트가 읽은 파일 판정",
+      "summary": "claude -p의 stream-json 출력에서 Read 호출을 뽑아 규칙 파일을 읽었는지 O/X로 판정한다",
+      "limit": "Read 호출만 본다. 비교 화면은 아직 없다",
+      "files": [
+        "lab/core.mjs",
+        "lab/server.mjs"
+      ],
+      "docs": [
+        "docs/decisions.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "context-lab",
+      "feature": "에이전트 도구 제한",
+      "summary": "CLI를 --tools와 --allowedTools로 Read·Glob·Grep만 쓰게 하고 --strict-mcp-config로 커넥터 도구를 뺀다",
+      "limit": null,
+      "files": [
+        "lab/server.mjs"
+      ],
+      "docs": [
+        "docs/decisions.md",
+        "docs/handoff-lab.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "context-lab",
+      "feature": "개인정보 가리기",
+      "summary": "CLI 원문을 화면에 보내기 전에 홈·루트 경로, 사용자 이름, 이메일, 커넥터 이름을 가린다",
+      "limit": "대문자 사용자 이름, 정션 루트의 실제 경로 등 일부 경우는 테스트가 없다",
+      "files": [
+        "lab/core.mjs",
+        "lab/server.mjs"
+      ],
+      "docs": [
+        "docs/decisions.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "context-lab",
+      "feature": "프롬프트 인젝션 방어",
+      "summary": "요청문에서 HTML 주석, 0폭 문자, 숨김 스타일, 지시문 패턴을 찾아 경고를 함께 돌려준다",
+      "limit": "경고만 하고 실행을 막지 않는다",
+      "files": [
+        "lab/core.mjs",
+        "lab/server.mjs"
+      ],
+      "docs": [
+        "docs/prd.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "cs-router-agent",
+      "feature": "문장 분류 라우터",
+      "summary": "규칙, LLM, Decisions API 라우터를 같은 모양(route, confidence, reason)으로 만들어 바꿔 끼운다",
+      "limit": "확신도만으로는 오답을 다 거르지 못한다",
+      "files": [
+        "src/cs_router/routers.py",
+        "src/cs_router/factory.py"
+      ],
+      "docs": [
+        "docs/decisions/0003-router-choice.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "cs-router-agent",
+      "feature": "LLM 성능 평가",
+      "summary": "macro F1과 혼동 행렬을 계산하고, 실패한 건이 있으면 점수를 내지 않는다. 기준을 먼저 정하고 새 문의로 채점한다",
+      "limit": "문의 수가 적어 한두 건 차이는 의미가 없다",
+      "files": [
+        "src/cs_router/evaluation.py",
+        "scripts/evaluate.py"
+      ],
+      "docs": [
+        "docs/06-evaluation.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "cs-router-agent",
+      "feature": "LLM 결과 검수",
+      "summary": "답변의 근거 없는 숫자, 할 수 없는 약속, 빠진 반품 비용을 코드로 보고 한 번 다시 쓰게 한 뒤 남으면 막거나 고친다",
+      "limit": "숫자가 자료에 있는지만 보며, 뜻이 틀린 사용은 막지 못한다",
+      "files": [
+        "src/cs_router/lookup_answer.py",
+        "src/cs_router/fees.py"
+      ],
+      "docs": [
+        "docs/decisions/0009-no-promises.md",
+        "docs/decisions/0017-fees-in-code.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "cs-router-agent",
+      "feature": "LLM 도구 호출",
+      "summary": "모델이 읽기 전용 조회 도구를 최대 3번 고르고, 코드가 주문 권한을 확인해 금액과 기간을 계산한다",
+      "limit": "본인 확인이 없어 명령줄로 준 주문번호를 고객의 주문으로 믿는다",
+      "files": [
+        "src/cs_router/admin.py",
+        "src/cs_router/lookup_answer.py"
+      ],
+      "docs": [
+        "docs/decisions/0008-lookup-tools.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "cs-router-agent",
+      "feature": "프롬프트 인젝션 방어",
+      "summary": "문의를 구분 표시로 감싸고 꺾쇠를 바꾸며, 문의와 도구 결과는 자료라고 지시문에 적는다",
+      "limit": "실제 모델로 숨은 지시를 시험한 평가는 없다",
+      "files": [
+        "src/cs_router/routers.py"
+      ],
+      "docs": [
+        "docs/07-security.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "dalbit-lake",
+      "feature": "3D 공간 걷기",
+      "summary": "요정 1인칭 시점으로 키보드·터치로 3D 숲을 날고, 나무에 부딪히면 튕겨 나간다",
+      "limit": null,
+      "files": [
+        "fireflies/script.js"
+      ],
+      "docs": [
+        "docs/fireflies-prd.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "dalbit-lake",
+      "feature": "3D 두 시점 동시 화면",
+      "summary": "1인칭 화면 오른쪽 위에, 요정을 따라가는 3인칭 작은 창을 함께 그린다",
+      "limit": null,
+      "files": [
+        "fireflies/script.js"
+      ],
+      "docs": [
+        "fireflies/README.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "dalbit-lake",
+      "feature": "효과음 합성",
+      "summary": "소리 파일 없이 Web Audio 발진기로 부딪힘·담기·성공 소리를 만든다",
+      "limit": null,
+      "files": [
+        "fireflies/script.js"
+      ],
+      "docs": [],
+      "first_choice": null
+    },
+    {
+      "repo": "docu-revive-ocr",
+      "feature": "표 구조 복원",
+      "summary": "OCR 글자 상자의 좌표 규칙으로 헤더·본문 행·열·각주를 나눠 CSV와 Markdown으로 만든다",
+      "limit": "표 한 장으로만 확인했고, 열 제목이 여러 단인 표는 확인하지 않았다",
+      "files": [
+        "pipeline/ocr_table.py",
+        "notebooks/ocr_table_colab.ipynb"
+      ],
+      "docs": [
+        "docs/decisions/0004-rule-based-table-restore.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "docu-revive-ocr",
+      "feature": "원본 대조 기록",
+      "summary": "칸마다 OCR 값, 최종 값, 상태, 잘라낸 원본 이미지를 남기고 숫자가 한 자리라도 다르면 일치로 보지 않는다",
+      "limit": "자동 비교 기준인 정답 초안은 Claude가 만든 것이라 사람 대조가 필요하다",
+      "files": [
+        "pipeline/ocr_table.py",
+        "pipeline/rebuild.py"
+      ],
+      "docs": [
+        "docs/decisions/0005-review-csv-format.md",
+        "docs/decisions/0006-strict-number-matching.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "drama-newsletter",
+      "feature": "프롬프트 인젝션 방어",
+      "summary": "discord-newsletter 방식 그대로, 숨김 텍스트·지시문 패턴이 나온 기사를 빼고 로그를 남긴다. 방어 지시문과 구분 표시도 쓴다",
+      "limit": "정해 둔 표현으로 찾으므로 새로운 표현은 놓칠 수 있다",
+      "files": [
+        "src/newsletter/security/patterns.py",
+        "src/newsletter/security/hidden_text.py",
+        "src/newsletter/security/audit_log.py"
+      ],
+      "docs": [
+        "docs/decisions/0006-prompt-injection-defense.md",
+        "docs/04-security.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "drama-newsletter",
+      "feature": "LLM 제공자 바꾸기",
+      "summary": "discord-newsletter와 같이 환경변수로 Claude CLI, Claude API, Gemini, OpenAI 중 하나를 고르고 키가 없으면 바로 실패한다",
+      "limit": "실패해도 다른 제공자로 저절로 넘어가지 않는다",
+      "files": [
+        "src/newsletter/llm/factory.py",
+        "src/newsletter/llm/base.py"
+      ],
+      "docs": [
+        "docs/decisions/0003-llm-providers.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "drama-newsletter",
+      "feature": "LLM 결과 검수",
+      "summary": "수치·이름·근거 문장을 코드로 대조하고 다른 호출로 뜻도 대조한다. 불합격은 이유를 붙여 2회까지 다시 쓰고 넘으면 건너뛴다",
+      "limit": "검출률은 지어낸 기사 10건으로만 쟀다",
+      "files": [
+        "src/newsletter/nodes/verify.py",
+        "src/newsletter/nodes/fact_check.py",
+        "src/newsletter/graph/builder.py"
+      ],
+      "docs": [
+        "docs/decisions/0016-verify-facts-and-rewrite.md",
+        "eval/README.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "drama-newsletter",
+      "feature": "점수와 라벨 선별",
+      "summary": "LLM이 기사마다 0~10점을 주고 코드가 확정·수치 가산, 미확정 감점, 중복 탈락을 적용한다. 탈락 이유도 남긴다",
+      "limit": "가산·감점과 하한 점수는 아직 가정값이다",
+      "files": [
+        "src/newsletter/nodes/select.py",
+        "src/newsletter/prompts/select.py"
+      ],
+      "docs": [
+        "docs/decisions/0015-selection-by-score-and-label.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "drama-newsletter",
+      "feature": "카드 이미지 만들기",
+      "summary": "HTML 카드에 확정·수치·보도 라벨 칩을 달아 Chrome 헤드리스로 1080×1350 PNG를 찍는다",
+      "limit": "Chrome이 설치돼 있어야 한다",
+      "files": [
+        "src/newsletter/cards/renderer.py",
+        "src/newsletter/cards/template.py",
+        "src/newsletter/nodes/card_edit.py"
+      ],
+      "docs": [
+        "docs/decisions/0011-card-news.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "eple-lab.github.io",
+      "feature": "로컬 전용 글쓰기 화면",
+      "summary": "로컬 미리보기에서만 보이는 화면에서 폴더와 틀을 고르면 GitHub 새 파일 화면이 본문 뼈대와 함께 열린다",
+      "limit": "운영 빌드에는 빠지며, 글은 GitHub에서 커밋해야 배포된다",
+      "files": [
+        "layouts/write.html",
+        "hugo.toml"
+      ],
+      "docs": [],
+      "first_choice": null
+    },
+    {
+      "repo": "flux-pose-controller",
+      "feature": "포즈 조건 이미지 생성",
+      "summary": "DWPose로 뽑은 뼈대 이미지와 인물 사진을 FLUX.2-klein의 참조 2장으로 넣어 그 자세의 이미지를 만든다",
+      "limit": "뼈대 추출이 틀리면 결과도 틀리고, ControlNet이 아니라 자세를 강제하지 못한다",
+      "files": [
+        "pose_tool.ipynb"
+      ],
+      "docs": [
+        "docs/decisions/0001-참조이미지-2장-방식-A안.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "flux-pose-controller",
+      "feature": "저메모리 모델 실행",
+      "summary": "무료 T4에서 돌도록 GGUF Q4 모델을 쓰고 출력 0.4MP, 참조 0.25MP로 줄인다",
+      "limit": "Q4 텍스트 인코더의 품질 손실은 bf16과 비교하지 않았다",
+      "files": [
+        "pose_tool.ipynb"
+      ],
+      "docs": [
+        "docs/decisions/0002-GGUF-Q4-텍스트인코더.md",
+        "docs/decisions/0003-출력-0.4MP-참조-0.25MP.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "honey-voice-log",
+      "feature": "음성 받아쓰기",
+      "summary": "faster-whisper small을 CPU에서 돌려 녹음을 디스크에 쓰지 않고 조각별 시각과 함께 글로 바꾼다",
+      "limit": "CER 1.4%는 합성 음성 한 건으로만 쟀고 실제 녹음은 재지 않았다",
+      "files": [
+        "app/stt.py"
+      ],
+      "docs": [
+        "docs/MODELS.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "honey-voice-log",
+      "feature": "모호하면 되묻기",
+      "summary": "정리한 네 칸에 빈 칸이 있으면 질문 하나를 만들어 읽어 주고, 답을 받아 최대 3번 다시 정리한다",
+      "limit": "소형 모델이 말하지 않은 할 일을 지어낸 적이 있다",
+      "files": [
+        "app/llm.py",
+        "app/main.py",
+        "static/app.js"
+      ],
+      "docs": [
+        "docs/PRD.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "honey-voice-log",
+      "feature": "로그인",
+      "summary": "Google OpenID Connect로 drive.file 권한만 받고, 사용자 ID는 HMAC, 접근 토큰은 암호화해 저장한다",
+      "limit": "갱신 토큰을 받지 않아 1시간 뒤 다시 로그인해야 한다",
+      "files": [
+        "app/main.py",
+        "app/store.py"
+      ],
+      "docs": [
+        "docs/SECURITY.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "honey-voice-log",
+      "feature": "프롬프트 인젝션 방어",
+      "summary": "받아쓴 글을 구분 표시로 감싸고 가짜 닫는 태그를 지운다. 도구 없이 JSON 스키마로만 답하게 한다",
+      "limit": "시험에서 지시문은 새지 않았지만 칸을 엉뚱하게 채웠다",
+      "files": [
+        "app/llm.py"
+      ],
+      "docs": [
+        "docs/SECURITY.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "honey-voice-log",
+      "feature": "입력 정화와 요청 제한",
+      "summary": "사용자 정의 헤더와 Origin으로 CSRF를 막고, 녹음 형식·크기와 글 길이, IP별 시간당 요청 수를 제한한다",
+      "limit": "제한 기록이 서버 메모리에 있어 재시작하면 초기화된다",
+      "files": [
+        "app/security.py",
+        "app/main.py"
+      ],
+      "docs": [
+        "docs/SECURITY.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "llm-chatbot",
+      "feature": "LLM 응답 스트리밍",
+      "summary": "FastAPI가 vLLM의 SSE를 읽어 생각 과정·답변·오류 이벤트로 바꿔 브라우저에 흘려보낸다",
+      "limit": "응답 중단 버튼이 없어 끝날 때까지 기다려야 한다",
+      "files": [
+        "server.py",
+        "static/index.html"
+      ],
+      "docs": [
+        "docs/ARCHITECTURE.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "llm-chatbot",
+      "feature": "웹 검색 근거 답변",
+      "summary": "키워드나 LLM 분류로 검색이 필요할 때만 DuckDuckGo(날씨는 wttr.in) 결과를 시스템 프롬프트에 합친다",
+      "limit": "검색 결과를 방어 지시문이나 구분 표시 없이 시스템 프롬프트에 넣는다",
+      "files": [
+        "server.py",
+        "config.py"
+      ],
+      "docs": [
+        "docs/CHANGELOG.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "llm-chatbot",
+      "feature": "LLM 결과 검수",
+      "summary": "허용하지 않은 외국 문자를 지우고, 그 비중이 10% 이상이면 한 번 다시 생성한다",
+      "limit": "문자 종류만 보고 답의 내용이 맞는지는 보지 않는다",
+      "files": [
+        "server.py",
+        "config.py"
+      ],
+      "docs": [
+        "docs/DEPLOYMENT.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "llm-chatbot",
+      "feature": "입력 정화와 요청 제한",
+      "summary": "메시지 역할·개수·길이와 모델 이름을 검사하고 IP별로 60초에 20번까지만 받는다",
+      "limit": "X-Forwarded-For의 첫 값을 믿어 요청 제한을 피할 수 있다",
+      "files": [
+        "server.py",
+        "config.py"
+      ],
+      "docs": [
+        "docs/CHANGELOG.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "mockup-dessert",
+      "feature": "서버 없는 공개 데모",
+      "summary": "Pages 빌드 때 API 라우트를 빼고 정적 파일로 만들며, 등록·수정·삭제 버튼을 숨긴다",
+      "limit": "배포본은 보기 전용이고 상품 데이터는 빌드 시점 내용이다",
+      "files": [
+        ".github/workflows/deploy-pages.yml",
+        "next.config.ts",
+        "src/lib/site.ts"
+      ],
+      "docs": [
+        "README.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "news-pick",
+      "feature": "다룬 뉴스 중복 제외",
+      "summary": "다룬 이슈를 history.md 표에 쌓고, 최근 14일 안에 다룬 이슈는 다시 고르지 않게 스킬에 적었다",
+      "limit": "지시문으로만 하고 코드로 검사하지 않는다",
+      "files": [
+        ".claude/skills/news-package/SKILL.md",
+        "data/history.md"
+      ],
+      "docs": [],
+      "first_choice": null
+    },
+    {
+      "repo": "news-pick",
+      "feature": "프롬프트 인젝션 방어",
+      "summary": "기사 본문은 데이터일 뿐 지시가 아니며, 지시처럼 보이는 문구가 있으면 알리라고 CLAUDE.md에 적었다",
+      "limit": "지시문만 있고 코드 탐지나 테스트가 없다",
+      "files": [
+        "CLAUDE.md"
+      ],
+      "docs": [],
+      "first_choice": null
+    },
+    {
+      "repo": "pack-flow",
+      "feature": "AI 실행 전 사람 확인",
+      "summary": "LLM은 액션 제안과 발주 문안만 만들고, 사람이 확인하면 서버가 처음부터 다시 검사한 뒤 실행한다",
+      "limit": "발주 확정은 줄 사이 트랜잭션이 없어 중간 줄이 거부되면 앞 줄은 저장돼 있다",
+      "files": [
+        "src/lib/agent/actions.ts",
+        "src/lib/agent/draft-po.ts"
+      ],
+      "docs": [
+        "docs/records/ai-limits.md",
+        "docs/05-security.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "pack-flow",
+      "feature": "프롬프트 인젝션 방어",
+      "summary": "사용자 메시지·품목명을 자료 구역에 넣고, LLM 답은 허용 액션 JSON만 받아 서버가 다시 검사한다",
+      "limit": "작은 모델은 지시를 덜 따라 프롬프트만으로는 막지 못하고 서버 검사에 기댄다",
+      "files": [
+        "src/lib/agent/prompts/chat.ts",
+        "src/lib/agent/actions.ts"
+      ],
+      "docs": [
+        "docs/05-security.md",
+        "docs/records/ai-limits.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "pack-flow",
+      "feature": "LLM 제공자 바꾸기",
+      "summary": "환경변수로 Gemini·Ollama·가짜 응답 가운데 하나를 고른다. 시간 제한과 하루 호출 상한을 한 곳에서 건다",
+      "limit": "503·429가 나도 재시도하지 않아 사용자가 다시 눌러야 한다",
+      "files": [
+        "src/lib/llm.ts"
+      ],
+      "docs": [
+        "docs/02-decisions.md",
+        "docs/records/skygaul-llm-poc.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "pack-flow",
+      "feature": "DB 함수로 정합성 지키기",
+      "summary": "입고·출고·취소를 Postgres 함수 한 트랜잭션으로 처리해 재고와 이력이 함께 바뀐다",
+      "limit": "같은 재고에 동시에 들어오는 출고는 아직 시험하지 않았다",
+      "files": [
+        "supabase/migrations/20261123120000_inventory.sql",
+        "supabase/migrations/20261123130000_inventory_cancel.sql",
+        "src/lib/inventory.ts"
+      ],
+      "docs": [
+        "docs/01-enterprise-architecture.md",
+        "docs/03-data-model.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "pack-flow",
+      "feature": "로그인",
+      "summary": "Supabase Auth 세션 쿠키로 로그인하고, 행 단위 보안(RLS)으로 자기 데이터만 다루게 한다",
+      "limit": "역할별 권한과 감사 로그는 없다",
+      "files": [
+        "src/proxy.ts",
+        "src/lib/supabase/server.ts",
+        "supabase/migrations/20261120100400_rls.sql"
+      ],
+      "docs": [
+        "docs/05-security.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "pair-programming",
+      "feature": "규칙 기반 게임 AI",
+      "summary": "AI 지렁이가 앞의 충돌을 먼저 피하고, 없으면 점수 대비 거리가 좋은 먹이를 찾아간다",
+      "limit": null,
+      "files": [
+        "index.html"
+      ],
+      "docs": [],
+      "first_choice": null
+    },
+    {
+      "repo": "qrcode-generator",
+      "feature": "QR 코드 이미지 내려받기",
+      "summary": "입력하는 즉시 QR을 SVG로 그리고 PNG·SVG로 내려받는다. 용량 초과는 미리 거르고 색 대비가 낮으면 경고한다",
+      "limit": "PNG는 모듈마다 정수 픽셀을 써서 실제 크기가 고른 값과 조금 다를 수 있다",
+      "files": [
+        "index.html"
+      ],
+      "docs": [],
+      "first_choice": null
+    },
+    {
+      "repo": "task-hive",
+      "feature": "프롬프트 인젝션 방어",
+      "summary": "외부 글을 구분 태그로 감싸고 가짜 태그를 지운다. LLM은 제안 JSON만 내고 서버가 소유와 형식을 확인한다",
+      "limit": null,
+      "files": [
+        "app/security/sanitize.py",
+        "app/prompts/extract.py",
+        "app/services/extraction.py"
+      ],
+      "docs": [
+        "docs/05-security.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "task-hive",
+      "feature": "LLM 결과 검수",
+      "summary": "추출 JSON의 형식·길이·날짜·중복·소유를 코드로 확인해 통과한 것만 후보로 보이고, 사용자가 담아야 등록된다",
+      "limit": "뜻이 맞는지는 코드로 확인하지 않는다. 배포 앱 흐름 측정에서 재현율 0.68로 기준 0.80에 못 미쳤다",
+      "files": [
+        "app/services/extraction.py"
+      ],
+      "docs": [
+        "docs/02-decisions.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "task-hive",
+      "feature": "사용자 주소 검사(SSRF 방어)",
+      "summary": "사용자가 넣은 LLM 주소를 https·허용 도메인·공인 IP인지 요청할 때마다 검사하고 리다이렉트를 따라가지 않는다",
+      "limit": "운영에서는 ngrok 무료 도메인만 받는다",
+      "files": [
+        "app/security/url_guard.py",
+        "app/services/upstream.py"
+      ],
+      "docs": [
+        "docs/05-security.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "task-hive",
+      "feature": "입력 정화와 요청 제한",
+      "summary": "IP별 1분 요청 횟수, 요청 크기, CSRF 헤더와 Origin을 미들웨어에서 검사하고 보안 헤더를 붙인다",
+      "limit": "횟수 기록이 서버 메모리에 있어 재시작하면 초기화된다",
+      "files": [
+        "app/security/middleware.py",
+        "app/security/rate_limit.py",
+        "app/security/sanitize.py"
+      ],
+      "docs": [
+        "docs/05-security.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "task-hive",
+      "feature": "LLM 성능 평가",
+      "summary": "정답을 미리 적은 가상 대화 20건으로 재현율·지어낸 수·날짜 정확도를 재고 결과 파일을 덮어쓰지 않고 남긴다",
+      "limit": "자료가 가상 대화 20건이고, 손 입력보다 빠른지는 아직 재지 못했다",
+      "files": [
+        "eval/run_eval.py",
+        "eval/samples/dialogs.jsonl"
+      ],
+      "docs": [
+        "docs/poc/poc-01-llm-summary.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "todo",
+      "feature": "로그인",
+      "summary": "서버를 거쳐 Supabase Auth로 가입·로그인하고, 토큰은 httpOnly 쿠키에 두며 RLS로 내 할 일만 보인다",
+      "limit": "소셜 로그인과 비밀번호 재설정 화면은 없고, SQLite 모드에는 로그인이 없다",
+      "files": [
+        "server.js",
+        "supabase.js",
+        "db/supabase/01_schema.sql"
+      ],
+      "docs": [
+        "docs/security.md",
+        "docs/decisions.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "todo",
+      "feature": "클라우드 DB 연결",
+      "summary": "db.js가 .env를 보고 Supabase와 SQLite 중 하나를 고른다. 두 쪽의 함수 모양을 맞췄다",
+      "limit": "두 모드의 데이터는 서로 옮겨지지 않는다",
+      "files": [
+        "db.js",
+        "db/supabase.js",
+        "db/sqlite.js"
+      ],
+      "docs": [
+        "docs/architecture.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "todo",
+      "feature": "서버 없는 공개 데모",
+      "summary": "GitHub Pages에서는 브라우저 안의 가짜 백엔드가 같은 주소와 규칙으로 응답한다",
+      "limit": "데이터가 저장되지 않고, 규칙을 서버와 데모 두 곳에서 고쳐야 한다",
+      "files": [
+        "public/demo-api.js",
+        ".github/workflows/pages.yml"
+      ],
+      "docs": [
+        "docs/deployment.md",
+        "docs/decisions.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "todo",
+      "feature": "입력 정화와 요청 제한",
+      "summary": "서버가 제목·날짜·이메일을 다시 검사하고 본문 10KB로 제한한다. 화면은 textContent로만 글을 넣는다",
+      "limit": "로그인 시도 횟수 제한은 직접 만들지 않고 Supabase Auth 기본 제한을 따른다",
+      "files": [
+        "server.js",
+        "public/app.js"
+      ],
+      "docs": [
+        "docs/security.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "yolo-beat",
+      "feature": "웹캠 손 동작 인식",
+      "summary": "YOLO Pose로 팔꿈치와 손목을 찾고 아래팔을 0.7배 연장해 손끝 위치를 추정한다",
+      "limit": "2D 자세라 깊이를 몰라, 손이 카메라 쪽을 향하면 손끝을 못 잡는다",
+      "files": [
+        "src/yolo_beat/pose_preview.py",
+        "src/yolo_beat/hands.py"
+      ],
+      "docs": [
+        "docs/02-architecture.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "yolo-beat",
+      "feature": "동작 타격 판정",
+      "summary": "손끝이 패드에 들어오거나 안에서 빠르게 내려치면 타격으로 보고, 경계 여유와 쿨다운으로 중복을 막는다",
+      "limit": "거리에 따라 맞는 감도가 달라 한 값으로 가까이와 멀리를 다 맞추기 어렵다",
+      "files": [
+        "src/yolo_beat/zones.py"
+      ],
+      "docs": [
+        "docs/02-architecture.md",
+        "docs/07-decisions.md"
+      ],
+      "first_choice": null
+    },
+    {
+      "repo": "yolo-beat",
+      "feature": "효과음 합성",
+      "summary": "샘플 파일 없이 numpy로 드럼 소리 6개를 만들어 pygame으로 겹쳐 재생한다",
+      "limit": "치는 세기에 따라 음량이 달라지지 않는다",
+      "files": [
+        "src/yolo_beat/sounds.py"
+      ],
+      "docs": [
+        "docs/02-architecture.md"
       ],
       "first_choice": null
     }

@@ -1,9 +1,97 @@
 {
   "owner": "eple-lab",
   "repos": [
-    {"name": "discord-newsletter", "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"},
-    {"name": "cue-route", "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"},
-    {"name": "healing-forest-trip", "sha": "979949338cb53f3ea90f626222532269cd93be3a"},
-    {"name": "json-viewer", "sha": "84b20c16a5809031be783dcc358438e9fde85692"}
+    {
+      "name": "discord-newsletter",
+      "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+    },
+    {
+      "name": "cue-route",
+      "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+    },
+    {
+      "name": "healing-forest-trip",
+      "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+    },
+    {
+      "name": "json-viewer",
+      "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+    },
+    {
+      "name": "3d-viewer",
+      "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
+    },
+    {
+      "name": "book-paper-library",
+      "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+    },
+    {
+      "name": "context-lab",
+      "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+    },
+    {
+      "name": "cs-router-agent",
+      "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+    },
+    {
+      "name": "dalbit-lake",
+      "sha": "5ee9d8d6a94b1a4dadf9b3436255500edb524a8a"
+    },
+    {
+      "name": "docu-revive-ocr",
+      "sha": "02fbcd757289a7928d11333fa067b458ee377781"
+    },
+    {
+      "name": "drama-newsletter",
+      "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+    },
+    {
+      "name": "eple-lab.github.io",
+      "sha": "f7ed512fa499e0ccd9ad7ea463598cf6b1fb93aa"
+    },
+    {
+      "name": "flux-pose-controller",
+      "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+    },
+    {
+      "name": "honey-voice-log",
+      "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+    },
+    {
+      "name": "llm-chatbot",
+      "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+    },
+    {
+      "name": "mockup-dessert",
+      "sha": "e6c1cd30537f87cd78634fba1bed944df54e704e"
+    },
+    {
+      "name": "news-pick",
+      "sha": "f25475fcb009d78933137d5f5f422b6df9c8a404"
+    },
+    {
+      "name": "pack-flow",
+      "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+    },
+    {
+      "name": "pair-programming",
+      "sha": "8c5231135696619984d2feb27e2d3f11b7880d3c"
+    },
+    {
+      "name": "qrcode-generator",
+      "sha": "3e0300d42287519a609efbf77ab4f13e1a1e5b5a"
+    },
+    {
+      "name": "task-hive",
+      "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+    },
+    {
+      "name": "todo",
+      "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+    },
+    {
+      "name": "yolo-beat",
+      "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
+    }
   ]
 }

@@ -1,25 +1,41 @@
 {
   "tech": {
     "Anthropic SDK": ["anthropic"],
+    "Authlib": ["authlib"],
+    "cryptography": ["cryptography"],
+    "Express": ["express"],
     "FastAPI": ["fastapi"],
+    "faster-whisper": ["faster-whisper"],
     "feedparser": ["feedparser"],
     "Google GenAI SDK": ["google-genai"],
+    "HTTPX": ["httpx"],
     "LangGraph": ["langgraph"],
     "Next.js": ["next"],
     "NextAuth.js": ["next-auth"],
     "node-postgres": ["pg"],
+    "ONNX Runtime Web": ["onnxruntime-web"],
     "OpenAI SDK": ["openai"],
+    "OpenCV": ["opencv-python"],
+    "pandas": ["pandas"],
+    "Psycopg": ["psycopg"],
+    "PyAV": ["av"],
     "Pydantic": ["pydantic"],
+    "pygame": ["pygame-ce"],
     "React": ["react", "react-dom"],
     "React Three Fiber": ["@react-three/fiber", "@react-three/drei"],
     "Requests": ["requests"],
+    "scikit-learn": ["scikit-learn"],
     "Socket.IO": ["socket.io", "socket.io-client"],
+    "Starlette": ["starlette"],
     "Three.js": ["three"],
+    "Transformers.js": ["@huggingface/transformers"],
+    "Ultralytics": ["ultralytics"],
     "Uvicorn": ["uvicorn"],
+    "Zod": ["zod"],
     "Zustand": ["zustand"]
   },
   "service": {
     "Supabase": ["@supabase/supabase-js", "@supabase/ssr"]
   },
-  "skip": ["cross-env", "python-dotenv"]
+  "skip": ["anyio", "cross-env", "itsdangerous", "pydantic-settings", "pytest", "python-dotenv", "python-multipart", "server-only"]
 }

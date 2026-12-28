@@ -1,53 +1,514 @@
 {
-  "confirmed_fields": ["architecture", "domain", "service", "metric", "deployment", "database", "implementation"],
+  "confirmed_fields": [
+    "architecture",
+    "domain",
+    "service",
+    "metric",
+    "deployment",
+    "database",
+    "implementation"
+  ],
   "vocabulary": {
-    "architecture": ["에이전트 워크플로", "풀스택 웹", "브라우저 전용 웹", "정적 사이트", "실시간 통신", "예약 실행", "계층 분리", "노트북 파이프라인"],
-    "domain": ["뉴스·콘텐츠", "교육·학습", "힐링·게임", "개발 도구", "업무 관리", "고객 응대", "문서·지식", "이미지·영상"]
+    "architecture": [
+      "에이전트 워크플로",
+      "풀스택 웹",
+      "브라우저 전용 웹",
+      "정적 사이트",
+      "실시간 통신",
+      "예약 실행",
+      "계층 분리",
+      "노트북 파이프라인"
+    ],
+    "domain": [
+      "뉴스·콘텐츠",
+      "교육·학습",
+      "힐링·게임",
+      "개발 도구",
+      "업무 관리",
+      "고객 응대",
+      "문서·지식",
+      "이미지·영상",
+      "쇼핑·커머스",
+      "기술 콘텐츠"
+    ]
   },
   "service_kinds": {
     "Discord": "메신저",
+    "DuckDuckGo": "데이터 출처",
+    "Google Sheets": "데이터 저장",
     "Google 로그인": "로그인",
     "Hugging Face Daily Papers": "데이터 출처",
     "Neon": "클라우드 DB",
+    "Open-Meteo": "데이터 출처",
     "Supabase": "클라우드 DB",
-    "YouTube": "영상"
+    "YouTube": "영상",
+    "ip-api.com": "데이터 출처",
+    "wttr.in": "데이터 출처"
   },
   "repos": {
     "discord-newsletter": {
-      "architecture": {"에이전트 워크플로": "README.md", "계층 분리": "docs/02-enterprise-architecture.md", "예약 실행": ".github/workflows/daily.yml"},
-      "domain": {"뉴스·콘텐츠": "README.md"},
-      "service": {"Discord": "README.md", "Hugging Face Daily Papers": "README.md"},
+      "architecture": {
+        "에이전트 워크플로": "README.md",
+        "계층 분리": "docs/02-enterprise-architecture.md",
+        "예약 실행": ".github/workflows/daily.yml"
+      },
+      "domain": {
+        "뉴스·콘텐츠": "README.md"
+      },
+      "service": {
+        "Discord": "README.md",
+        "Hugging Face Daily Papers": "README.md"
+      },
       "metric": {},
-      "deployment": {"GitHub Actions": ".github/workflows/daily.yml"},
+      "deployment": {
+        "GitHub Actions": ".github/workflows/daily.yml"
+      },
       "database": {},
-      "uses_agent": true, "uses_3d": false
+      "uses_agent": true,
+      "uses_3d": false,
+      "light_agent": false
     },
     "cue-route": {
-      "architecture": {"에이전트 워크플로": "docs/02-architecture.md", "풀스택 웹": "web/package.json"},
-      "domain": {"교육·학습": "README.md"},
-      "service": {"YouTube": "docs/02-architecture.md"},
-      "metric": {"Macro F1": "docs/04-evaluation.md", "정확도": "docs/04-evaluation.md"},
-      "deployment": {"GitHub Pages": ".github/workflows/pages.yml"},
+      "architecture": {
+        "에이전트 워크플로": "docs/02-architecture.md",
+        "풀스택 웹": "web/package.json"
+      },
+      "domain": {
+        "교육·학습": "README.md"
+      },
+      "service": {
+        "YouTube": "docs/02-architecture.md"
+      },
+      "metric": {
+        "Macro F1": "docs/04-evaluation.md",
+        "정확도": "docs/04-evaluation.md"
+      },
+      "deployment": {
+        "GitHub Pages": ".github/workflows/pages.yml"
+      },
       "database": {},
-      "uses_agent": true, "uses_3d": false
+      "uses_agent": true,
+      "uses_3d": false,
+      "light_agent": false
     },
     "healing-forest-trip": {
-      "architecture": {"풀스택 웹": "docs/04-architecture.md", "실시간 통신": "docs/04-architecture.md"},
-      "domain": {"힐링·게임": "README.md"},
-      "service": {"Google 로그인": "README.md", "Neon": "docs/04-architecture.md"},
+      "architecture": {
+        "풀스택 웹": "docs/04-architecture.md",
+        "실시간 통신": "docs/04-architecture.md"
+      },
+      "domain": {
+        "힐링·게임": "README.md"
+      },
+      "service": {
+        "Google 로그인": "README.md",
+        "Neon": "docs/04-architecture.md"
+      },
       "metric": {},
-      "deployment": {"Render": "render.yaml"},
-      "database": {"PostgreSQL": "docs/04-architecture.md"},
-      "uses_agent": false, "uses_3d": true
+      "deployment": {
+        "Render": "render.yaml"
+      },
+      "database": {
+        "PostgreSQL": "docs/04-architecture.md"
+      },
+      "uses_agent": false,
+      "uses_3d": true,
+      "light_agent": false
     },
     "json-viewer": {
-      "architecture": {"브라우저 전용 웹": "README.md"},
-      "domain": {"개발 도구": "README.md"},
+      "architecture": {
+        "브라우저 전용 웹": "README.md"
+      },
+      "domain": {
+        "개발 도구": "README.md"
+      },
       "service": {},
       "metric": {},
-      "deployment": {"GitHub Pages": "README.md"},
+      "deployment": {
+        "GitHub Pages": "README.md"
+      },
       "database": {},
-      "uses_agent": false, "uses_3d": false
+      "uses_agent": false,
+      "uses_3d": false,
+      "light_agent": false
+    },
+    "3d-viewer": {
+      "architecture": {
+        "브라우저 전용 웹": "index.html",
+        "노트북 파이프라인": "notebook/room3d.ipynb"
+      },
+      "domain": {
+        "이미지·영상": "README.md"
+      },
+      "service": {},
+      "metric": {
+        "처리 시간": "data/measurements.json"
+      },
+      "deployment": {
+        "GitHub Pages": "README.md"
+      },
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": true,
+      "tech": {
+        "Three.js": "index.html",
+        "Spark": "index.html",
+        "PyTorch": "notebook/room3d.ipynb",
+        "Open3D": "notebook/room3d.ipynb"
+      }
+    },
+    "book-paper-library": {
+      "architecture": {
+        "브라우저 전용 웹": "docs/03-architecture.md"
+      },
+      "domain": {
+        "문서·지식": "README.md"
+      },
+      "service": {},
+      "metric": {
+        "정확도": "docs/07-wrap-up.md",
+        "검색 적중률": "docs/07-wrap-up.md",
+        "처리 시간": "docs/07-wrap-up.md"
+      },
+      "deployment": {
+        "GitHub Pages": ".github/workflows/pages.yml"
+      },
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "context-lab": {
+      "architecture": {},
+      "domain": {
+        "개발 도구": "README.md"
+      },
+      "service": {},
+      "metric": {
+        "F1": "docs/04-main-results.md",
+        "정밀도": "docs/04-main-results.md",
+        "재현율": "docs/04-main-results.md"
+      },
+      "deployment": {},
+      "database": {},
+      "uses_agent": true,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "cs-router-agent": {
+      "architecture": {
+        "에이전트 워크플로": "src/cs_router/graph.py"
+      },
+      "domain": {
+        "고객 응대": "README.md"
+      },
+      "service": {},
+      "metric": {
+        "Macro F1": "docs/06-evaluation.md",
+        "정확도": "docs/decisions/0003-router-choice.md"
+      },
+      "deployment": {},
+      "database": {},
+      "uses_agent": true,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "dalbit-lake": {
+      "architecture": {
+        "브라우저 전용 웹": "README.md"
+      },
+      "domain": {
+        "힐링·게임": "README.md"
+      },
+      "service": {},
+      "metric": {},
+      "deployment": {
+        "GitHub Pages": "README.md"
+      },
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": true,
+      "tech": {
+        "Three.js": "fireflies/index.html"
+      }
+    },
+    "docu-revive-ocr": {
+      "architecture": {
+        "노트북 파이프라인": "notebooks/ocr_table_colab.ipynb"
+      },
+      "domain": {
+        "문서·지식": "README.md"
+      },
+      "service": {},
+      "metric": {
+        "정확도": "docs/review.md",
+        "처리 시간": "docs/review.md"
+      },
+      "deployment": {},
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false,
+      "tech": {
+        "PaddleOCR": "notebooks/ocr_table_colab.ipynb",
+        "pandas": "notebooks/ocr_table_colab.ipynb"
+      }
+    },
+    "drama-newsletter": {
+      "architecture": {
+        "에이전트 워크플로": "src/newsletter/graph/builder.py",
+        "계층 분리": "docs/02-enterprise-architecture.md",
+        "예약 실행": ".github/workflows/daily.yml"
+      },
+      "domain": {
+        "뉴스·콘텐츠": "README.md"
+      },
+      "service": {
+        "Discord": "README.md"
+      },
+      "metric": {
+        "재현율": "eval/results/verify-20261221-1911.md",
+        "오탐률": "eval/results/verify-20261221-1911.md"
+      },
+      "deployment": {
+        "GitHub Actions": ".github/workflows/daily.yml"
+      },
+      "database": {},
+      "uses_agent": true,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "eple-lab.github.io": {
+      "architecture": {
+        "정적 사이트": "hugo.toml"
+      },
+      "domain": {
+        "기술 콘텐츠": "hugo.toml"
+      },
+      "service": {},
+      "metric": {},
+      "deployment": {
+        "GitHub Pages": ".github/workflows/hugo.yml"
+      },
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "flux-pose-controller": {
+      "architecture": {
+        "노트북 파이프라인": "pose_tool.ipynb"
+      },
+      "domain": {
+        "이미지·영상": "README.md"
+      },
+      "service": {},
+      "metric": {
+        "처리 시간": "samples/experiment_log.md"
+      },
+      "deployment": {},
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false,
+      "tech": {
+        "ComfyUI": "pose_tool.ipynb",
+        "FLUX.2-klein": "pose_tool.ipynb",
+        "DWPose": "pose_tool.ipynb",
+        "PyTorch": "pose_tool.ipynb"
+      }
+    },
+    "honey-voice-log": {
+      "architecture": {
+        "풀스택 웹": "docs/ARCHITECTURE.md"
+      },
+      "domain": {
+        "업무 관리": "README.md"
+      },
+      "service": {
+        "Google 로그인": "README.md",
+        "Google Sheets": "app/sheets.py",
+        "Neon": "app/store.py"
+      },
+      "metric": {
+        "CER": "docs/MODELS.md"
+      },
+      "deployment": {},
+      "database": {
+        "PostgreSQL": "app/store.py"
+      },
+      "uses_agent": false,
+      "light_agent": true,
+      "uses_3d": false
+    },
+    "llm-chatbot": {
+      "architecture": {
+        "풀스택 웹": "docs/ARCHITECTURE.md"
+      },
+      "domain": {
+        "개발 도구": "docs/PRD.md"
+      },
+      "service": {
+        "DuckDuckGo": "server.py",
+        "wttr.in": "server.py",
+        "ip-api.com": "server.py"
+      },
+      "metric": {},
+      "deployment": {},
+      "database": {},
+      "uses_agent": false,
+      "light_agent": true,
+      "uses_3d": false
+    },
+    "mockup-dessert": {
+      "architecture": {
+        "풀스택 웹": "README.md"
+      },
+      "domain": {
+        "쇼핑·커머스": "docs/PRD.md"
+      },
+      "service": {},
+      "metric": {},
+      "deployment": {
+        "GitHub Pages": ".github/workflows/deploy-pages.yml"
+      },
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "news-pick": {
+      "domain": {
+        "뉴스·콘텐츠": "README.md"
+      },
+      "service": {},
+      "metric": {},
+      "deployment": {},
+      "database": {},
+      "uses_agent": true,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "pack-flow": {
+      "architecture": {
+        "풀스택 웹": "docs/01-enterprise-architecture.md"
+      },
+      "domain": {
+        "업무 관리": "docs/00-overview.md"
+      },
+      "service": {
+        "Supabase": "docs/01-enterprise-architecture.md"
+      },
+      "metric": {
+        "처리 시간": "docs/records/performance.md"
+      },
+      "deployment": {
+        "Render": "render.yaml"
+      },
+      "database": {
+        "PostgreSQL": "docs/01-enterprise-architecture.md"
+      },
+      "uses_agent": false,
+      "light_agent": true,
+      "uses_3d": false,
+      "team": true
+    },
+    "pair-programming": {
+      "architecture": {
+        "브라우저 전용 웹": "index.html"
+      },
+      "domain": {
+        "힐링·게임": "README.md"
+      },
+      "service": {},
+      "metric": {},
+      "deployment": {
+        "GitHub Pages": "index.html"
+      },
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "qrcode-generator": {
+      "architecture": {
+        "브라우저 전용 웹": "README.md"
+      },
+      "domain": {
+        "개발 도구": "README.md"
+      },
+      "service": {},
+      "metric": {},
+      "deployment": {
+        "GitHub Pages": "README.md"
+      },
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "task-hive": {
+      "architecture": {
+        "풀스택 웹": "README.md",
+        "계층 분리": "docs/03-architecture.md"
+      },
+      "domain": {
+        "업무 관리": "README.md"
+      },
+      "service": {
+        "Open-Meteo": "app/services/weather.py"
+      },
+      "metric": {
+        "재현율": "eval/results/20261118-011158_qwen4b-colab.md",
+        "정밀도": "eval/results/20261118-011158_qwen4b-colab.md",
+        "정확도": "eval/results/20261118-011158_qwen4b-colab.md"
+      },
+      "deployment": {
+        "Render": "render.yaml"
+      },
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "todo": {
+      "architecture": {
+        "풀스택 웹": "docs/architecture.md"
+      },
+      "domain": {
+        "업무 관리": "README.md"
+      },
+      "service": {
+        "Supabase": "docs/architecture.md"
+      },
+      "metric": {},
+      "deployment": {
+        "Render": "render.yaml",
+        "GitHub Pages": ".github/workflows/pages.yml"
+      },
+      "database": {
+        "PostgreSQL": "docs/architecture.md",
+        "SQLite": "db.js"
+      },
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false
+    },
+    "yolo-beat": {
+      "architecture": {},
+      "domain": {
+        "힐링·게임": "README.md"
+      },
+      "service": {},
+      "metric": {
+        "처리 시간": "docs/06-test-log.md"
+      },
+      "deployment": {},
+      "database": {},
+      "uses_agent": false,
+      "light_agent": false,
+      "uses_3d": false
     }
   }
 }

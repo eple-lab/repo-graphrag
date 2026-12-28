@@ -1,0 +1,123 @@
+{
+  "repo": "cs-router-agent",
+  "url": "https://github.com/eple-lab/cs-router-agent",
+  "sha": "ca3419798b887384ac6cea4252375e6891465c67",
+  "languages": {
+    "Python": 229925
+  },
+  "dependencies": [
+    {
+      "name": "langgraph",
+      "path": "pyproject.toml"
+    },
+    {
+      "name": "openai",
+      "path": "pyproject.toml"
+    },
+    {
+      "name": "pandas",
+      "path": "pyproject.toml"
+    },
+    {
+      "name": "pydantic",
+      "path": "pyproject.toml"
+    },
+    {
+      "name": "python-dotenv",
+      "path": "pyproject.toml"
+    },
+    {
+      "name": "scikit-learn",
+      "path": "pyproject.toml"
+    }
+  ],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": false
+  },
+  "paths": [
+    ".env.example",
+    ".gitignore",
+    "README.md",
+    "docs/00-mvp-plan.md",
+    "docs/01-clarify-plan.md",
+    "docs/02-admin-lookup-plan.md",
+    "docs/03-architecture.md",
+    "docs/04-features.md",
+    "docs/05-programs.md",
+    "docs/06-evaluation.md",
+    "docs/07-security.md",
+    "docs/08-token-usage.md",
+    "docs/09-open-questions.md",
+    "docs/10-intent-split-plan.md",
+    "docs/README.md",
+    "docs/decisions/0001-mvp-scope.md",
+    "docs/decisions/0002-data-usage.md",
+    "docs/decisions/0003-router-choice.md",
+    "docs/decisions/0004-judge-not-adopted.md",
+    "docs/decisions/0005-vote-not-adopted.md",
+    "docs/decisions/0006-clarify-question.md",
+    "docs/decisions/0007-recheck-before-clarify.md",
+    "docs/decisions/0008-lookup-tools.md",
+    "docs/decisions/0009-no-promises.md",
+    "docs/decisions/0010-no-answer-mode.md",
+    "docs/decisions/0011-partial-set-is-order.md",
+    "docs/decisions/0012-return-fee-is-return.md",
+    "docs/decisions/0013-first-intent.md",
+    "docs/decisions/0014-intent-split-on.md",
+    "docs/decisions/0015-manual-is-the-standard.md",
+    "docs/decisions/0016-reason-in-guide.md",
+    "docs/decisions/0017-fees-in-code.md",
+    "docs/decisions/README.md",
+    "docs/handoff.md",
+    "docs/worklog.md",
+    "eval/action_cases.json",
+    "eval/clarify_cases.json",
+    "eval/cost_cases.json",
+    "eval/dialog_cases.json",
+    "eval/dialog_split.json",
+    "eval/fee_cases.json",
+    "eval/intent_cases.json",
+    "eval/set_cases.json",
+    "eval/typo_cases.json",
+    "pyproject.toml",
+    "scripts/data_sha256.json",
+    "scripts/download_data.py",
+    "scripts/evaluate.py",
+    "scripts/evaluate_clarify.py",
+    "scripts/evaluate_dialogs.py",
+    "scripts/evaluate_intent.py",
+    "scripts/export_dialogs.py",
+    "scripts/export_review.py",
+    "scripts/predict.py",
+    "src/cs_router/__init__.py",
+    "src/cs_router/__main__.py",
+    "src/cs_router/admin.py",
+    "src/cs_router/answer.py",
+    "src/cs_router/conversation.py",
+    "src/cs_router/data.py",
+    "src/cs_router/evaluation.py",
+    "src/cs_router/examples.py",
+    "src/cs_router/factory.py",
+    "src/cs_router/fees.py",
+    "src/cs_router/graph.py",
+    "src/cs_router/judge.py",
+    "src/cs_router/lookup_answer.py",
+    "src/cs_router/recheck.py",
+    "src/cs_router/routers.py",
+    "src/cs_router/split.py",
+    "src/cs_router/submission.py",
+    "src/cs_router/vote.py",
+    "tests/test_admin.py",
+    "tests/test_agent.py",
+    "tests/test_data.py",
+    "tests/test_lookup.py",
+    "tests/test_submission.py",
+    "uv.lock"
+  ],
+  "problems": []
+}

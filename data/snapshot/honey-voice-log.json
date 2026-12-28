@@ -1,0 +1,102 @@
+{
+  "repo": "honey-voice-log",
+  "url": "https://github.com/eple-lab/honey-voice-log",
+  "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d",
+  "languages": {
+    "Python": 63723,
+    "JavaScript": 14657,
+    "CSS": 9369,
+    "HTML": 8489,
+    "Shell": 1455,
+    "Dockerfile": 910
+  },
+  "dependencies": [
+    {
+      "name": "authlib",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "av",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "cryptography",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "fastapi",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "faster-whisper",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "httpx",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "itsdangerous",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "psycopg",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "pydantic-settings",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "python-multipart",
+      "path": "requirements.txt"
+    },
+    {
+      "name": "uvicorn",
+      "path": "requirements.txt"
+    }
+  ],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [
+      "render.yaml"
+    ],
+    "scheduled_workflows": [],
+    "has_pages": false
+  },
+  "paths": [
+    ".env.example",
+    ".gitattributes",
+    ".githooks/allow-patterns",
+    ".githooks/pre-commit",
+    ".gitignore",
+    "Dockerfile",
+    "README.md",
+    "app/__init__.py",
+    "app/config.py",
+    "app/entry.py",
+    "app/llm.py",
+    "app/main.py",
+    "app/security.py",
+    "app/sheets.py",
+    "app/store.py",
+    "app/stt.py",
+    "docs/ARCHITECTURE.md",
+    "docs/DEPLOY-RENDER.md",
+    "docs/LICENSES.md",
+    "docs/MODELS.md",
+    "docs/PRD.md",
+    "docs/SECURITY.md",
+    "render.yaml",
+    "requirements-dev.txt",
+    "requirements.lock",
+    "requirements.txt",
+    "static/app.js",
+    "static/index.html",
+    "static/style.css",
+    "tests/test_app.py"
+  ],
+  "problems": []
+}

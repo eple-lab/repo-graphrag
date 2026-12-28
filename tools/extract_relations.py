@@ -17,6 +17,7 @@
 2026-12-28  eple  서비스 종류(클라우드 DB, 로그인 등)와 서비스 패키지 구분 추가
 2026-12-28  eple  구현 사례 상세 층과 근거 파일 확인 추가
 2026-12-28  eple  v1에도 언어와 보조 도구를 넣고, 기술 관계에 원래 패키지 이름을 남김
+2026-12-28  eple  경량 에이전트, 팀 프로젝트, 원문에서 확인한 기술 추가
 """
 
 from __future__ import annotations
@@ -219,7 +220,7 @@ def extract(snaps: list[dict], tech_names: dict, profiles: dict, aliases: dict,
 
         node = {"name": repo, "url": snap["url"], "sha": snap["sha"],
                 "main_language": max(sorted(langs), key=langs.get) if langs else None,
-                "uses_agent": None, "uses_3d": None, "absent": []}
+                "uses_agent": None, "light_agent": None, "uses_3d": None, "team": False, "absent": []}
         cands[repo] = cand = candidates(snap, tech_names["service"])
         profile = profiles["repos"].get(repo)
         if profile is None:
@@ -243,9 +244,15 @@ def extract(snaps: list[dict], tech_names: dict, profiles: dict, aliases: dict,
                 differs = set(cand.get(field, values)) - set(values) if field == "service" else set(cand.get(field, values)) ^ set(values)
                 if differs:
                     notes.append(f"{repo}: {field} 후보와 적은 값이 다름 ({', '.join(sorted(differs))})")
+            # 의존성 파일이 없는 저장소의 기술은 사람이 원문을 보고 적는다. 확인받기 전에는 proposed로 남긴다
+            for name, path in profile.get("tech", {}).items():
+                check_path(snap, path)
+                if name not in techs:
+                    v1.append(triple(snap, "USES_TECH", name, "Tech", path, "confirmed" if "tech" in confirmed else "proposed") | {"packages": []})
+            node["light_agent"], node["team"] = profile.get("light_agent"), profile.get("team", False)
             for flag in FLAGS:
                 node[flag] = profile[flag]
-                if bool(cand[flag]) != profile[flag]:
+                if bool(cand[flag]) and not profile[flag] and not profile.get("light_agent"):
                     notes.append(f"{repo}: {flag} 후보와 적은 값이 다름")
         repos.append(node)
     detail = implementation_layer(snaps, implementations, aliases,

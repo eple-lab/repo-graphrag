@@ -1,0 +1,59 @@
+{
+  "repo": "flux-pose-controller",
+  "url": "https://github.com/eple-lab/flux-pose-controller",
+  "sha": "eb22d396709de452b09b5d180c3ace30d09af877",
+  "languages": {
+    "Jupyter Notebook": 39277
+  },
+  "dependencies": [],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [
+      "docs/test/202611112103/pose_tool_런타임용_202611112103.ipynb",
+      "pose_tool.ipynb"
+    ],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": false
+  },
+  "paths": [
+    ".gitignore",
+    "README.md",
+    "docs/README.md",
+    "docs/architecture.md",
+    "docs/bugfix/2026-11-11-korean-plot-titles.md",
+    "docs/decisions/0001-참조이미지-2장-방식-A안.md",
+    "docs/decisions/0002-GGUF-Q4-텍스트인코더.md",
+    "docs/decisions/0003-출력-0.4MP-참조-0.25MP.md",
+    "docs/decisions/0004-cfg-1.0-4스텝-seed42.md",
+    "docs/decisions/0005-샘플-짝과-성별-교차.md",
+    "docs/decisions/0006-사진-업로드-방식-REPO_URL-빈칸.md",
+    "docs/decisions/0007-colab-mcp-local-등록과-타임아웃.md",
+    "docs/decisions/0008-스크래치패드에서-실행.md",
+    "docs/decisions/0009-output_01-그대로-제출.md",
+    "docs/decisions/0010-저장소-이름-변경-rename.md",
+    "docs/decisions/0011-한글-제목-영어로.md",
+    "docs/decisions/0012-커밋-작성자와-공개-전-확인.md",
+    "docs/decisions/README.md",
+    "docs/mcp-setup.md",
+    "docs/prd.md",
+    "docs/test/202611112103/README.md",
+    "docs/test/202611112103/cell-log.md",
+    "docs/test/202611112103/pose_tool_런타임용_202611112103.ipynb",
+    "docs/worklog.md",
+    "pose_tool.ipynb",
+    "prompts.md",
+    "samples/exp1_anime.json",
+    "samples/exp1_costume.json",
+    "samples/exp1_stage.json",
+    "samples/exp2_female_ballet.json",
+    "samples/exp2_male_dance.json",
+    "samples/exp3_photo_ref.json",
+    "samples/exp4_cfg4.json",
+    "samples/experiment_log.md",
+    "samples/output_01.json",
+    "samples/output_02.json"
+  ],
+  "problems": []
+}

@@ -1,0 +1,57 @@
+{
+  "repo": "yolo-beat",
+  "url": "https://github.com/eple-lab/yolo-beat",
+  "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b",
+  "languages": {
+    "Python": 33333
+  },
+  "dependencies": [
+    {
+      "name": "opencv-python",
+      "path": "pyproject.toml"
+    },
+    {
+      "name": "pygame-ce",
+      "path": "pyproject.toml"
+    },
+    {
+      "name": "ultralytics",
+      "path": "pyproject.toml"
+    }
+  ],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": false
+  },
+  "paths": [
+    ".gitignore",
+    ".python-version",
+    "LICENSE",
+    "README.md",
+    "docs/01-prd.md",
+    "docs/02-architecture.md",
+    "docs/03-folder-structure.md",
+    "docs/04-getting-started-checklist.md",
+    "docs/05-dev-log.md",
+    "docs/06-test-log.md",
+    "docs/07-decisions.md",
+    "docs/README.md",
+    "pyproject.toml",
+    "src/yolo_beat/__init__.py",
+    "src/yolo_beat/app.py",
+    "src/yolo_beat/hands.py",
+    "src/yolo_beat/pose_preview.py",
+    "src/yolo_beat/sounds.py",
+    "src/yolo_beat/zones.py",
+    "tests/test_hands.py",
+    "tests/test_sounds.py",
+    "tests/test_strike.py",
+    "tests/test_zones.py",
+    "uv.lock"
+  ],
+  "problems": []
+}

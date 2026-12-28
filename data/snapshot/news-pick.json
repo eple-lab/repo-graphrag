@@ -1,0 +1,24 @@
+{
+  "repo": "news-pick",
+  "url": "https://github.com/eple-lab/news-pick",
+  "sha": "f25475fcb009d78933137d5f5f422b6df9c8a404",
+  "languages": {},
+  "dependencies": [],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": false
+  },
+  "paths": [
+    ".claude/skills/news-package/SKILL.md",
+    "CLAUDE.md",
+    "README.md",
+    "data/history.md",
+    "output/.gitkeep",
+    "output/2026-10-23.md"
+  ],
+  "problems": []
+}

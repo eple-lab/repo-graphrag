@@ -1,0 +1,32 @@
+{
+  "repo": "dalbit-lake",
+  "url": "https://github.com/eple-lab/dalbit-lake",
+  "sha": "5ee9d8d6a94b1a4dadf9b3436255500edb524a8a",
+  "languages": {
+    "JavaScript": 65501,
+    "HTML": 35480,
+    "CSS": 9014
+  },
+  "dependencies": [],
+  "layout": {
+    "root_index_html": true,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": true
+  },
+  "paths": [
+    "README.md",
+    "docs/fireflies-prd.md",
+    "fireflies-request.md",
+    "fireflies/README.md",
+    "fireflies/index.html",
+    "fireflies/script.js",
+    "fireflies/styles.css",
+    "index.html",
+    "starlight/README.md",
+    "starlight/index.html"
+  ],
+  "problems": []
+}

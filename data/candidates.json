@@ -1,4 +1,58 @@
 {
+  "3d-viewer": {
+    "architecture": {
+      "노트북 파이프라인": [
+        "notebook/room3d.ipynb"
+      ]
+    },
+    "deployment": {
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "book-paper-library": {
+    "architecture": {
+      "브라우저 전용 웹": [
+        "index.html"
+      ]
+    },
+    "deployment": {
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "context-lab": {
+    "architecture": {},
+    "deployment": {},
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "cs-router-agent": {
+    "architecture": {
+      "에이전트 워크플로": [
+        "pyproject.toml: langgraph"
+      ]
+    },
+    "deployment": {},
+    "service": {},
+    "database": {},
+    "uses_agent": [
+      "pyproject.toml: langgraph"
+    ],
+    "uses_3d": []
+  },
   "cue-route": {
     "architecture": {
       "에이전트 워크플로": [
@@ -19,6 +73,22 @@
     "uses_agent": [
       "pyproject.toml: langgraph"
     ],
+    "uses_3d": []
+  },
+  "dalbit-lake": {
+    "architecture": {
+      "브라우저 전용 웹": [
+        "index.html"
+      ]
+    },
+    "deployment": {
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
     "uses_3d": []
   },
   "discord-newsletter": {
@@ -48,6 +118,74 @@
     ],
     "uses_3d": []
   },
+  "docu-revive-ocr": {
+    "architecture": {
+      "노트북 파이프라인": [
+        "notebooks/ocr_table_colab.ipynb"
+      ]
+    },
+    "deployment": {},
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "drama-newsletter": {
+    "architecture": {
+      "에이전트 워크플로": [
+        "pyproject.toml: langgraph"
+      ],
+      "예약 실행": [
+        ".github/workflows/daily.yml"
+      ],
+      "계층 분리": [
+        "src/*/domain",
+        "src/*/llm",
+        "src/*/publishers",
+        "src/*/sources"
+      ]
+    },
+    "deployment": {
+      "GitHub Actions": [
+        ".github/workflows/daily.yml"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [
+      "pyproject.toml: langgraph"
+    ],
+    "uses_3d": []
+  },
+  "eple-lab.github.io": {
+    "architecture": {
+      "정적 사이트": [
+        "저장소 이름"
+      ]
+    },
+    "deployment": {
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "flux-pose-controller": {
+    "architecture": {
+      "노트북 파이프라인": [
+        "docs/test/202611112103/pose_tool_런타임용_202611112103.ipynb",
+        "pose_tool.ipynb"
+      ]
+    },
+    "deployment": {},
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
   "healing-forest-trip": {
     "architecture": {
       "풀스택 웹": [
@@ -75,6 +213,22 @@
       "package.json: three"
     ]
   },
+  "honey-voice-log": {
+    "architecture": {},
+    "deployment": {
+      "Render": [
+        "render.yaml"
+      ]
+    },
+    "service": {},
+    "database": {
+      "PostgreSQL": [
+        "requirements.txt: psycopg"
+      ]
+    },
+    "uses_agent": [],
+    "uses_3d": []
+  },
   "json-viewer": {
     "architecture": {
       "브라우저 전용 웹": [
@@ -86,6 +240,139 @@
         "저장소의 Pages 설정"
       ]
     },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "llm-chatbot": {
+    "architecture": {},
+    "deployment": {},
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "mockup-dessert": {
+    "architecture": {
+      "풀스택 웹": [
+        "package.json: next",
+        "package.json: react"
+      ]
+    },
+    "deployment": {
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "news-pick": {
+    "architecture": {},
+    "deployment": {},
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "pack-flow": {
+    "architecture": {
+      "풀스택 웹": [
+        "package.json: next",
+        "package.json: react"
+      ]
+    },
+    "deployment": {
+      "Render": [
+        "render.yaml"
+      ]
+    },
+    "service": {
+      "Supabase": [
+        "package.json: @supabase/ssr",
+        "package.json: @supabase/supabase-js"
+      ]
+    },
+    "database": {
+      "PostgreSQL": [
+        "package.json: @supabase/supabase-js"
+      ]
+    },
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "pair-programming": {
+    "architecture": {},
+    "deployment": {
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "qrcode-generator": {
+    "architecture": {},
+    "deployment": {
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "task-hive": {
+    "architecture": {
+      "풀스택 웹": [
+        "frontend/package.json: react",
+        "requirements.txt: fastapi",
+        "requirements.txt: starlette"
+      ]
+    },
+    "deployment": {
+      "Render": [
+        "render.yaml"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "todo": {
+    "architecture": {},
+    "deployment": {
+      "Render": [
+        "render.yaml"
+      ],
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {
+      "Supabase": [
+        "package.json: @supabase/ssr",
+        "package.json: @supabase/supabase-js"
+      ]
+    },
+    "database": {
+      "PostgreSQL": [
+        "package.json: @supabase/supabase-js"
+      ]
+    },
+    "uses_agent": [],
+    "uses_3d": []
+  },
+  "yolo-beat": {
+    "architecture": {},
+    "deployment": {},
     "service": {},
     "database": {},
     "uses_agent": [],

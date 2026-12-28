@@ -18,9 +18,9 @@ uv run python tools/extract_relations.py
 
 정상이면 이렇게 나옵니다.
 ```text
-v0 Language 7  Library 22  Repo 4  노드 33  USES_LANGUAGE 14  DEPENDS_ON 29  관계 43
-v1 Architecture 6  Database 1  Deployment 3  Domain 4  Metric 2  Repo 4  Service 5  Tech 17  노드 42  USES_TECH 22  HAS_ARCHITECTURE 8  IN_DOMAIN 4  INTEGRATES_WITH 5  MEASURED_BY 2  DEPLOYED_ON 4  USES_DATABASE 1  관계 46
-v1 상세 Document 16  Feature 16  File 31  Implementation 18  노드 81  HAS_IMPLEMENTATION 18  IMPLEMENTS 18  LOCATED_IN 32  EXPLAINED_BY 19  관계 87
+v0 Language 10  Library 44  Repo 23  노드 77  USES_LANGUAGE 66  DEPENDS_ON 80  관계 146
+v1 Architecture 8  …  Repo 23  Service 11  Tech 40  노드 122  …  관계 255
+v1 상세 Document 71  Feature 45  File 120  Implementation 79  노드 315  …  관계 396
 ```
 `확인 필요:`로 시작하는 줄이 나오면 이름표에 없는 패키지, 깨진 의존성 파일, 확인하지 않은 값이 있다는 뜻입니다.
 
@@ -49,6 +49,7 @@ v1 상세 Document 16  Feature 16  File 31  Implementation 18  노드 81  HAS_IM
 - 비공개 저장소와 fork는 내용을 읽기 전에 거부합니다.
 - 저장소 하나라도 실패하면 수집 결과를 저장하지 않습니다.
 - 문서 원문, 작성자, 이메일은 저장하지 않습니다.
+- 로그인 없이는 1시간에 60번까지만 조회할 수 있습니다. 저장소마다 3번쯤 조회하므로 20개가 넘으면 `GITHUB_TOKEN`이 필요합니다.
 - `GITHUB_TOKEN` 환경변수는 선택이며 `api.github.com`에만 보냅니다. `.env` 파일을 저절로 읽지는 않습니다.
 
 ## 못 하는 것
@@ -57,7 +58,7 @@ v1 상세 Document 16  Feature 16  File 31  Implementation 18  노드 81  HAS_IM
 - 언어 비율은 GitHub이 최신 커밋 기준으로만 알려 줍니다. `sha`를 고정해도 다시 수집하면 달라질 수 있어 스냅샷을 함께 보관합니다.
 - 구현 사례를 저절로 찾지 못합니다. 파일과 문서를 읽고 적어야 하며, 파일이 있는지만 확인하고 설명이 맞는지는 확인하지 못합니다.
 - 도메인과 평가지표는 후보를 내지 못하고, 서비스는 `service`에 적은 패키지가 있을 때만 냅니다. 원문을 읽고 적어야 합니다.
-- 아키텍처, 배포, DB 후보는 의존성과 폴더, 설정 파일로 짐작한 것입니다. 시작 저장소 4개에서는 적은 값과 모두 같았지만, 다른 저장소에서의 정확도는 재지 않았습니다.
+- 아키텍처, 배포, DB 후보는 의존성과 폴더, 설정 파일로 짐작한 것입니다. 시작 저장소 4개에서는 모두 같았지만, 늘린 19개 가운데 8개에서는 아키텍처가 사람이 정한 값과 달랐습니다. 꼭 사람이 확인해야 합니다.
 
 ## 테스트
 ```powershell

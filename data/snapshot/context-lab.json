@@ -1,0 +1,53 @@
+{
+  "repo": "context-lab",
+  "url": "https://github.com/eple-lab/context-lab",
+  "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32",
+  "languages": {
+    "JavaScript": 72851
+  },
+  "dependencies": [],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": false
+  },
+  "paths": [
+    ".gitignore",
+    "README.md",
+    "docs/00-why-this-assignment.md",
+    "docs/01-setup-troubles.md",
+    "docs/02-rules-design.md",
+    "docs/04-main-results.md",
+    "docs/decisions.md",
+    "docs/handoff-lab.md",
+    "docs/mockups/lab-wireframe.html",
+    "docs/prd.md",
+    "docs/security-checklist.md",
+    "lab/core.mjs",
+    "lab/server.mjs",
+    "lab/test/core.test.mjs",
+    "lab/test/fixtures/fake-claude.mjs",
+    "lab/test/fixtures/req2-guide.jsonl",
+    "lab/test/fixtures/req2-no-guide.jsonl",
+    "lab/test/server.test.mjs",
+    "practice/answer-keys/memo-this-week-key.md",
+    "practice/my-work-practice/CLAUDE.md",
+    "practice/my-work-practice/README.md",
+    "practice/my-work-practice/rules/preview-summary/rule.md",
+    "practice/my-work-practice/rules/quiz/rule.md",
+    "practice/my-work-practice/rules/todo-collect/rule.md",
+    "practice/my-work-practice/samples/lesson/coffee.md",
+    "practice/my-work-practice/samples/memo/this-week.md",
+    "results/README.md",
+    "results/outputs/README.md",
+    "results/outputs/guide/coffee-예습.md",
+    "results/outputs/guide/coffee-예습요약.md",
+    "results/outputs/guide/coffee-퀴즈.md",
+    "results/outputs/no-guide/coffee-문제.md",
+    "results/outputs/no-guide/coffee-예습-요약.md"
+  ],
+  "problems": []
+}

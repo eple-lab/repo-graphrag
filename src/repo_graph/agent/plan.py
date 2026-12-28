@@ -8,6 +8,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 조회 계획
+2026-12-28  eple  경량 에이전트 속성 추가
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 Text = Field(max_length=80)
-FLAGS = ("uses_agent", "uses_3d", "main_language")
+FLAGS = ("uses_agent", "light_agent", "uses_3d", "main_language")
 
 
 class Condition(BaseModel):
@@ -31,7 +32,7 @@ class Condition(BaseModel):
 
 class Flag(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    field: Literal["uses_agent", "uses_3d", "main_language"]
+    field: Literal["uses_agent", "light_agent", "uses_3d", "main_language"]
     value: str = Text
     exclude: bool = False
 

@@ -1,0 +1,74 @@
+{
+  "repo": "mockup-dessert",
+  "url": "https://github.com/eple-lab/mockup-dessert",
+  "sha": "e6c1cd30537f87cd78634fba1bed944df54e704e",
+  "languages": {
+    "TypeScript": 33149,
+    "JavaScript": 465,
+    "CSS": 365
+  },
+  "dependencies": [
+    {
+      "name": "next",
+      "path": "package.json"
+    },
+    {
+      "name": "react",
+      "path": "package.json"
+    },
+    {
+      "name": "react-dom",
+      "path": "package.json"
+    }
+  ],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [],
+    "src_folders": [
+      "api",
+      "products"
+    ],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": true
+  },
+  "paths": [
+    ".github/workflows/deploy-pages.yml",
+    ".gitignore",
+    "AGENTS.md",
+    "README.md",
+    "data/products.json",
+    "docs/PRD.md",
+    "docs/목업-데이터-판단.md",
+    "docs/선택-근거.md",
+    "eslint.config.mjs",
+    "next.config.ts",
+    "package-lock.json",
+    "package.json",
+    "src/app/api/products/[id]/route.ts",
+    "src/app/api/products/route.ts",
+    "src/app/globals.css",
+    "src/app/layout.tsx",
+    "src/app/not-found.tsx",
+    "src/app/page.tsx",
+    "src/app/products/[id]/edit/page.tsx",
+    "src/app/products/[id]/page.tsx",
+    "src/app/products/new/page.tsx",
+    "src/components/CategoryFilter.tsx",
+    "src/components/DeleteButton.tsx",
+    "src/components/Header.tsx",
+    "src/components/ProductCard.tsx",
+    "src/components/ProductForm.tsx",
+    "src/components/ProductImage.tsx",
+    "src/components/ProductList.tsx",
+    "src/components/ReadOnlyNotice.tsx",
+    "src/components/SoldOutBadge.tsx",
+    "src/lib/format.ts",
+    "src/lib/products.ts",
+    "src/lib/site.ts",
+    "src/lib/validate.ts",
+    "src/types/product.ts",
+    "tsconfig.json"
+  ],
+  "problems": []
+}

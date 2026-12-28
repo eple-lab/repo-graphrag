@@ -1,0 +1,22 @@
+{
+  "repo": "pair-programming",
+  "url": "https://github.com/eple-lab/pair-programming",
+  "sha": "8c5231135696619984d2feb27e2d3f11b7880d3c",
+  "languages": {
+    "HTML": 23828
+  },
+  "dependencies": [],
+  "layout": {
+    "root_index_html": true,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": true
+  },
+  "paths": [
+    "README.md",
+    "index.html"
+  ],
+  "problems": []
+}

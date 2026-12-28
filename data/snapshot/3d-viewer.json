@@ -1,0 +1,52 @@
+{
+  "repo": "3d-viewer",
+  "url": "https://github.com/eple-lab/3d-viewer",
+  "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727",
+  "languages": {
+    "Python": 50635,
+    "Jupyter Notebook": 42856,
+    "HTML": 24619,
+    "Shell": 2256,
+    "PowerShell": 503
+  },
+  "dependencies": [],
+  "layout": {
+    "root_index_html": true,
+    "notebooks": [
+      "notebook/room3d.ipynb"
+    ],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": true
+  },
+  "paths": [
+    ".gitattributes",
+    ".gitignore",
+    ".nojekyll",
+    "README.md",
+    "data/measurements.json",
+    "docs/ARCHITECTURE.md",
+    "docs/CAPTURE.md",
+    "docs/LIMITATIONS.md",
+    "docs/MEASUREMENTS.md",
+    "docs/PRD.md",
+    "docs/PUBLISHING.md",
+    "docs/RUNNING.md",
+    "index.html",
+    "notebook/build_nb.py",
+    "notebook/room3d.ipynb",
+    "scene.sog",
+    "scripts/capture_server.py",
+    "scripts/colab-code.sh",
+    "scripts/colab.sh",
+    "scripts/inspect_sog.py",
+    "scripts/make_figures.py",
+    "scripts/make_light.py",
+    "scripts/run_notebook.py",
+    "scripts/serve.ps1",
+    "scripts/wsl-keyring.sh",
+    "scripts/wsl-setup.sh"
+  ],
+  "problems": []
+}

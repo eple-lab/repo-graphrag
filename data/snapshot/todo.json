@@ -1,0 +1,79 @@
+{
+  "repo": "todo",
+  "url": "https://github.com/eple-lab/todo",
+  "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267",
+  "languages": {
+    "JavaScript": 75697,
+    "PLpgSQL": 6738,
+    "CSS": 5594,
+    "HTML": 2589
+  },
+  "dependencies": [
+    {
+      "name": "@supabase/ssr",
+      "path": "package.json"
+    },
+    {
+      "name": "@supabase/supabase-js",
+      "path": "package.json"
+    },
+    {
+      "name": "express",
+      "path": "package.json"
+    }
+  ],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [
+      "render.yaml"
+    ],
+    "scheduled_workflows": [],
+    "has_pages": true
+  },
+  "paths": [
+    ".env.example",
+    ".github/workflows/pages.yml",
+    ".gitignore",
+    "README.md",
+    "Review.md",
+    "db.js",
+    "db/common.js",
+    "db/schema.sql",
+    "db/sqlite.js",
+    "db/supabase.js",
+    "db/supabase/01_schema.sql",
+    "db/supabase/02_cron.sql",
+    "docs/PRD.md",
+    "docs/README.md",
+    "docs/api.md",
+    "docs/architecture.md",
+    "docs/bugfix.md",
+    "docs/business-rules.md",
+    "docs/database.md",
+    "docs/decisions.md",
+    "docs/deployment.md",
+    "docs/operations.md",
+    "docs/retrospective.md",
+    "docs/roadmap.md",
+    "docs/security.md",
+    "docs/supabase-setup.md",
+    "docs/test-report-2026-10-31.md",
+    "docs/testing.md",
+    "docs/verification.md",
+    "package-lock.json",
+    "package.json",
+    "public/app.js",
+    "public/demo-api.js",
+    "public/index.html",
+    "public/style.css",
+    "render.yaml",
+    "scripts/rls-check.mjs",
+    "server.js",
+    "supabase.js",
+    "test/api.test.mjs",
+    "test/ui/form-state.check.js"
+  ],
+  "problems": []
+}

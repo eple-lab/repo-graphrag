@@ -6,6 +6,7 @@
 2026-12-28  eple  처음 작성 — 계획과 답변 지시문
 2026-12-28  eple  전후 비교가 공정하도록 DEPENDS_ON과 USES_TECH의 설명을 같게
 2026-12-28  eple  언어는 직접 물었을 때만 연결에 쓰게 함(전후 모두)
+2026-12-28  eple  경량 에이전트 설명 추가
 """
 
 from __future__ import annotations
@@ -70,7 +71,7 @@ def plan_prompt(repos: list[str], relations: dict[str, list[str]], features: lis
     lines = [f"- {rel}: {MEANING[rel].format(values=', '.join(values))}" for rel, values in relations.items()]
     extra = ""
     if has_flags:
-        extra += '[속성] flags에 적는다. uses_agent: 에이전트 프로젝트인가(value는 "true"나 "false"), uses_3d: 3D를 쓰는가(같음), main_language: 가장 많이 쓴 언어 하나. 질문이 "주요 언어"를 물을 때만 쓰고, 어떤 언어가 들어 있는지는 USES_LANGUAGE로 찾는다\n'
+        extra += '[속성] flags에 적는다. uses_agent: 에이전트 프로젝트인가(value는 "true"나 "false"), light_agent: 챗봇에 가까운 경량 에이전트인가(같음. 질문이 "경량"을 말할 때만), uses_3d: 3D를 쓰는가(같음), main_language: 가장 많이 쓴 언어 하나. 질문이 "주요 언어"를 물을 때만 쓰고, 어떤 언어가 들어 있는지는 USES_LANGUAGE로 찾는다\n'
     if features:
         extra += f"[기능] {', '.join(features)}\n"
     hint = "- feature: 어떤 기능을 어느 프로젝트의 어떤 파일에서 만들었는지, 이유가 어디 있는지 찾는다. feature에 [기능] 가운데 하나를 적는다.\n"

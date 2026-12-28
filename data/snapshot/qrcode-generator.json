@@ -1,0 +1,22 @@
+{
+  "repo": "qrcode-generator",
+  "url": "https://github.com/eple-lab/qrcode-generator",
+  "sha": "3e0300d42287519a609efbf77ab4f13e1a1e5b5a",
+  "languages": {
+    "HTML": 67840
+  },
+  "dependencies": [],
+  "layout": {
+    "root_index_html": true,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": true
+  },
+  "paths": [
+    "README.md",
+    "index.html"
+  ],
+  "problems": []
+}
