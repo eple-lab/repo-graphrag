@@ -9,6 +9,7 @@
 6. 결과 확인 화면(/check)을 붙인다. CHECK_SCREEN=0이면 붙이지 않고 gradio도 불러오지 않는다.
 7. 그래프 화면(/graph, /graph/v0, /graph/<저장소>)과 그 데이터를 준다. 그래프에 있는 저장소만 연다.
 8. 준비된 질문은 평가 때 저장한 답을 키 없이 준다. 모델을 부르지 않는다.
+9. 큰 요청은 앱이 읽기 전에 끊는다(web/limit.py).
 
 근거: docs/decisions/0006-deploy-demo.md, 0011-two-screens.md, 0013-all-public-repos.md, docs/01-prd.md 보안
 
@@ -21,6 +22,7 @@
 2026-12-28  eple  문서 종류와 저장소 생성일 추가
 2026-12-29  eple  AI 모델 추가
 2026-12-29  eple  준비된 질문의 저장된 답 추가
+2026-12-29  eple  큰 요청을 읽기 전에 끊음
 """
 
 from __future__ import annotations
@@ -49,6 +51,7 @@ from repo_graph.graph.store import load_graph, neighborhood
 from repo_graph.llm.base import LLMAuthError, LLMBusyError, LLMClient, LLMError
 from repo_graph.llm.factory import PROVIDERS, make_client
 from repo_graph.viz.render import cards, graph_data
+from repo_graph.web.limit import BodyLimit
 
 STATIC = Path(__file__).parent / "static"
 DATA = Path(__file__).parents[3] / "data" / "triples.json"
@@ -196,6 +199,8 @@ def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = ma
     }
     views = graph_views(data, graph, check_screen)
     app = FastAPI(title="프로젝트 그래프", docs_url=None, redoc_url=None, openapi_url=None)
+
+    app.add_middleware(BodyLimit)  # 먼저 넣어야 거절한 응답에도 아래의 머리글이 붙는다
 
     @app.middleware("http")
     async def add_headers(request, call_next):

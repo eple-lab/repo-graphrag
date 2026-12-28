@@ -104,3 +104,36 @@ def test_bad_questions_do_not_break_the_server(client, question):
 def test_only_asking_accepts_a_post(client):
     writable = {(route.path, method) for route in client.app.routes for method in getattr(route, "methods", None) or ()} - {("/api/ask", "POST")}
     assert {method for _, method in writable} <= {"GET", "HEAD"}
+
+
+BIG = b'{"question": "' + b"x" * 20_000 + b'", "key": "' + KEY.encode() + b'"}'
+
+
+def test_big_request_is_refused_before_it_is_read(client):
+    """길이를 알려 준 요청과, 조각으로 나눠 길이를 숨긴 요청 모두 막는다."""
+    sent = []
+
+    def pieces():
+        for _ in range(1000):
+            sent.append(1)
+            yield b"x" * 1000
+
+    for body in (BIG, pieces()):
+        res = client.post("/api/ask", content=body, headers={"Content-Type": "application/json"})
+        assert res.status_code == 413 and "질문" in res.json()["message"] and KEY not in res.text
+        assert res.headers["x-content-type-options"] == "nosniff" and res.headers["cache-control"] == "no-store"
+    for path in ("/", "/api/search"):
+        assert client.request("GET", path, content=BIG).status_code == 413
+
+
+@pytest.mark.parametrize("length", ["-1", "x", "", "9" * 30])
+def test_a_false_length_does_not_open_the_door(client, length):
+    res = client.post("/api/ask", content=BIG, headers={"Content-Type": "application/json", "Content-Length": length})
+    assert res.status_code in (400, 413) and KEY not in res.text
+
+
+def test_the_longest_allowed_question_still_works(monkeypatch):
+    monkeypatch.setenv("CHECK_SCREEN", "0")
+    client = TestClient(create_app(DATA, lambda provider, key: Model({"goal": "unknown"})))
+    body = {"question": "👨‍💻" * 100, "key": "k" * 200}
+    assert client.post("/api/ask", json=body).status_code == 200
