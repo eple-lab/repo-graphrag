@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  둘러보기 화면. 프로젝트를 눌러 구현 사례와 파일까지 펼친다.
+  근거: docs/decisions/0011-two-screens.md
+  이력
+  2026-12-28  eple  처음 작성
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프로젝트 그래프</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>프로젝트 그래프</h1>
+    <div class="search">
+      <input id="q" type="search" maxlength="100" autocomplete="off" aria-label="찾기"
+             placeholder="무엇을 찾나요? 예: 인젝션 방어, 네온, 랭그래프">
+      <ul id="results" hidden></ul>
+    </div>
+  </header>
+  <main>
+    <section class="tree-side" aria-label="프로젝트 목록">
+      <div class="filters">
+        <label>에이전트 <select id="f-agent"><option value="">전체</option><option value="true">사용</option><option value="false">사용 안 함</option></select></label>
+        <label>3D <select id="f-3d"><option value="">전체</option><option value="true">사용</option><option value="false">사용 안 함</option></select></label>
+        <label>주요 언어 <select id="f-lang"><option value="">전체</option></select></label>
+      </div>
+      <p id="count" class="muted" aria-live="polite"></p>
+      <ul id="tree"></ul>
+    </section>
+    <section id="detail" tabindex="-1" aria-label="고른 항목"></section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

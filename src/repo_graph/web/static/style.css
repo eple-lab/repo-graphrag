@@ -1,0 +1,67 @@
+/* 둘러보기 화면 모양. 진청 바탕과 민트 포인트, 밝은 테마도 함께 둔다.
+   이력
+   2026-12-28  eple  처음 작성 */
+:root {
+  --bg: #0b1424; --panel: #12203a; --line: rgba(160, 180, 220, .16); --text: #e8eef8; --sub: #a9b6cc;
+  --mint: #14b8a6; --mint-soft: rgba(20, 184, 166, .14); --warn: #ffb86b; --warn-soft: rgba(255, 184, 107, .1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f8fb; --panel: #fff; --line: rgba(20, 40, 80, .14); --text: #0f1b30; --sub: #44536d;
+    --mint: #0b7f75; --mint-soft: rgba(13, 148, 136, .08); --warn: #9a5315; --warn-soft: rgba(181, 101, 29, .07);
+    color-scheme: light;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, "Malgun Gothic", sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+a { color: var(--mint); overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+ul { list-style: none; margin: 0; padding: 0; }
+header { display: flex; align-items: center; gap: 24px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 18px; margin: 0; white-space: nowrap; }
+.search { position: relative; flex: 1; max-width: 640px; }
+.search input { width: 100%; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+#results { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; right: 0; max-height: 60vh; overflow: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); }
+#results button { display: flex; justify-content: space-between; gap: 12px; width: 100%; }
+#results p { margin: 0; padding: 8px 10px; }
+main { display: grid; grid-template-columns: minmax(320px, 5fr) minmax(0, 7fr); gap: 20px; padding: 20px 24px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--sub); }
+.filters select { margin-left: 4px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); }
+.muted { color: var(--sub); font-size: 14px; margin: 10px 0; }
+.row { display: block; width: 100%; padding: 7px 10px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.row:hover { background: var(--mint-soft); }
+.row.on { background: var(--mint-soft); box-shadow: inset 3px 0 0 var(--mint); }
+.row[aria-expanded]::before { content: "▸"; display: inline-block; width: 1.2em; color: var(--mint); }
+.row[aria-expanded="true"]::before { content: "▾"; }
+#tree > li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px; margin-bottom: 10px; }
+#tree > li > .row { font-weight: 700; }
+#tree ul { margin-left: 16px; padding-left: 8px; border-left: 1px solid var(--line); }
+#detail { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; align-self: start; min-height: 260px; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow: auto; scrollbar-width: thin; }
+#detail h2 { margin: 0 0 6px; font-size: 22px; overflow-wrap: anywhere; }
+#detail h3 { margin: 20px 0 6px; font-size: 15px; color: var(--sub); }
+#detail p { margin: 6px 0; }
+.kind { color: var(--mint); font-size: 14px; font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; background: var(--mint-soft); font-size: 14px; }
+button.tag { cursor: pointer; }
+button.tag:hover { border-color: var(--mint); }
+.limit { padding: 10px 14px; border-radius: 10px; background: var(--warn-soft); }
+.limit b, .first { color: var(--warn); }
+.first { font-weight: 700; font-size: 14px; }
+.case { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 10px 0; }
+#detail .case > h3 { margin: 0; font-size: 16px; color: var(--text); }
+#detail .back { display: none; margin-bottom: 12px; }
+.files li { padding: 2px 0; }
+@media (max-width: 860px) {
+  header { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 16px; }
+  .search { max-width: none; }
+  main { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .row { padding-block: 10px; }
+  #detail .back { display: inline-block; padding: 8px 16px; }
+  #detail { position: static; max-height: none; padding: 18px; scroll-margin-top: 12px; }
+}
