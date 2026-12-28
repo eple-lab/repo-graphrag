@@ -105,7 +105,7 @@ repo-graphrag/
 ├── requirements.txt          # (배포 때 만듦) uv.lock에서 내보냄
 ├── .env.example
 ├── README.md
-└── REPORT.md                 # (마무리 때 씀)
+└── REPORT.md                 # 한 편으로 읽는 보고서
 ```
 
 ### 지킬 것
