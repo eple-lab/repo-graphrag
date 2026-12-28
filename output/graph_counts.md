@@ -15,20 +15,20 @@
 | Domain | 0 | 10 | +10 |
 | Helper | 0 | 6 | +6 |
 | Metric | 0 | 9 | +9 |
-| Service | 0 | 11 | +11 |
+| Service | 0 | 13 | +13 |
 | Tech | 0 | 40 | +40 |
-| **노드 합계** | **77** | **122** | **+45** |
+| **노드 합계** | **77** | **124** | **+47** |
 | USES_LANGUAGE | 66 | 66 | +0 |
 | DEPENDS_ON | 80 | 0 | -80 |
 | HAS_ARCHITECTURE | 0 | 28 | +28 |
 | IN_DOMAIN | 0 | 23 | +23 |
+| INTEGRATES_WITH | 0 | 22 | +22 |
 | MEASURED_BY | 0 | 22 | +22 |
 | DEPLOYED_ON | 0 | 16 | +16 |
 | USES_TECH | 0 | 71 | +71 |
 | USES_HELPER | 0 | 9 | +9 |
-| INTEGRATES_WITH | 0 | 15 | +15 |
 | USES_DATABASE | 0 | 5 | +5 |
-| **관계 합계** | **146** | **255** | **+109** |
+| **관계 합계** | **146** | **262** | **+116** |
 
 ## v1 상세 층
 

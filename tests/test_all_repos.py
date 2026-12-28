@@ -24,8 +24,8 @@ REPOS = {n for k, n in V1 if k == "Repo"}
 def test_sizes():
     assert len(REPOS) == 23 and (V0.number_of_nodes(), V0.number_of_edges()) == (77, 146)
     base = load_graph(DATA / "triples.json", "v1")
-    assert (base.number_of_nodes(), base.number_of_edges()) == (122, 255)
-    assert (V1.number_of_nodes(), V1.number_of_edges()) == (122 + 315, 255 + 396)
+    assert (base.number_of_nodes(), base.number_of_edges()) == (124, 262)
+    assert (V1.number_of_nodes(), V1.number_of_edges()) == (124 + 315, 262 + 396)
 
 
 def test_snapshots_match_the_allow_list_and_hold_no_text():
@@ -53,9 +53,15 @@ def test_light_agents_are_not_counted_as_agents():
     assert [n for _, n in V1 if V1.nodes[_, n].get("team")] == ["pack-flow"]
 
 
+def test_run_environments():
+    users = lambda name: {n for _, n in V1.predecessors(("Service", name))}
+    assert users("Google Colab") == {"3d-viewer", "docu-revive-ocr", "flux-pose-controller", "task-hive"}
+    assert users("ngrok") == {"book-paper-library", "llm-chatbot", "task-hive"}
+
+
 def test_words_people_use():
     for word, name in {"드라마 뉴스레터": "drama-newsletter", "수파베이스": "Supabase", "쇼핑몰": "쇼핑·커머스", "블로그": "eple-lab.github.io",
-                       "분류 성능 평가": "LLM 성능 평가", "구글 시트": "Google Sheets"}.items():
+                       "분류 성능 평가": "LLM 성능 평가", "구글 시트": "Google Sheets", "코랩": "Google Colab"}.items():
         assert search(V1, word)[0]["name"] == name, word
 
 

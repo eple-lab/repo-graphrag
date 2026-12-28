@@ -2453,7 +2453,6 @@
         "uses_3d": true,
         "team": false,
         "absent": [
-          "Service",
           "Database"
         ]
       },
@@ -2467,7 +2466,6 @@
         "uses_3d": false,
         "team": false,
         "absent": [
-          "Service",
           "Database"
         ]
       },
@@ -2554,7 +2552,6 @@
         "uses_3d": false,
         "team": false,
         "absent": [
-          "Service",
           "Deployment",
           "Database"
         ]
@@ -2597,7 +2594,6 @@
         "uses_3d": false,
         "team": false,
         "absent": [
-          "Service",
           "Deployment",
           "Database"
         ]
@@ -3242,6 +3238,15 @@
       },
       {
         "type": "Service",
+        "name": "Google Colab",
+        "aliases": [
+          "Colab",
+          "코랩"
+        ],
+        "kind": "실행 환경"
+      },
+      {
+        "type": "Service",
         "name": "Google Sheets",
         "aliases": [
           "구글 스프레드시트",
@@ -3299,6 +3304,14 @@
         "name": "ip-api.com",
         "aliases": [],
         "kind": "데이터 출처"
+      },
+      {
+        "type": "Service",
+        "name": "ngrok",
+        "aliases": [
+          "엔그록"
+        ],
+        "kind": "실행 환경"
       },
       {
         "type": "Service",
@@ -3686,6 +3699,19 @@
       {
         "h": "3d-viewer",
         "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "Google Colab",
+        "t_type": "Service",
+        "source": {
+          "repo": "3d-viewer",
+          "path": "notebook/room3d.ipynb",
+          "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "3d-viewer",
+        "h_type": "Repo",
         "r": "MEASURED_BY",
         "t": "처리 시간",
         "t_type": "Metric",
@@ -3884,6 +3910,19 @@
         "source": {
           "repo": "book-paper-library",
           "path": "README.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "ngrok",
+        "t_type": "Service",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/03-architecture.md",
           "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
         },
         "method": "confirmed"
@@ -4821,6 +4860,19 @@
       {
         "h": "docu-revive-ocr",
         "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "Google Colab",
+        "t_type": "Service",
+        "source": {
+          "repo": "docu-revive-ocr",
+          "path": "notebooks/ocr_table_colab.ipynb",
+          "sha": "02fbcd757289a7928d11333fa067b458ee377781"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "docu-revive-ocr",
+        "h_type": "Repo",
         "r": "MEASURED_BY",
         "t": "정확도",
         "t_type": "Metric",
@@ -5214,6 +5266,19 @@
         "source": {
           "repo": "flux-pose-controller",
           "path": "README.md",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "Google Colab",
+        "t_type": "Service",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "pose_tool.ipynb",
           "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
         },
         "method": "confirmed"
@@ -6106,6 +6171,19 @@
         "method": "confirmed"
       },
       {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "ngrok",
+        "t_type": "Service",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": "config.py",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "confirmed"
+      },
+      {
         "h": "mockup-dessert",
         "h_type": "Repo",
         "r": "USES_TECH",
@@ -6790,6 +6868,32 @@
         "source": {
           "repo": "task-hive",
           "path": "app/services/weather.py",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "Google Colab",
+        "t_type": "Service",
+        "source": {
+          "repo": "task-hive",
+          "path": "colab/task_hive_server.ipynb",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "ngrok",
+        "t_type": "Service",
+        "source": {
+          "repo": "task-hive",
+          "path": "colab/README.md",
           "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
         },
         "method": "confirmed"

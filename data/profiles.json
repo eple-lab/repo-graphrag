@@ -36,6 +36,7 @@
   "service_kinds": {
     "Discord": "메신저",
     "DuckDuckGo": "데이터 출처",
+    "Google Colab": "실행 환경",
     "Google Sheets": "데이터 저장",
     "Google 로그인": "로그인",
     "Hugging Face Daily Papers": "데이터 출처",
@@ -44,6 +45,7 @@
     "Supabase": "클라우드 DB",
     "YouTube": "영상",
     "ip-api.com": "데이터 출처",
+    "ngrok": "실행 환경",
     "wttr.in": "데이터 출처"
   },
   "repos": {
@@ -140,7 +142,9 @@
       "domain": {
         "이미지·영상": "README.md"
       },
-      "service": {},
+      "service": {
+        "Google Colab": "notebook/room3d.ipynb"
+      },
       "metric": {
         "처리 시간": "data/measurements.json"
       },
@@ -165,7 +169,9 @@
       "domain": {
         "문서·지식": "README.md"
       },
-      "service": {},
+      "service": {
+        "ngrok": "docs/03-architecture.md"
+      },
       "metric": {
         "정확도": "docs/07-wrap-up.md",
         "검색 적중률": "docs/07-wrap-up.md",
@@ -241,7 +247,9 @@
       "domain": {
         "문서·지식": "README.md"
       },
-      "service": {},
+      "service": {
+        "Google Colab": "notebooks/ocr_table_colab.ipynb"
+      },
       "metric": {
         "정확도": "docs/review.md",
         "처리 시간": "docs/review.md"
@@ -304,7 +312,9 @@
       "domain": {
         "이미지·영상": "README.md"
       },
-      "service": {},
+      "service": {
+        "Google Colab": "pose_tool.ipynb"
+      },
       "metric": {
         "처리 시간": "samples/experiment_log.md"
       },
@@ -353,7 +363,8 @@
       "service": {
         "DuckDuckGo": "server.py",
         "wttr.in": "server.py",
-        "ip-api.com": "server.py"
+        "ip-api.com": "server.py",
+        "ngrok": "config.py"
       },
       "metric": {},
       "deployment": {},
@@ -458,7 +469,9 @@
         "업무 관리": "README.md"
       },
       "service": {
-        "Open-Meteo": "app/services/weather.py"
+        "Open-Meteo": "app/services/weather.py",
+        "Google Colab": "colab/task_hive_server.ipynb",
+        "ngrok": "colab/README.md"
       },
       "metric": {
         "재현율": "eval/results/20261118-011158_qwen4b-colab.md",

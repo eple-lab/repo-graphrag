@@ -104,7 +104,7 @@ v0은 언어와 의존성 패키지만 담아 "어떤 패키지가 설치돼 있
 | MEASURED_BY, DEPLOYED_ON, USES_DATABASE | 0 | 2, 4, 1 | +7 |
 | **관계 합계** | **43** | **63** | **+20** |
 
-출처는 `build_graph.py`입니다. 지금의 [개수 표](output/graph_counts.md)는 23개 기준입니다. 위 표는 저장소 4개일 때의 값입니다. 23개로 늘린 뒤에는 v0이 노드 77·관계 146, v1이 노드 122·관계 255, 상세 층이 노드 315·관계 396입니다([D-0013](docs/decisions/0013-all-public-repos.md)).
+출처는 `build_graph.py`입니다. 지금의 [개수 표](output/graph_counts.md)는 23개 기준입니다. 위 표는 저장소 4개일 때의 값입니다. 23개로 늘린 뒤에는 v0이 노드 77·관계 146, v1이 노드 124·관계 262, 상세 층이 노드 315·관계 396입니다([D-0013](docs/decisions/0013-all-public-repos.md)).
 
 ### 무엇이 달라졌나
 

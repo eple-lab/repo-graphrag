@@ -49,6 +49,8 @@
     "Neon": ["네온"],
     "Supabase": ["수파베이스"],
     "YouTube": ["유튜브"],
+    "Google Colab": ["코랩", "Colab"],
+    "ngrok": ["엔그록"],
     "Google Sheets": ["구글 시트", "구글 스프레드시트"]
   },
   "Metric": {
