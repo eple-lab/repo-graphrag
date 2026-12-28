@@ -6,6 +6,7 @@
 3. 새 질문은 방문자가 보낸 키로만 답한다. 키는 요청을 처리하는 동안만 쓰고 저장하거나 기록하지 않는다.
 4. 새 질문의 횟수를 방문자별, 전체로 제한한다.
 5. 바깥 스크립트와 다른 사이트의 틀 안에 넣기를 막는 머리글을 붙인다.
+6. 결과 확인 화면(/check)을 붙인다. CHECK_SCREEN=0이면 붙이지 않고 gradio도 불러오지 않는다.
 
 근거: docs/decisions/0006-deploy-demo.md, 0011-two-screens.md, docs/01-prd.md 보안
 
@@ -13,11 +14,13 @@
 2026-12-28  eple  처음 작성 — 둘러보기와 검색
 2026-12-28  eple  방문자 키로 새 질문 받기 추가
 2026-12-28  eple  Gemini와 OpenAI 가운데 고르기 추가
+2026-12-28  eple  결과 확인 화면 붙이기와 끄는 설정 추가
 """
 
 from __future__ import annotations
 
 import logging
+import os
 import time
 from collections import deque
 from collections.abc import Callable
@@ -38,12 +41,15 @@ from repo_graph.llm.factory import PROVIDERS, make_client
 
 STATIC = Path(__file__).parent / "static"
 DATA = Path(__file__).parents[3] / "data" / "triples.json"
+RESULTS = Path(__file__).parents[3] / "output" / "evaluation" / "results.json"
 HEADERS = {
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; "
                                "form-action 'none'; frame-ancestors 'none'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
 }
+# 결과 확인 화면은 Gradio가 인라인 스크립트를 쓰므로 CSP는 빼고 나머지만 붙인다
+CHECK_HEADERS = {name: value for name, value in HEADERS.items() if name != "Content-Security-Policy"}
 
 PER_VISITOR, PER_SERVER, WINDOW = 6, 30, 60.0  # 60초 동안의 새 질문 수
 log = logging.getLogger("repo_graph.web")
@@ -82,23 +88,26 @@ class RateLimit:
             times.popleft()
 
 
-def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = make_client) -> FastAPI:
+def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = make_client,
+               results: Path = RESULTS) -> FastAPI:
     """서버를 만든다. 그래프 데이터가 틀리면 켜지지 않는다."""
     graph = load_graph(data, "v1", detail=True)
+    check_screen = os.environ.get("CHECK_SCREEN", "1") != "0"
     keep = ("url", "main_language", "uses_agent", "uses_3d", "absent", "summary", "limit", "first_choice", "kind", "aliases")
     payload = {
         "nodes": [{"type": kind, "name": name, **{k: d[k] for k in keep if k in d}}
                   for (kind, name), d in graph.nodes(data=True)],
         "edges": [{"h": list(h), "r": r, "t": list(t), "path": d["source"]["path"]}
                   for h, t, r, d in graph.edges(keys=True, data=True)],
+        "check": check_screen,
     }
     app = FastAPI(title="프로젝트 그래프", docs_url=None, redoc_url=None, openapi_url=None)
 
     @app.middleware("http")
     async def add_headers(request, call_next):
         response = await call_next(request)
-        if not request.url.path.startswith("/check"):
-            response.headers.update(HEADERS)
+        path = request.url.path
+        response.headers.update(CHECK_HEADERS if path == "/check" or path.startswith("/check/") else HEADERS)
         return response
 
     @app.get("/")
@@ -159,4 +168,8 @@ def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = ma
         return {"ok": True}
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    if check_screen:
+        from repo_graph.web.check import mount
+
+        app = mount(app, data, results)
     return app

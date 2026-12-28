@@ -11,10 +11,13 @@
  *
  * 이력
  * 2026-12-28  eple  처음 작성
+ * 2026-12-28  eple  서버가 켜 둔 경우에만 결과 확인 링크를 보임
+ * 2026-12-28  eple  언어와 보조 도구 묶음 추가
  */
 const KIND = { Repo: '프로젝트', Implementation: '구현 사례', Feature: '기능', Tech: '기술', Architecture: '아키텍처', Domain: '도메인',
-  Service: '외부 서비스', Metric: '평가지표', Deployment: '배포', Database: 'DB', File: '파일', Document: '이유를 적은 문서' }
-const GROUPS = ['Implementation', 'Tech', 'Architecture', 'Domain', 'Service', 'Database', 'Deployment', 'Metric']
+  Service: '외부 서비스', Metric: '평가지표', Deployment: '배포', Database: 'DB', Language: '언어',
+  Helper: '보조 도구', File: '파일', Document: '이유를 적은 문서' }
+const GROUPS = ['Implementation', 'Tech', 'Architecture', 'Domain', 'Service', 'Database', 'Deployment', 'Metric', 'Language', 'Helper']
 const $ = (id) => document.getElementById(id)
 const key = (type, name) => `${type}:${name}`
 const nodes = new Map()
@@ -109,7 +112,7 @@ const VIEWS = {
     ...GROUPS.flatMap((type) => {
       const items = out(n.id, type)
       const empty = n.absent.includes(type) ? '없음' : '확인하지 않음'
-      if (!items.length && (type === 'Tech' || type === 'Implementation')) return []
+      if (!items.length && ['Tech', 'Implementation', 'Language', 'Helper'].includes(type)) return []
       return [el('h3', { textContent: KIND[type] }), items.length
         ? el('div', { className: 'tags' }, ...items.map((x) => tag(x, x.kind ? `${x.name} · ${x.kind}` : shortName(x))))
         : el('p', { className: 'muted', textContent: empty })]
@@ -190,6 +193,7 @@ async function start() {
     const data = await res.json()
     for (const n of data.nodes) nodes.set(key(n.type, n.name), { ...n, id: key(n.type, n.name) })
     edges = data.edges.map((e) => ({ from: key(...e.h), to: key(...e.t), rel: e.r }))
+    $('go-check').hidden = data.check !== true
   } catch {
     $('count').textContent = '그래프를 불러오지 못했어요. 새로고침해 주세요.'
     return

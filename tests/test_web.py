@@ -133,3 +133,11 @@ def test_provider_is_chosen_from_the_list():
     assert client.post("/api/ask", json={"question": "질문", "key": SECRET, "provider": "openai"}).status_code == 200
     assert client.post("/api/ask", json={"question": "질문", "key": SECRET, "provider": "opencode"}).status_code == 422
     assert keys == [("openai", SECRET)]
+
+
+def test_every_relation_and_kind_has_a_korean_name():
+    from repo_graph.domain.schema import DETAIL, V1
+
+    ask_js, app_js = ((STATIC / name).read_text("utf-8") for name in ("ask.js", "app.js"))
+    for relation, (_, kind) in (V1 | DETAIL).items():
+        assert f"{relation}:" in ask_js and f"{kind}:" in app_js
