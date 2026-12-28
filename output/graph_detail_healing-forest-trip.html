@@ -1,5 +1,5 @@
 <html>
-    <head><meta name="viewport" content="width=device-width, initial-scale=1"><title>구현 사례 층: cue-route</title>
+    <head><meta name="viewport" content="width=device-width, initial-scale=1"><title>구현 사례 층: healing-forest-trip</title>
         <meta charset="utf-8">
         
             <script>function neighbourhoodHighlight(params) {
@@ -234,7 +234,7 @@ function highlightFilter(filter) {
 
              #mynetwork {
                  width: 100%;
-                 height: 720px;
+                 height: 680px;
                  background-color: #ffffff;
                  border: 1px solid lightgray;
                  position: relative;
@@ -250,7 +250,7 @@ function highlightFilter(filter) {
     </head>
 
 
-    <body><style>body{font-family:system-ui,sans-serif;margin:16px;color:#1c2733}h1{font-size:20px;margin:0 0 4px}ul.legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;padding:0;margin:8px 0;font-size:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}.legend b.new{display:inline-block;width:22px;height:3px;background:#e07b39;margin:0 5px 4px 0}</style><h1>구현 사례 층: cue-route</h1><div>노드 27개 · 관계 27개</div><ul class="legend"><li><i style="background:#1f4e79"></i>프로젝트</li><li><i style="background:#e07b39"></i>구현 사례</li><li><i style="background:#5b9a68"></i>기능</li><li><i style="background:#b0b7bf"></i>파일</li><li><i style="background:#d4a72c"></i>이유 문서</li></ul>
+    <body><style>body{font-family:system-ui,sans-serif;margin:16px;color:#1c2733}h1{font-size:20px;margin:0 0 4px}nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px;font-size:14px}a{color:#1f4e79}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:30px}.bar label{cursor:pointer}.bar button,#card button{font:inherit;font-size:13px;padding:2px 8px;cursor:pointer;background:#fff;color:#1c2733;border:1px solid #aab4be;border-radius:6px}ul.legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;padding:0;margin:8px 0;font-size:14px}.legend li[hidden],#card[hidden],#card a[hidden]{display:none}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}.legend i.diamond{border-radius:0;transform:rotate(45deg) scale(.8)}.legend b.new{display:inline-block;width:22px;height:3px;background:#e07b39;margin:0 5px 4px 0}#card{position:fixed;right:28px;top:140px;width:250px;max-height:60vh;overflow:auto;box-sizing:border-box;z-index:20;background:#fff;border:1px solid #aab4be;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:12px 14px;font-size:14px;overflow-wrap:anywhere}#card h2{font-size:16px;margin:0 0 6px}#card p{margin:3px 0}#card a{display:block;margin:8px 0}@media (max-width:600px){#card{left:8px;right:8px;top:auto;bottom:8px;width:auto}}</style><nav><a href="graph_v1.html">← 전체 그래프로</a><a href="graph_detail_cue-route.html">cue-route</a><a href="graph_detail_discord-newsletter.html">discord-newsletter</a><b aria-current="page">healing-forest-trip</b><a href="graph_detail_json-viewer.html">json-viewer</a></nav><h1>구현 사례 층: healing-forest-trip</h1><div class="bar"><span>노드 <span id="node-count">24</span>개 · 관계 <span id="edge-count">24</span>개</span></div><ul class="legend"><li><i style="background:#1f4e79"></i>프로젝트</li><li><i style="background:#e07b39"></i>구현 사례</li><li><i style="background:#5b9a68"></i>기능</li><li><i style="background:#b0b7bf"></i>파일</li><li><i style="background:#d4a72c"></i>이유 문서</li></ul>
         <div class="card" style="width: 100%">
             
             
@@ -289,8 +289,8 @@ function highlightFilter(filter) {
                   
 
                   // parsing and collecting nodes and edges from the python
-                  nodes = new vis.DataSet([{"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:cue-route/docs/04-evaluation.md", "label": "docs/04-evaluation.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: cue-route/docs/04-evaluation.md"}, {"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:cue-route/docs/05-security.md", "label": "docs/05-security.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: cue-route/docs/05-security.md"}, {"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:cue-route/docs/09-models.md", "label": "docs/09-models.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: cue-route/docs/09-models.md"}, {"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:cue-route/docs/decisions/0009-router-candidates.md", "label": "decisions/0009-router-candidates.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: cue-route/docs/decisions/0009-router-candidates.md"}, {"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:cue-route/docs/decisions/0014-demo-scope.md", "label": "decisions/0014-demo-scope.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: cue-route/docs/decisions/0014-demo-scope.md"}, {"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:cue-route/docs/decisions/0016-evalset-in-two-rounds.md", "label": "decisions/0016-evalset-in-two-rounds.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: cue-route/docs/decisions/0016-evalset-in-two-rounds.md"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "label": "LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:\ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "label": "\ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: \ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:\ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "label": "\ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:\uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "label": "\uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: \uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:\ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "label": "\ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: \ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/.github/workflows/pages.yml", "label": "workflows/pages.yml", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/.github/workflows/pages.yml"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/scripts/evaluate.py", "label": "scripts/evaluate.py", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/scripts/evaluate.py"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/scripts/record_demo.py", "label": "scripts/record_demo.py", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/scripts/record_demo.py"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/src/cue_route/injection.py", "label": "cue_route/injection.py", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/src/cue_route/injection.py"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/src/cue_route/llm/base.py", "label": "llm/base.py", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/src/cue_route/llm/base.py"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/src/cue_route/llm/claude_cli.py", "label": "llm/claude_cli.py", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/src/cue_route/llm/claude_cli.py"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/src/cue_route/llm/google_api.py", "label": "llm/google_api.py", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/src/cue_route/llm/google_api.py"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/src/cue_route/metrics.py", "label": "cue_route/metrics.py", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/src/cue_route/metrics.py"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/src/cue_route/routers/__init__.py", "label": "routers/__init__.py", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/src/cue_route/routers/__init__.py"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:cue-route/src/cue_route/routers/decisions.py", "label": "routers/decisions.py", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: cue-route/src/cue_route/routers/decisions.py"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:cue-route \u00b7 LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "label": "cue-route \u00b7 LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: cue-route \u00b7 LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:cue-route \u00b7 \ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "label": "cue-route \u00b7 \ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: cue-route \u00b7 \ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:cue-route \u00b7 \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "label": "cue-route \u00b7 \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: cue-route \u00b7 \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:cue-route \u00b7 \uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "label": "cue-route \u00b7 \uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: cue-route \u00b7 \uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:cue-route \u00b7 \ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "label": "cue-route \u00b7 \ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: cue-route \u00b7 \ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4"}, {"color": "#1f4e79", "font": {"color": "#ffffff", "size": 15}, "id": "Repo:cue-route", "label": "cue-route", "shape": "box", "size": 14, "title": "\ud504\ub85c\uc81d\ud2b8: cue-route"}]);
-                  edges = new vis.DataSet([{"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "title": "EXPLAINED_BY", "to": "Document:cue-route/docs/09-models.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "title": "IMPLEMENTS", "to": "Feature:LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "title": "LOCATED_IN", "to": "File:cue-route/src/cue_route/llm/base.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "title": "LOCATED_IN", "to": "File:cue-route/src/cue_route/llm/claude_cli.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "title": "LOCATED_IN", "to": "File:cue-route/src/cue_route/llm/google_api.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "title": "EXPLAINED_BY", "to": "Document:cue-route/docs/decisions/0009-router-candidates.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "title": "IMPLEMENTS", "to": "Feature:\ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "title": "LOCATED_IN", "to": "File:cue-route/src/cue_route/routers/__init__.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "title": "LOCATED_IN", "to": "File:cue-route/src/cue_route/routers/decisions.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "title": "EXPLAINED_BY", "to": "Document:cue-route/docs/04-evaluation.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "title": "EXPLAINED_BY", "to": "Document:cue-route/docs/decisions/0016-evalset-in-two-rounds.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "title": "IMPLEMENTS", "to": "Feature:\ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "title": "LOCATED_IN", "to": "File:cue-route/scripts/evaluate.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "title": "LOCATED_IN", "to": "File:cue-route/src/cue_route/metrics.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "title": "EXPLAINED_BY", "to": "Document:cue-route/docs/decisions/0014-demo-scope.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "title": "IMPLEMENTS", "to": "Feature:\uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "title": "LOCATED_IN", "to": "File:cue-route/.github/workflows/pages.yml", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "title": "LOCATED_IN", "to": "File:cue-route/scripts/record_demo.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "title": "EXPLAINED_BY", "to": "Document:cue-route/docs/05-security.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "title": "IMPLEMENTS", "to": "Feature:\ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "title": "LOCATED_IN", "to": "File:cue-route/src/cue_route/injection.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:cue-route \u00b7 \ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "title": "LOCATED_IN", "to": "File:cue-route/src/cue_route/llm/base.py", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:cue-route", "title": "HAS_IMPLEMENTATION", "to": "Implementation:cue-route \u00b7 LLM \uc81c\uacf5\uc790 \ubc14\uafb8\uae30", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:cue-route", "title": "HAS_IMPLEMENTATION", "to": "Implementation:cue-route \u00b7 \ubb38\uc7a5 \ubd84\ub958 \ub77c\uc6b0\ud130", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:cue-route", "title": "HAS_IMPLEMENTATION", "to": "Implementation:cue-route \u00b7 \ubd84\ub958 \uc131\ub2a5 \ud3c9\uac00", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:cue-route", "title": "HAS_IMPLEMENTATION", "to": "Implementation:cue-route \u00b7 \uc800\uc7a5\ub41c \uacb0\uacfc\ub85c \uacf5\uac1c \ub370\ubaa8", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:cue-route", "title": "HAS_IMPLEMENTATION", "to": "Implementation:cue-route \u00b7 \ud504\ub86c\ud504\ud2b8 \uc778\uc81d\uc158 \ubc29\uc5b4", "width": 1}]);
+                  nodes = new vis.DataSet([{"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:healing-forest-trip/docs/04-architecture.md", "label": "docs/04-architecture.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: healing-forest-trip/docs/04-architecture.md"}, {"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:healing-forest-trip/docs/05-multiplayer.md", "label": "docs/05-multiplayer.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: healing-forest-trip/docs/05-multiplayer.md"}, {"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:healing-forest-trip/docs/06-world.md", "label": "docs/06-world.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: healing-forest-trip/docs/06-world.md"}, {"color": "#d4a72c", "font": {"color": "#1c2733", "size": 15}, "id": "Document:healing-forest-trip/docs/08-security.md", "label": "docs/08-security.md", "shape": "dot", "size": 14, "title": "\uc774\uc720 \ubb38\uc11c: healing-forest-trip/docs/08-security.md"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:3D \uacf5\uac04 \uac77\uae30", "label": "3D \uacf5\uac04 \uac77\uae30", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: 3D \uacf5\uac04 \uac77\uae30"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:\ub85c\uadf8\uc778", "label": "\ub85c\uadf8\uc778", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: \ub85c\uadf8\uc778"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:\uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "label": "\uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: \uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:\uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c", "label": "\uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: \uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c"}, {"color": "#5b9a68", "font": {"color": "#1c2733", "size": 15}, "id": "Feature:\ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "label": "\ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "shape": "dot", "size": 14, "title": "\uae30\ub2a5: \ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:healing-forest-trip/db/schema.sql", "label": "db/schema.sql", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: healing-forest-trip/db/schema.sql"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:healing-forest-trip/server.mjs", "label": "server.mjs", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: healing-forest-trip/server.mjs"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:healing-forest-trip/server/db.mjs", "label": "server/db.mjs", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: healing-forest-trip/server/db.mjs"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:healing-forest-trip/server/security.mjs", "label": "server/security.mjs", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: healing-forest-trip/server/security.mjs"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:healing-forest-trip/src/app/api/auth/[...nextauth]/route.ts", "label": "[...nextauth]/route.ts", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: healing-forest-trip/src/app/api/auth/[...nextauth]/route.ts"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:healing-forest-trip/src/components/forest/MultiplayerBridge.tsx", "label": "forest/MultiplayerBridge.tsx", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: healing-forest-trip/src/components/forest/MultiplayerBridge.tsx"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:healing-forest-trip/src/components/forest/Player.tsx", "label": "forest/Player.tsx", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: healing-forest-trip/src/components/forest/Player.tsx"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:healing-forest-trip/src/lib/auth.ts", "label": "lib/auth.ts", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: healing-forest-trip/src/lib/auth.ts"}, {"color": "#b0b7bf", "font": {"color": "#1c2733", "size": 15}, "id": "File:healing-forest-trip/src/lib/world.ts", "label": "lib/world.ts", "shape": "dot", "size": 14, "title": "\ud30c\uc77c: healing-forest-trip/src/lib/world.ts"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:healing-forest-trip \u00b7 3D \uacf5\uac04 \uac77\uae30", "label": "healing-forest-trip \u00b7 3D \uacf5\uac04 \uac77\uae30", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: healing-forest-trip \u00b7 3D \uacf5\uac04 \uac77\uae30"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:healing-forest-trip \u00b7 \ub85c\uadf8\uc778", "label": "healing-forest-trip \u00b7 \ub85c\uadf8\uc778", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: healing-forest-trip \u00b7 \ub85c\uadf8\uc778"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:healing-forest-trip \u00b7 \uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "label": "healing-forest-trip \u00b7 \uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: healing-forest-trip \u00b7 \uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:healing-forest-trip \u00b7 \uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c", "label": "healing-forest-trip \u00b7 \uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: healing-forest-trip \u00b7 \uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c"}, {"color": "#e07b39", "font": {"color": "#ffffff", "size": 15}, "id": "Implementation:healing-forest-trip \u00b7 \ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "label": "healing-forest-trip \u00b7 \ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "shape": "box", "size": 14, "title": "\uad6c\ud604 \uc0ac\ub840: healing-forest-trip \u00b7 \ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0"}, {"color": "#1f4e79", "font": {"color": "#ffffff", "size": 15}, "id": "Repo:healing-forest-trip", "label": "healing-forest-trip", "shape": "box", "size": 14, "title": "\ud504\ub85c\uc81d\ud2b8: healing-forest-trip"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 3D \uacf5\uac04 \uac77\uae30", "title": "EXPLAINED_BY", "to": "Document:healing-forest-trip/docs/06-world.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 3D \uacf5\uac04 \uac77\uae30", "title": "IMPLEMENTS", "to": "Feature:3D \uacf5\uac04 \uac77\uae30", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 3D \uacf5\uac04 \uac77\uae30", "title": "LOCATED_IN", "to": "File:healing-forest-trip/src/components/forest/Player.tsx", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 3D \uacf5\uac04 \uac77\uae30", "title": "LOCATED_IN", "to": "File:healing-forest-trip/src/lib/world.ts", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \ub85c\uadf8\uc778", "title": "EXPLAINED_BY", "to": "Document:healing-forest-trip/docs/08-security.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \ub85c\uadf8\uc778", "title": "IMPLEMENTS", "to": "Feature:\ub85c\uadf8\uc778", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \ub85c\uadf8\uc778", "title": "LOCATED_IN", "to": "File:healing-forest-trip/src/app/api/auth/[...nextauth]/route.ts", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \ub85c\uadf8\uc778", "title": "LOCATED_IN", "to": "File:healing-forest-trip/src/lib/auth.ts", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "title": "EXPLAINED_BY", "to": "Document:healing-forest-trip/docs/05-multiplayer.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "title": "IMPLEMENTS", "to": "Feature:\uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "title": "LOCATED_IN", "to": "File:healing-forest-trip/server.mjs", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "title": "LOCATED_IN", "to": "File:healing-forest-trip/src/components/forest/MultiplayerBridge.tsx", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c", "title": "EXPLAINED_BY", "to": "Document:healing-forest-trip/docs/08-security.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c", "title": "IMPLEMENTS", "to": "Feature:\uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c", "title": "LOCATED_IN", "to": "File:healing-forest-trip/server/security.mjs", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "title": "EXPLAINED_BY", "to": "Document:healing-forest-trip/docs/04-architecture.md", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "title": "IMPLEMENTS", "to": "Feature:\ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "title": "LOCATED_IN", "to": "File:healing-forest-trip/db/schema.sql", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Implementation:healing-forest-trip \u00b7 \ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "title": "LOCATED_IN", "to": "File:healing-forest-trip/server/db.mjs", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:healing-forest-trip", "title": "HAS_IMPLEMENTATION", "to": "Implementation:healing-forest-trip \u00b7 3D \uacf5\uac04 \uac77\uae30", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:healing-forest-trip", "title": "HAS_IMPLEMENTATION", "to": "Implementation:healing-forest-trip \u00b7 \ub85c\uadf8\uc778", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:healing-forest-trip", "title": "HAS_IMPLEMENTATION", "to": "Implementation:healing-forest-trip \u00b7 \uc2e4\uc2dc\uac04 \uba40\ud2f0\ud50c\ub808\uc774", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:healing-forest-trip", "title": "HAS_IMPLEMENTATION", "to": "Implementation:healing-forest-trip \u00b7 \uc785\ub825 \uc815\ud654\uc640 \uc694\uccad \uc81c\ud55c", "width": 1}, {"arrows": "to", "color": "#aab4be", "from": "Repo:healing-forest-trip", "title": "HAS_IMPLEMENTATION", "to": "Implementation:healing-forest-trip \u00b7 \ud074\ub77c\uc6b0\ub4dc DB \uc5f0\uacb0", "width": 1}]);
 
                   nodeColors = {};
                   allNodes = nodes.get({ returnType: "Object" });
@@ -324,5 +324,163 @@ function highlightFilter(filter) {
               }
               drawGraph();
         </script>
-    </body>
+    <script type="application/json" id="extra">{"weak": {"nodes": [], "edges": []}, "cards": {}, "fit": true}</script><script>/* 그래프 HTML 안에 함께 넣는 화면 동작. pyvis가 만든 전역 network, nodes, edges를 쓴다.
+ *
+ * 하는 일
+ * 1. 언어·보조 도구를 켜고 끈다. 원래 있던 노드는 움직이지 않고, 새 노드만 빈자리에 놓는다.
+ * 2. 프로젝트나 기술을 누르면 안내 칸을 띄운다. 글자는 textContent로만 넣는다.
+ * 3. 상세 화면은 자리를 다 잡은 뒤 겹친 글자를 벌리고 전체가 보이게 맞춘다.
+ *
+ * 근거: docs/decisions/0012-language-as-toggle.md
+ *
+ * 이력
+ * 2026-12-28  eple  처음 작성 — 켜고 끄기와 안내 칸
+ */
+(() => {
+  const data = JSON.parse(document.getElementById("extra").textContent);
+  const boxes = [...document.querySelectorAll("input[data-kind]")];
+  const card = document.getElementById("card");
+  let placed = false;
+  let opener = null;
+
+  // 반복 횟수 없이 바로 움직이며 자리를 잡으면 vis가 끝남 이벤트를 내지 않아 상태를 직접 본다. 5초가 지나면 그냥 진행한다
+  const whenSettled = (then, tries = 0) => {
+    if (tries && (network.physics.stabilized || tries > 50)) then();
+    else setTimeout(whenSettled, tries ? 100 : 300, then, tries + 1);
+  };
+
+  // 선이 다른 점을 지나가면 그 점에서 나온 선처럼 보인다
+  const crosses = (a, b, q) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const t = ((q.x - a.x) * dx + (q.y - a.y) * dy) / (dx * dx + dy * dy || 1);
+    return t > 0.05 && t < 0.95 && Math.hypot(a.x + t * dx - q.x, a.y + t * dy - q.y) < 24;
+  };
+
+  // 이미 놓인 점과 겹치지 않는 가장 가까운 자리를 찾는다. 난수를 쓰지 않아 늘 같다
+  const freeSpot = (from, taken, inside) => {
+    for (let r = 0; r <= 900; r += 15) {
+      for (let i = 0; i < 24; i++) {
+        const angle = (i * Math.PI) / 12;
+        const p = { x: from.x + r * Math.cos(angle), y: from.y + r * Math.sin(angle) };
+        if (inside(p) && taken.every((q) => ((p.x - q.x) / 105) ** 2 + ((p.y - q.y) / 65) ** 2 >= 1)) return p;
+      }
+    }
+    return null;
+  };
+
+  const place = () => {
+    network.setOptions({ physics: false });
+    const at = network.getPositions();
+    const taken = Object.values(at);
+    const center = {
+      x: taken.reduce((sum, p) => sum + p.x, 0) / taken.length,
+      y: taken.reduce((sum, p) => sum + p.y, 0) / taken.length,
+    };
+    const canvas = document.getElementById("mynetwork");
+    const low = network.DOMtoCanvas({ x: 60, y: 30 });
+    const high = network.DOMtoCanvas({ x: canvas.clientWidth - 60, y: canvas.clientHeight - 90 });
+    const inView = (p) => p.x >= low.x && p.x <= high.x && p.y >= low.y && p.y <= high.y;
+    for (const node of data.weak.nodes) {
+      const near = data.weak.edges.filter((e) => e.to === node.id).map((e) => at[e.from]);
+      const from = {
+        x: near.reduce((sum, p) => sum + p.x, 0) / near.length,
+        y: near.reduce((sum, p) => sum + p.y, 0) / near.length,
+      };
+      if (near.length === 1) {
+        const length = Math.hypot(from.x - center.x, from.y - center.y) || 1;
+        from.x += ((from.x - center.x) / length) * 120;
+        from.y += ((from.y - center.y) / length) * 120;
+      }
+      const clear = (p) => inView(p) && !near.some((a) => Object.values(at).some((q) => crosses(a, p, q)));
+      const spot = freeSpot(from, taken, clear) || freeSpot(from, taken, inView) || freeSpot(from, taken, () => true) || from;
+      Object.assign(node, { x: spot.x, y: spot.y, physics: false });
+      taken.push(spot);
+    }
+    placed = true;
+  };
+
+  const toggle = (box) => {
+    if (!placed) place();
+    const added = data.weak.nodes.filter((n) => n.kind === box.dataset.kind);
+    const ids = new Set(added.map((n) => n.id));
+    const lines = data.weak.edges.filter((e) => ids.has(e.to));
+    if (box.checked) {
+      nodes.add(added.map((n) => ({ ...n })));
+      edges.add(lines);
+    } else {
+      const now = network.getPositions([...ids]);
+      added.forEach((n) => Object.assign(n, now[n.id]));
+      edges.remove(lines.map((e) => e.id));
+      nodes.remove([...ids]);
+    }
+    document.querySelector(`[data-legend="${box.dataset.kind}"]`).hidden = !box.checked;
+    document.getElementById("node-count").textContent = nodes.length;
+    document.getElementById("edge-count").textContent = edges.length;
+  };
+
+  if (boxes.length) {
+    // 자리를 다 잡기 전에 켜면 배치가 흐트러지므로 그때까지 잠근다
+    whenSettled(() => boxes.forEach((box) => { box.disabled = false; }));
+    boxes.forEach((box) => box.addEventListener("change", () => toggle(box)));
+  }
+  // 파일 경로처럼 긴 이름이 겹치면 읽을 수 없어, 이름까지 포함한 네모가 겹친 만큼 서로 밀어낸다
+  const spread = () => {
+    network.setOptions({ physics: false });
+    const items = nodes.getIds().map((id) => {
+      const box = network.getBoundingBox(id);
+      const at = network.getPositions([id])[id];
+      return { id, ...at, w: box.right - box.left + 8, h: box.bottom - box.top + 6 };
+    });
+    for (let round = 0, moved = true; moved && round < 200; round++) {
+      moved = false;
+      items.forEach((a, i) => items.slice(i + 1).forEach((b) => {
+        const x = (a.w + b.w) / 2 - Math.abs(a.x - b.x);
+        const y = (a.h + b.h) / 2 - Math.abs(a.y - b.y);
+        if (x <= 0 || y <= 0) return;
+        moved = true;
+        const axis = x < y ? "x" : "y";
+        const push = ((a[axis] <= b[axis] ? -1 : 1) * (Math.min(x, y) + 1)) / 2;
+        a[axis] += push;
+        b[axis] -= push;
+      }));
+    }
+    items.forEach((n) => network.moveNode(n.id, n.x, n.y));
+    network.fit();
+  };
+  if (data.fit) whenSettled(spread);
+
+  const close = () => {
+    card.hidden = true;
+    if (opener) opener.focus();
+    opener = null;
+  };
+
+  const show = (id) => {
+    const info = data.cards[id];
+    card.hidden = !info;
+    if (!info) return;
+    card.querySelector("h2").textContent = info.title;
+    card.querySelector("div").replaceChildren(...info.lines.map((text) => {
+      const line = document.createElement("p");
+      line.textContent = text;
+      return line;
+    }));
+    const link = card.querySelector("a");
+    link.hidden = !info.href;
+    if (info.href) link.setAttribute("href", info.href);
+  };
+
+  if (card) {
+    network.on("click", (event) => { opener = null; show(event.nodes[0]); });
+    document.querySelectorAll("button[data-node]").forEach((button) => button.addEventListener("click", () => {
+      opener = button;
+      show(button.dataset.node);
+      card.querySelector("a").focus();
+    }));
+    card.querySelector("button").addEventListener("click", close);
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !card.hidden) close(); });
+  }
+})();
+</script></body>
 </html>

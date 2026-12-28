@@ -250,7 +250,7 @@ function highlightFilter(filter) {
     </head>
 
 
-    <body><style>body{font-family:system-ui,sans-serif;margin:16px;color:#1c2733}h1{font-size:20px;margin:0 0 4px}ul.legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;padding:0;margin:8px 0;font-size:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}.legend b.new{display:inline-block;width:22px;height:3px;background:#e07b39;margin:0 5px 4px 0}</style><h1>바꾼 후 (v1): 무엇을 어떤 구조로 만들었나</h1><div>노드 18개 · 관계 22개</div><ul class="legend"><li><i style="background:#1f4e79"></i>프로젝트</li><li><i style="background:#8fb8de"></i>기술</li><li><i style="background:#e07b39"></i>아키텍처</li><li><i style="background:#5b9a68"></i>도메인</li><li><i style="background:#9467bd"></i>외부 서비스</li><li><i style="background:#c44e52"></i>평가지표</li><li><i style="background:#d4a72c"></i>배포</li><li><b class="new"></b>새로 더한 관계</li></ul>
+    <body><style>body{font-family:system-ui,sans-serif;margin:16px;color:#1c2733}h1{font-size:20px;margin:0 0 4px}nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px;font-size:14px}a{color:#1f4e79}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:30px}.bar label{cursor:pointer}.bar button,#card button{font:inherit;font-size:13px;padding:2px 8px;cursor:pointer;background:#fff;color:#1c2733;border:1px solid #aab4be;border-radius:6px}ul.legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;padding:0;margin:8px 0;font-size:14px}.legend li[hidden],#card[hidden],#card a[hidden]{display:none}.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}.legend i.diamond{border-radius:0;transform:rotate(45deg) scale(.8)}.legend b.new{display:inline-block;width:22px;height:3px;background:#e07b39;margin:0 5px 4px 0}#card{position:fixed;right:28px;top:140px;width:250px;max-height:60vh;overflow:auto;box-sizing:border-box;z-index:20;background:#fff;border:1px solid #aab4be;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:12px 14px;font-size:14px;overflow-wrap:anywhere}#card h2{font-size:16px;margin:0 0 6px}#card p{margin:3px 0}#card a{display:block;margin:8px 0}@media (max-width:600px){#card{left:8px;right:8px;top:auto;bottom:8px;width:auto}}</style><h1>바꾼 후 (v1): 무엇을 어떤 구조로 만들었나</h1><div class="bar"><span>노드 <span id="node-count">18</span>개 · 관계 <span id="edge-count">22</span>개</span><label><input type="checkbox" data-kind="Language" autocomplete="off" disabled> 언어 보기</label><label><input type="checkbox" data-kind="Helper" autocomplete="off" disabled> 보조 도구 보기</label><span>프로젝트 안내:</span><button type="button" data-node="Repo:cue-route">cue-route</button><button type="button" data-node="Repo:discord-newsletter">discord-newsletter</button><button type="button" data-node="Repo:healing-forest-trip">healing-forest-trip</button><button type="button" data-node="Repo:json-viewer">json-viewer</button></div><ul class="legend"><li><i style="background:#1f4e79"></i>프로젝트</li><li><i style="background:#8fb8de"></i>기술</li><li><i style="background:#e07b39"></i>아키텍처</li><li><i style="background:#5b9a68"></i>도메인</li><li><i style="background:#9467bd"></i>외부 서비스</li><li><i style="background:#c44e52"></i>평가지표</li><li><i style="background:#d4a72c"></i>배포</li><li data-legend="Language" hidden><i style="background:#b0b7bf"></i>언어</li><li data-legend="Helper" hidden><i class="diamond" style="background:#b0b7bf"></i>보조 도구</li><li><b class="new"></b>새로 더한 관계</li></ul>
         <div class="card" style="width: 100%">
             
             
@@ -324,5 +324,163 @@ function highlightFilter(filter) {
               }
               drawGraph();
         </script>
-    </body>
+    <aside id="card" aria-live="polite" hidden><h2></h2><div></div><a href="#">구현 사례 보기</a><button type="button">닫기</button></aside><script type="application/json" id="extra">{"weak": {"nodes": [{"id": "Helper:cross-env", "kind": "Helper", "label": "cross-env", "title": "보조 도구: cross-env", "color": "#b0b7bf", "shape": "diamond", "size": 10, "font": {"color": "#1c2733", "size": 15}}, {"id": "Helper:python-dotenv", "kind": "Helper", "label": "python-dotenv", "title": "보조 도구: python-dotenv", "color": "#b0b7bf", "shape": "diamond", "size": 10, "font": {"color": "#1c2733", "size": 15}}, {"id": "Language:CSS", "kind": "Language", "label": "CSS", "title": "언어: CSS", "color": "#b0b7bf", "shape": "dot", "size": 10, "font": {"color": "#1c2733", "size": 15}}, {"id": "Language:HTML", "kind": "Language", "label": "HTML", "title": "언어: HTML", "color": "#b0b7bf", "shape": "dot", "size": 10, "font": {"color": "#1c2733", "size": 15}}, {"id": "Language:JavaScript", "kind": "Language", "label": "JavaScript", "title": "언어: JavaScript", "color": "#b0b7bf", "shape": "dot", "size": 10, "font": {"color": "#1c2733", "size": 15}}, {"id": "Language:PLpgSQL", "kind": "Language", "label": "PLpgSQL", "title": "언어: PLpgSQL", "color": "#b0b7bf", "shape": "dot", "size": 10, "font": {"color": "#1c2733", "size": 15}}, {"id": "Language:Python", "kind": "Language", "label": "Python", "title": "언어: Python", "color": "#b0b7bf", "shape": "dot", "size": 10, "font": {"color": "#1c2733", "size": 15}}, {"id": "Language:Shell", "kind": "Language", "label": "Shell", "title": "언어: Shell", "color": "#b0b7bf", "shape": "dot", "size": 10, "font": {"color": "#1c2733", "size": 15}}, {"id": "Language:TypeScript", "kind": "Language", "label": "TypeScript", "title": "언어: TypeScript", "color": "#b0b7bf", "shape": "dot", "size": 10, "font": {"color": "#1c2733", "size": 15}}], "edges": [{"id": "weak0", "from": "Repo:cue-route", "to": "Helper:python-dotenv", "title": "USES_HELPER", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak1", "from": "Repo:cue-route", "to": "Language:CSS", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak2", "from": "Repo:cue-route", "to": "Language:HTML", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak3", "from": "Repo:cue-route", "to": "Language:JavaScript", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak4", "from": "Repo:cue-route", "to": "Language:Python", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak5", "from": "Repo:cue-route", "to": "Language:TypeScript", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak6", "from": "Repo:discord-newsletter", "to": "Helper:python-dotenv", "title": "USES_HELPER", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak7", "from": "Repo:discord-newsletter", "to": "Language:Python", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak8", "from": "Repo:healing-forest-trip", "to": "Helper:cross-env", "title": "USES_HELPER", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak9", "from": "Repo:healing-forest-trip", "to": "Language:CSS", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak10", "from": "Repo:healing-forest-trip", "to": "Language:JavaScript", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak11", "from": "Repo:healing-forest-trip", "to": "Language:PLpgSQL", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak12", "from": "Repo:healing-forest-trip", "to": "Language:Shell", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak13", "from": "Repo:healing-forest-trip", "to": "Language:TypeScript", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak14", "from": "Repo:json-viewer", "to": "Language:CSS", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak15", "from": "Repo:json-viewer", "to": "Language:HTML", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}, {"id": "weak16", "from": "Repo:json-viewer", "to": "Language:JavaScript", "title": "USES_LANGUAGE", "color": "#c5cbd2", "width": 0.7, "arrows": "to"}]}, "cards": {"Repo:cue-route": {"title": "cue-route", "href": "graph_detail_cue-route.html", "lines": ["주요 언어: Python", "Agent: 있음", "3D: 없음"]}, "Repo:discord-newsletter": {"title": "discord-newsletter", "href": "graph_detail_discord-newsletter.html", "lines": ["주요 언어: Python", "Agent: 있음", "3D: 없음"]}, "Repo:healing-forest-trip": {"title": "healing-forest-trip", "href": "graph_detail_healing-forest-trip.html", "lines": ["주요 언어: TypeScript", "Agent: 없음", "3D: 있음"]}, "Repo:json-viewer": {"title": "json-viewer", "href": "graph_detail_json-viewer.html", "lines": ["주요 언어: JavaScript", "Agent: 없음", "3D: 없음"]}, "Tech:FastAPI": {"title": "FastAPI", "href": null, "lines": ["패키지 이름: fastapi", "쓰는 프로젝트: cue-route"]}, "Tech:Google GenAI SDK": {"title": "Google GenAI SDK", "href": null, "lines": ["패키지 이름: google-genai", "쓰는 프로젝트: cue-route, discord-newsletter"]}, "Tech:LangGraph": {"title": "LangGraph", "href": null, "lines": ["패키지 이름: langgraph", "쓰는 프로젝트: cue-route, discord-newsletter"]}, "Tech:OpenAI SDK": {"title": "OpenAI SDK", "href": null, "lines": ["패키지 이름: openai", "쓰는 프로젝트: cue-route, discord-newsletter"]}, "Tech:Pydantic": {"title": "Pydantic", "href": null, "lines": ["패키지 이름: pydantic", "쓰는 프로젝트: cue-route, discord-newsletter"]}, "Tech:React": {"title": "React", "href": null, "lines": ["패키지 이름: react, react-dom", "쓰는 프로젝트: cue-route, healing-forest-trip"]}, "Tech:Uvicorn": {"title": "Uvicorn", "href": null, "lines": ["패키지 이름: uvicorn", "쓰는 프로젝트: cue-route"]}}, "fit": false}</script><script>/* 그래프 HTML 안에 함께 넣는 화면 동작. pyvis가 만든 전역 network, nodes, edges를 쓴다.
+ *
+ * 하는 일
+ * 1. 언어·보조 도구를 켜고 끈다. 원래 있던 노드는 움직이지 않고, 새 노드만 빈자리에 놓는다.
+ * 2. 프로젝트나 기술을 누르면 안내 칸을 띄운다. 글자는 textContent로만 넣는다.
+ * 3. 상세 화면은 자리를 다 잡은 뒤 겹친 글자를 벌리고 전체가 보이게 맞춘다.
+ *
+ * 근거: docs/decisions/0012-language-as-toggle.md
+ *
+ * 이력
+ * 2026-12-28  eple  처음 작성 — 켜고 끄기와 안내 칸
+ */
+(() => {
+  const data = JSON.parse(document.getElementById("extra").textContent);
+  const boxes = [...document.querySelectorAll("input[data-kind]")];
+  const card = document.getElementById("card");
+  let placed = false;
+  let opener = null;
+
+  // 반복 횟수 없이 바로 움직이며 자리를 잡으면 vis가 끝남 이벤트를 내지 않아 상태를 직접 본다. 5초가 지나면 그냥 진행한다
+  const whenSettled = (then, tries = 0) => {
+    if (tries && (network.physics.stabilized || tries > 50)) then();
+    else setTimeout(whenSettled, tries ? 100 : 300, then, tries + 1);
+  };
+
+  // 선이 다른 점을 지나가면 그 점에서 나온 선처럼 보인다
+  const crosses = (a, b, q) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const t = ((q.x - a.x) * dx + (q.y - a.y) * dy) / (dx * dx + dy * dy || 1);
+    return t > 0.05 && t < 0.95 && Math.hypot(a.x + t * dx - q.x, a.y + t * dy - q.y) < 24;
+  };
+
+  // 이미 놓인 점과 겹치지 않는 가장 가까운 자리를 찾는다. 난수를 쓰지 않아 늘 같다
+  const freeSpot = (from, taken, inside) => {
+    for (let r = 0; r <= 900; r += 15) {
+      for (let i = 0; i < 24; i++) {
+        const angle = (i * Math.PI) / 12;
+        const p = { x: from.x + r * Math.cos(angle), y: from.y + r * Math.sin(angle) };
+        if (inside(p) && taken.every((q) => ((p.x - q.x) / 105) ** 2 + ((p.y - q.y) / 65) ** 2 >= 1)) return p;
+      }
+    }
+    return null;
+  };
+
+  const place = () => {
+    network.setOptions({ physics: false });
+    const at = network.getPositions();
+    const taken = Object.values(at);
+    const center = {
+      x: taken.reduce((sum, p) => sum + p.x, 0) / taken.length,
+      y: taken.reduce((sum, p) => sum + p.y, 0) / taken.length,
+    };
+    const canvas = document.getElementById("mynetwork");
+    const low = network.DOMtoCanvas({ x: 60, y: 30 });
+    const high = network.DOMtoCanvas({ x: canvas.clientWidth - 60, y: canvas.clientHeight - 90 });
+    const inView = (p) => p.x >= low.x && p.x <= high.x && p.y >= low.y && p.y <= high.y;
+    for (const node of data.weak.nodes) {
+      const near = data.weak.edges.filter((e) => e.to === node.id).map((e) => at[e.from]);
+      const from = {
+        x: near.reduce((sum, p) => sum + p.x, 0) / near.length,
+        y: near.reduce((sum, p) => sum + p.y, 0) / near.length,
+      };
+      if (near.length === 1) {
+        const length = Math.hypot(from.x - center.x, from.y - center.y) || 1;
+        from.x += ((from.x - center.x) / length) * 120;
+        from.y += ((from.y - center.y) / length) * 120;
+      }
+      const clear = (p) => inView(p) && !near.some((a) => Object.values(at).some((q) => crosses(a, p, q)));
+      const spot = freeSpot(from, taken, clear) || freeSpot(from, taken, inView) || freeSpot(from, taken, () => true) || from;
+      Object.assign(node, { x: spot.x, y: spot.y, physics: false });
+      taken.push(spot);
+    }
+    placed = true;
+  };
+
+  const toggle = (box) => {
+    if (!placed) place();
+    const added = data.weak.nodes.filter((n) => n.kind === box.dataset.kind);
+    const ids = new Set(added.map((n) => n.id));
+    const lines = data.weak.edges.filter((e) => ids.has(e.to));
+    if (box.checked) {
+      nodes.add(added.map((n) => ({ ...n })));
+      edges.add(lines);
+    } else {
+      const now = network.getPositions([...ids]);
+      added.forEach((n) => Object.assign(n, now[n.id]));
+      edges.remove(lines.map((e) => e.id));
+      nodes.remove([...ids]);
+    }
+    document.querySelector(`[data-legend="${box.dataset.kind}"]`).hidden = !box.checked;
+    document.getElementById("node-count").textContent = nodes.length;
+    document.getElementById("edge-count").textContent = edges.length;
+  };
+
+  if (boxes.length) {
+    // 자리를 다 잡기 전에 켜면 배치가 흐트러지므로 그때까지 잠근다
+    whenSettled(() => boxes.forEach((box) => { box.disabled = false; }));
+    boxes.forEach((box) => box.addEventListener("change", () => toggle(box)));
+  }
+  // 파일 경로처럼 긴 이름이 겹치면 읽을 수 없어, 이름까지 포함한 네모가 겹친 만큼 서로 밀어낸다
+  const spread = () => {
+    network.setOptions({ physics: false });
+    const items = nodes.getIds().map((id) => {
+      const box = network.getBoundingBox(id);
+      const at = network.getPositions([id])[id];
+      return { id, ...at, w: box.right - box.left + 8, h: box.bottom - box.top + 6 };
+    });
+    for (let round = 0, moved = true; moved && round < 200; round++) {
+      moved = false;
+      items.forEach((a, i) => items.slice(i + 1).forEach((b) => {
+        const x = (a.w + b.w) / 2 - Math.abs(a.x - b.x);
+        const y = (a.h + b.h) / 2 - Math.abs(a.y - b.y);
+        if (x <= 0 || y <= 0) return;
+        moved = true;
+        const axis = x < y ? "x" : "y";
+        const push = ((a[axis] <= b[axis] ? -1 : 1) * (Math.min(x, y) + 1)) / 2;
+        a[axis] += push;
+        b[axis] -= push;
+      }));
+    }
+    items.forEach((n) => network.moveNode(n.id, n.x, n.y));
+    network.fit();
+  };
+  if (data.fit) whenSettled(spread);
+
+  const close = () => {
+    card.hidden = true;
+    if (opener) opener.focus();
+    opener = null;
+  };
+
+  const show = (id) => {
+    const info = data.cards[id];
+    card.hidden = !info;
+    if (!info) return;
+    card.querySelector("h2").textContent = info.title;
+    card.querySelector("div").replaceChildren(...info.lines.map((text) => {
+      const line = document.createElement("p");
+      line.textContent = text;
+      return line;
+    }));
+    const link = card.querySelector("a");
+    link.hidden = !info.href;
+    if (info.href) link.setAttribute("href", info.href);
+  };
+
+  if (card) {
+    network.on("click", (event) => { opener = null; show(event.nodes[0]); });
+    document.querySelectorAll("button[data-node]").forEach((button) => button.addEventListener("click", () => {
+      opener = button;
+      show(button.dataset.node);
+      card.querySelector("a").focus();
+    }));
+    card.querySelector("button").addEventListener("click", close);
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !card.hidden) close(); });
+  }
+})();
+</script></body>
 </html>
