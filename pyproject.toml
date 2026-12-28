@@ -3,7 +3,10 @@ name = "repo-graphrag"
 version = "0.1.0"
 description = "GitHub 공개 저장소의 기술과 아키텍처를 지식 그래프로 만들고 근거와 함께 답하는 에이전트"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "networkx==3.7",
+    "pyvis==0.3.2",
+]
 
 [dependency-groups]
 dev = ["pytest==9.2.0"]
@@ -13,4 +16,4 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tools"]
+pythonpath = [".", "src", "tools"]
