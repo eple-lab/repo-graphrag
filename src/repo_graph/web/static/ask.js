@@ -1,0 +1,73 @@
+/**
+ * 질문하기 화면. 방문자의 키로 새 질문을 보내고, 답과 근거를 보여 준다.
+ *
+ * 하는 일
+ * 1. 키는 입력 칸에만 둔다. 브라우저에 저장하지 않고, 주소에 넣지 않는다.
+ * 2. 답을 기다리는 동안 다시 보내지 못하게 막는다.
+ * 3. 답 아래에 조회한 사실과 원문 링크, 이어진 길, 확인하지 못한 것을 함께 보여 준다.
+ *
+ * 근거: docs/decisions/0006-deploy-demo.md
+ *
+ * 이력
+ * 2026-12-28  eple  처음 작성
+ */
+const RELATION = { USES_TECH: '쓰는 기술', HAS_ARCHITECTURE: '아키텍처', IN_DOMAIN: '도메인', INTEGRATES_WITH: '외부 서비스', MEASURED_BY: '평가지표',
+  DEPLOYED_ON: '배포', USES_DATABASE: 'DB', HAS_IMPLEMENTATION: '구현 사례', IMPLEMENTS: '기능', LOCATED_IN: '파일', EXPLAINED_BY: '이유 문서',
+  uses_agent: '에이전트', uses_3d: '3D', main_language: '주요 언어' }
+const NOTE = { link: '질문에 나온 이름을 그래프에서 찾지 못했어요. 둘러보기에서 이름을 확인해 보세요.',
+  retrieve: '조건에 맞는 사실이 그래프에 없어요.', answer: '모델의 답에 근거 없는 내용이 있어, 조회한 결과를 그대로 보여 드려요.' }
+
+function show(name) {
+  for (const id of ['browse', 'ask']) {
+    $(id).hidden = id !== name
+    $(`go-${id}`).toggleAttribute('aria-current', id === name)
+  }
+}
+$('go-browse').onclick = () => show('browse')
+$('go-ask').onclick = () => { show('ask'); $('question').focus() }
+// 찾기에서 고르면 둘러보기로 돌아가야 결과가 보인다
+$('results').addEventListener('click', () => show('browse'), true)
+
+function factTable(title, facts) {
+  if (!facts.length) return []
+  const value = (t) => (t === true ? '사용' : t === false ? '사용 안 함' : String(t))
+  const rows = facts.map((f) => el('tr', {}, el('td', { textContent: f.h }), el('td', { textContent: RELATION[f.r] ?? f.r }),
+    el('td', { textContent: value(f.t) }), el('td', {}, f.url ? link({ url: f.url }, f.path) : f.path ?? '확인한 값')))
+  const head = el('tr', {}, ...['프로젝트', '관계', '값', '출처'].map((t) => el('th', { textContent: t })))
+  return [el('h3', { textContent: title }), el('table', { className: 'facts' }, el('thead', {}, head), el('tbody', {}, ...rows))]
+}
+
+function draw(question, data) {
+  const extra = []
+  if (NOTE[data.failure_stage]) extra.push(el('p', { className: 'limit', textContent: NOTE[data.failure_stage] }))
+  if (data.unsupported.length) extra.push(el('p', { className: 'limit', textContent: `그래프로 확인하지 못한 조건: ${data.unsupported.join(', ')}` }))
+  if (data.unknown.length) extra.push(el('p', { className: 'limit', textContent: `확인하지 않은 프로젝트: ${data.unknown.join(', ')}` }))
+  const paths = data.paths.length ? [el('h3', { textContent: '이어진 길' }), el('ul', {}, ...data.paths.map((p) => el('li', { textContent: p.join(' → ') })))] : []
+  $('answer').replaceChildren(el('div', { className: 'kind', textContent: question }), el('p', { className: 'answer-text', textContent: data.answer }),
+    ...extra, ...paths, ...factTable('조회한 사실', data.facts), ...factTable('조건에 맞지 않아 뺀 것', data.rejected),
+    el('p', { className: 'muted', textContent: `모델 호출 ${data.calls}번 · 토큰 ${data.tokens.input + data.tokens.output}개` }))
+  $('answer').hidden = false
+  $('answer').focus({ preventScroll: true })
+  if (matchMedia('(max-width: 860px)').matches) $('answer').scrollIntoView({ block: 'start' })
+}
+
+$('ask-form').addEventListener('submit', async (e) => {
+  e.preventDefault()
+  if ($('send').disabled) return
+  const question = $('question').value.trim()
+  const visitorKey = $('key').value.trim()
+  if (!question) { $('ask-status').textContent = '질문을 적어 주세요.'; $('question').focus(); return }
+  if (!visitorKey) { $('ask-status').textContent = '새 질문에는 본인의 API 키가 필요해요.'; $('key').focus(); return }
+  $('send').disabled = true
+  $('answer').hidden = true
+  $('ask-status').textContent = '그래프에서 찾는 중이에요…'
+  try {
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, key: visitorKey }) })
+    const data = await res.json()
+    if (res.ok) { draw(question, data); $('ask-status').textContent = '' } else $('ask-status').textContent = data.message
+  } catch {
+    $('ask-status').textContent = '서버에 닿지 못했어요. 잠시 뒤 다시 해 주세요.'
+  } finally {
+    $('send').disabled = false
+  }
+})

@@ -4,6 +4,7 @@
   근거: docs/decisions/0011-two-screens.md
   이력
   2026-12-28  eple  처음 작성
+  2026-12-28  eple  질문하기 추가
 -->
 <html lang="ko">
 <head>
@@ -16,13 +17,17 @@
 <body>
   <header>
     <h1>프로젝트 그래프</h1>
+    <nav aria-label="화면">
+      <button id="go-browse" type="button" aria-current="page">둘러보기</button>
+      <button id="go-ask" type="button">질문하기</button>
+    </nav>
     <div class="search">
       <input id="q" type="search" maxlength="100" autocomplete="off" aria-label="찾기"
              placeholder="무엇을 찾나요? 예: 인젝션 방어, 네온, 랭그래프">
       <ul id="results" hidden></ul>
     </div>
   </header>
-  <main>
+  <main id="browse">
     <section class="tree-side" aria-label="프로젝트 목록">
       <div class="filters">
         <label>에이전트 <select id="f-agent"><option value="">전체</option><option value="true">사용</option><option value="false">사용 안 함</option></select></label>
@@ -34,6 +39,20 @@
     </section>
     <section id="detail" tabindex="-1" aria-label="고른 항목"></section>
   </main>
+  <main id="ask" hidden>
+    <form id="ask-form">
+      <h2>새 질문하기</h2>
+      <p class="muted">새 질문일 경우 본인의 Gemini API 키가 필요합니다. 키는 저장하지 않습니다. 무료 등급 키로 보낸 내용은 Google이 제품 개선에 쓸 수 있으니 개인정보는 적지 마세요.</p>
+      <label for="question">질문</label>
+      <textarea id="question" rows="3" maxlength="300" placeholder="예: React를 쓰지만 3D는 쓰지 않는 프로젝트는?"></textarea>
+      <label for="key">Gemini API 키</label>
+      <input id="key" type="password" maxlength="200" autocomplete="off" spellcheck="false">
+      <button id="send" class="main-button" type="submit">질문 보내기</button>
+      <p id="ask-status" class="muted" role="status"></p>
+    </form>
+    <section id="answer" class="panel" tabindex="-1" aria-label="답" hidden></section>
+  </main>
   <script src="/static/app.js" defer></script>
+  <script src="/static/ask.js" defer></script>
 </body>
 </html>

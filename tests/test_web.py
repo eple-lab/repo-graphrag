@@ -2,6 +2,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 검색과 서버 테스트
+2026-12-28  eple  새 질문, 키 숨기기, 횟수 제한 테스트 추가
 """
 
 from pathlib import Path
@@ -11,7 +12,8 @@ from fastapi.testclient import TestClient
 
 from repo_graph.graph.search import search
 from repo_graph.graph.store import load_graph
-from repo_graph.web.server import STATIC, create_app
+from repo_graph.llm.base import LLMAuthError
+from repo_graph.web.server import PER_VISITOR, STATIC, RateLimit, create_app
 
 DATA = Path(__file__).parents[1] / "data" / "triples.json"
 
@@ -62,5 +64,65 @@ def test_search_api_limits(client):
 
 
 def test_screen_never_builds_html_from_text():
-    source = (STATIC / "app.js").read_text("utf-8")
+    source = "".join((STATIC / name).read_text("utf-8") for name in ("app.js", "ask.js"))
+    assert "localStorage" not in source and "sessionStorage" not in source
     assert not any(word in source for word in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("))
+
+
+SECRET = "secret-visitor-key-1234567890"
+PLAN = {"goal": "repos", "conditions": [{"relation": "USES_TECH", "value": "React", "exclude": False}],
+        "flags": [{"field": "uses_3d", "value": "true", "exclude": True}]}
+
+
+class FakeLLM:
+    model = "fake"
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+
+    def complete(self, system, user, schema):
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply, {"input": 1, "output": 1}
+
+
+def asking(*replies):
+    keys = []
+    return TestClient(create_app(DATA, lambda key: keys.append(key) or FakeLLM(replies))), keys
+
+
+def test_new_question_uses_the_visitor_key():
+    client, keys = asking(PLAN, {"answer": "cue-route입니다.", "names": ["cue-route"]})
+    res = client.post("/api/ask", json={"question": "React만 쓰는 곳은?", "key": f" {SECRET} "})
+    body = res.json()
+    assert res.status_code == 200 and body["names"] == ["cue-route"] and body["calls"] == 2
+    assert body["facts"][0]["url"].startswith("https://github.com/eple-lab/cue-route/blob/")
+    assert keys == [SECRET] and SECRET not in res.text and res.headers["cache-control"] == "no-store"
+
+
+@pytest.mark.parametrize("reply,status", [(LLMAuthError(SECRET), 401), (RuntimeError(SECRET), 500)])
+def test_errors_never_show_the_key(reply, status, caplog):
+    res = asking(reply)[0].post("/api/ask", json={"question": "질문", "key": SECRET})
+    assert res.status_code == status and SECRET not in res.text and SECRET not in caplog.text
+
+
+@pytest.mark.parametrize("body", [{}, {"question": "질문"}, {"question": "", "key": SECRET}, {"question": "가" * 301, "key": SECRET},
+                                  {"question": "질문", "key": SECRET * 20}, {"question": ["x"], "key": SECRET}])
+def test_bad_requests_do_not_echo_the_key(body):
+    res = asking()[0].post("/api/ask", json=body)
+    assert res.status_code == 422 and SECRET not in res.text
+
+
+def test_too_many_questions():
+    client, _ = asking(*[{"goal": "unknown"}] * 20)
+    codes = [client.post("/api/ask", json={"question": "질문", "key": SECRET}).status_code for _ in range(PER_VISITOR + 1)]
+    assert codes == [200] * PER_VISITOR + [429]
+
+
+def test_limit_opens_again_after_a_minute():
+    now = [0.0]
+    limit = RateLimit(lambda: now[0])
+    assert all(limit.allow("a") for _ in range(PER_VISITOR)) and not limit.allow("a") and limit.allow("b")
+    now[0] = 61
+    assert limit.allow("a")
