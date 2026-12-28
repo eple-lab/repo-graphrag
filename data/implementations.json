@@ -45,7 +45,7 @@
       "docs": [
         "docs/decisions/0003-llm-providers.md"
       ],
-      "first_choice": null
+      "first_choice": true
     },
     {
       "repo": "discord-newsletter",
@@ -114,7 +114,7 @@
       "docs": [
         "docs/09-models.md"
       ],
-      "first_choice": null
+      "first_choice": false
     },
     {
       "repo": "cue-route",

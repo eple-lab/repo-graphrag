@@ -2131,7 +2131,7 @@
           "aliases": [],
           "summary": "모델 연결마다 오류 종류를 맞추고, 답의 형식이 틀리면 한 번만 다시 묻는다",
           "limit": null,
-          "first_choice": null
+          "first_choice": false
         },
         {
           "type": "Implementation",
@@ -2179,7 +2179,7 @@
           "aliases": [],
           "summary": "환경변수로 Claude CLI, Claude API, Gemini, OpenAI 가운데 하나를 고른다. 키가 없으면 시작할 때 바로 실패한다",
           "limit": "실패해도 다른 제공자로 저절로 넘어가지 않는다",
-          "first_choice": null
+          "first_choice": true
         },
         {
           "type": "Implementation",
