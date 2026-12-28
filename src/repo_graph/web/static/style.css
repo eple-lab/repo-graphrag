@@ -69,6 +69,13 @@ nav a { color: inherit; text-decoration: none; }
 nav button[aria-current] { background: var(--mint-soft); box-shadow: inset 0 -2px 0 var(--mint); font-weight: 700; }
 #ask form, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; align-self: start; }
 #ask h2 { margin: 0; font-size: 20px; }
+.ask-side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.ready { display: grid; gap: 6px; }
+.ready button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 15px;
+  text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.ready button:hover, .ready button[aria-pressed="true"] { background: var(--mint-soft); border-color: var(--mint); }
+.ready button[aria-pressed="true"] { font-weight: 700; }
+.ready .more { justify-self: start; border: 0; background: none; color: var(--mint); }
 #ask label { display: block; margin: 14px 0 4px; font-weight: 700; font-size: 14px; }
 #ask textarea, #ask input, #ask select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); resize: vertical; color: var(--text); font: inherit; }
 .main-button { margin-top: 16px; padding: 10px 20px; border: 0; border-radius: 10px; background: #0b7f75; color: #fff; font-weight: 700; cursor: pointer; }

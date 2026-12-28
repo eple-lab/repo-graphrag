@@ -4,8 +4,10 @@
 2026-12-28  eple  처음 작성 — 검색과 서버 테스트
 2026-12-28  eple  새 질문, 키 숨기기, 횟수 제한 테스트 추가
 2026-12-28  eple  그래프 화면과 데이터 테스트 추가
+2026-12-29  eple  준비된 질문 테스트 추가
 """
 
+import json
 import re
 from pathlib import Path
 
@@ -172,3 +174,38 @@ def test_every_relation_and_kind_has_a_korean_name():
     ask_js, app_js = ((STATIC / name).read_text("utf-8") for name in ("ask.js", "app.js"))
     for relation, (_, kind) in (V1 | DETAIL).items():
         assert f"{relation}:" in ask_js and f"{kind}:" in app_js
+
+
+ROOT = Path(__file__).parents[1]
+
+
+def test_ready_answers_need_no_key_and_no_model():
+    calls = []
+    client = TestClient(create_app(ROOT / "data" / "triples.json", lambda *a: calls.append(a)))
+    listed = client.get("/api/ready").json()
+    checks = {c["id"]: c["question"] for c in json.loads((ROOT / "data" / "checks.json").read_text("utf-8"))}
+    assert {i["id"]: i["question"] for i in listed["items"]} == checks and listed["stale"] is False
+    for item in listed["items"]:
+        body = client.get(f"/api/ready/{item['id']}").json()
+        assert body["question"] == item["question"] and body["answer"] and body["saved"].startswith("20")
+        assert all(f["url"] is None or f["url"].startswith("https://github.com/eple-lab/") for f in body["facts"] + body["rejected"])
+    assert client.get("/api/ready/C-14").json()["facts"][0]["exact"] and calls == []
+
+
+@pytest.mark.parametrize("name", ["없음", "..%2Fserver.py", "C-01%00", "x" * 500])
+def test_unknown_ready_question(client, name):
+    assert client.get(f"/api/ready/{name}").status_code == 404
+
+
+@pytest.mark.parametrize("text", [None, "{", "[]", '{"rows": [{"id": "C-01", "graph": "v1"}]}', '{"model": "m", "started": "x", "rows": "?"}'])
+def test_broken_results_leave_the_site_open(tmp_path, monkeypatch, text):
+    monkeypatch.setenv("CHECK_SCREEN", "0")
+    path = tmp_path / "results.json"
+    if text is not None:
+        path.write_text(text, "utf-8")
+    client = TestClient(create_app(DATA, results=path))
+    assert client.get("/api/ready").json() == {"items": []} and client.get("/").status_code == 200
+
+
+def test_old_answers_are_marked(client):
+    assert client.get("/api/ready").json()["stale"] is True  # 다른 데이터로 잰 답이다

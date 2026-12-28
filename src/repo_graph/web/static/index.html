@@ -8,6 +8,7 @@
   2026-12-28  eple  결과 확인 링크 추가
   2026-12-28  eple  그래프 링크, 경량 에이전트와 도메인 거르기 추가
   2026-12-29  eple  찾기 예시에 문서 이름 추가
+  2026-12-29  eple  키 없이 보는 준비된 질문 추가
 -->
 <html lang="ko">
 <head>
@@ -47,9 +48,15 @@
     <section id="detail" tabindex="-1" aria-label="고른 항목"></section>
   </main>
   <main id="ask" hidden>
+    <div class="ask-side">
+    <section id="ready" class="panel" aria-label="준비된 질문" hidden>
+      <h2>준비된 질문</h2>
+      <p class="muted">누르면 저장된 답을 바로 봅니다. 키가 필요 없습니다.</p>
+      <div id="ready-list" class="ready"></div>
+    </section>
     <form id="ask-form">
       <h2>새 질문하기</h2>
-      <p class="muted">새 질문일 경우 본인의 API 키가 필요합니다. 키는 저장하지 않습니다. 개인정보는 적지 마세요. 특히 Gemini 무료 등급으로 보낸 내용은 Google이 제품 개선에 쓸 수 있습니다.</p>
+      <p class="muted"><b>새 질문일 경우</b> 본인의 API 키가 필요합니다. 키는 저장하지 않습니다. 개인정보는 적지 마세요. 특히 Gemini 무료 등급으로 보낸 내용은 Google이 제품 개선에 쓸 수 있습니다.</p>
       <label for="question">질문</label>
       <textarea id="question" rows="3" maxlength="300" placeholder="예: React를 쓰지만 3D는 쓰지 않는 프로젝트는?"></textarea>
       <label for="provider">모델</label>
@@ -62,6 +69,7 @@
       <button id="send" class="main-button" type="submit">질문 보내기</button>
       <p id="ask-status" class="muted" role="status"></p>
     </form>
+    </div>
     <section id="answer" class="panel" tabindex="-1" aria-label="답" hidden></section>
   </main>
   <script src="/static/app.js" defer></script>

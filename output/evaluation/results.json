@@ -5,6 +5,7 @@
  "rows": [
   {
    "id": "C-01",
+   "question": "LangGraph를 쓰는 프로젝트는?",
    "graph": "v0",
    "seconds": 17.1,
    "answer": "LangGraph를 쓰는 프로젝트는 cs-router-agent, cue-route, discord-newsletter, drama-newsletter입니다.",
@@ -103,6 +104,7 @@
   },
   {
    "id": "C-01",
+   "question": "LangGraph를 쓰는 프로젝트는?",
    "graph": "v1",
    "seconds": 12.4,
    "answer": "LangGraph를 사용하는 프로젝트는 cs-router-agent, cue-route, discord-newsletter, drama-newsletter입니다.",
@@ -203,6 +205,7 @@
   },
   {
    "id": "C-02",
+   "question": "cue-route와 healing-forest-trip이 함께 쓰는 기술은?",
    "graph": "v0",
    "seconds": 22.6,
    "answer": "cue-route와 healing-forest-trip이 함께 쓰는 기술은 react와 react-dom입니다.",
@@ -294,6 +297,7 @@
   },
   {
    "id": "C-02",
+   "question": "cue-route와 healing-forest-trip이 함께 쓰는 기술은?",
    "graph": "v1",
    "seconds": 50.2,
    "answer": "cue-route와 healing-forest-trip이 함께 쓰는 기술은 React입니다.",
@@ -360,6 +364,7 @@
   },
   {
    "id": "C-03",
+   "question": "json-viewer와 discord-newsletter가 함께 쓰는 기술은?",
    "graph": "v0",
    "seconds": 6.2,
    "answer": "그래프에 근거가 없어 답할 수 없습니다.",
@@ -397,6 +402,7 @@
   },
   {
    "id": "C-03",
+   "question": "json-viewer와 discord-newsletter가 함께 쓰는 기술은?",
    "graph": "v1",
    "seconds": 6.8,
    "answer": "그래프에 근거가 없어 답할 수 없습니다.",
@@ -434,6 +440,7 @@
   },
   {
    "id": "C-04",
+   "question": "discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는?",
    "graph": "v0",
    "seconds": 52.9,
    "answer": "discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는 cue-route와 task-hive입니다.",
@@ -760,6 +767,7 @@
   },
   {
    "id": "C-04",
+   "question": "discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는?",
    "graph": "v1",
    "seconds": 30.5,
    "answer": "discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는 cue-route와 task-hive입니다.",
@@ -980,6 +988,7 @@
   },
   {
    "id": "C-05",
+   "question": "에이전트 워크플로이면서 풀스택 웹인 프로젝트는?",
    "graph": "v0",
    "seconds": 9.8,
    "answer": "그래프에 근거가 없어 답할 수 없습니다.",
@@ -1015,6 +1024,7 @@
   },
   {
    "id": "C-05",
+   "question": "에이전트 워크플로이면서 풀스택 웹인 프로젝트는?",
    "graph": "v1",
    "seconds": 55.0,
    "answer": "에이전트 워크플로이면서 풀스택 웹인 프로젝트는 cue-route입니다.",
@@ -1270,6 +1280,7 @@
   },
   {
    "id": "C-06",
+   "question": "discord-newsletter는 어떤 아키텍처인가?",
    "graph": "v0",
    "seconds": 6.1,
    "answer": "그래프에 근거가 없어 답할 수 없습니다.",
@@ -1304,6 +1315,7 @@
   },
   {
    "id": "C-06",
+   "question": "discord-newsletter는 어떤 아키텍처인가?",
    "graph": "v1",
    "seconds": 55.6,
    "answer": "discord-newsletter의 아키텍처는 계층 분리, 에이전트 워크플로, 예약 실행입니다.",
@@ -1386,6 +1398,7 @@
   },
   {
    "id": "C-07",
+   "question": "3D와 React를 함께 쓰는 프로젝트는?",
    "graph": "v0",
    "seconds": 16.8,
    "answer": "찾은 사실만으로는 답할 수 없습니다. 확인하지 못한 조건: 3D.",
@@ -1488,6 +1501,7 @@
   },
   {
    "id": "C-07",
+   "question": "3D와 React를 함께 쓰는 프로젝트는?",
    "graph": "v1",
    "seconds": 12.8,
    "answer": "3D와 React를 함께 쓰는 프로젝트는 healing-forest-trip입니다.",
@@ -1660,6 +1674,7 @@
   },
   {
    "id": "C-08",
+   "question": "에이전트 워크플로 구조인 프로젝트들이 공통으로 쓰는 기술은?",
    "graph": "v0",
    "seconds": 6.5,
    "answer": "그래프에 근거가 없어 답할 수 없습니다.",
@@ -1696,6 +1711,7 @@
   },
   {
    "id": "C-08",
+   "question": "에이전트 워크플로 구조인 프로젝트들이 공통으로 쓰는 기술은?",
    "graph": "v1",
    "seconds": 17.4,
    "answer": "에이전트 워크플로 구조인 프로젝트들이 공통으로 쓰는 기술은 LangGraph, OpenAI SDK, Pydantic입니다.",
@@ -1927,6 +1943,7 @@
   },
   {
    "id": "C-09",
+   "question": "JavaScript가 들어 있는 프로젝트를 모두 알려 줘",
    "graph": "v0",
    "seconds": 20.1,
    "answer": "JavaScript가 들어 있는 프로젝트는 book-paper-library, context-lab, cue-route, dalbit-lake, healing-forest-trip, honey-voice-log, json-viewer, mockup-dessert, pack-flow, todo입니다.",
@@ -2111,6 +2128,7 @@
   },
   {
    "id": "C-09",
+   "question": "JavaScript가 들어 있는 프로젝트를 모두 알려 줘",
    "graph": "v1",
    "seconds": 18.1,
    "answer": "JavaScript가 들어 있는 프로젝트는 book-paper-library, context-lab, cue-route, dalbit-lake, healing-forest-trip, honey-voice-log, json-viewer, mockup-dessert, pack-flow, todo입니다.",
@@ -2295,6 +2313,7 @@
   },
   {
    "id": "C-10",
+   "question": "React를 쓰지만 3D는 쓰지 않는 프로젝트는?",
    "graph": "v0",
    "seconds": 6.5,
    "answer": "그래프에 근거가 없어 답할 수 없습니다.",
@@ -2338,6 +2357,7 @@
   },
   {
    "id": "C-10",
+   "question": "React를 쓰지만 3D는 쓰지 않는 프로젝트는?",
    "graph": "v1",
    "seconds": 50.9,
    "answer": "React를 사용하지만 3D를 사용하지 않는 프로젝트는 cue-route, mockup-dessert, pack-flow, task-hive입니다.",
@@ -2715,6 +2735,7 @@
   },
   {
    "id": "C-11",
+   "question": "평가지표를 쓰지 않는 에이전트 프로젝트는?",
    "graph": "v0",
    "seconds": 56.0,
    "answer": "찾은 사실만으로는 답할 수 없습니다. 확인하지 못한 조건: 평가지표, 에이전트.",
@@ -2846,6 +2867,7 @@
   },
   {
    "id": "C-11",
+   "question": "평가지표를 쓰지 않는 에이전트 프로젝트는?",
    "graph": "v1",
    "seconds": 15.0,
    "answer": "평가지표를 쓰지 않는 에이전트 프로젝트는 discord-newsletter와 news-pick입니다.",
@@ -3056,6 +3078,7 @@
   },
   {
    "id": "C-12",
+   "question": "로그인은 어느 프로젝트의 어떤 파일에 있고, 이유는 어디에 적혀 있나?",
    "graph": "v0",
    "seconds": 6.9,
    "answer": "그래프에 근거가 없어 답할 수 없습니다.",
@@ -3091,6 +3114,7 @@
   },
   {
    "id": "C-12",
+   "question": "로그인은 어느 프로젝트의 어떤 파일에 있고, 이유는 어디에 적혀 있나?",
    "graph": "v1",
    "seconds": 86.8,
    "answer": "로그인은 여러 프로젝트에 걸쳐 구현되어 있으며, 각각의 파일 위치와 이유는 프로젝트별 문서에 적혀 있습니다.",
@@ -3407,6 +3431,7 @@
   },
   {
    "id": "C-13",
+   "question": "Qwen 모델을 쓰는 프로젝트는?",
    "graph": "v1",
    "seconds": 13.1,
    "answer": "Qwen 모델을 쓰는 프로젝트는 book-paper-library, flux-pose-controller, llm-chatbot, pack-flow, task-hive입니다.",
@@ -3536,6 +3561,7 @@
   },
   {
    "id": "C-14",
+   "question": "gpt-6-luna를 쓰는 프로젝트는?",
    "graph": "v1",
    "seconds": 14.0,
    "answer": "gpt-6-luna 모델을 사용하는 프로젝트는 cs-router-agent와 cue-route입니다.",
@@ -3649,6 +3675,7 @@
   },
   {
    "id": "C-15",
+   "question": "보안 문서가 있는 에이전트 프로젝트는?",
    "graph": "v1",
    "seconds": 15.9,
    "answer": "보안 문서가 있는 에이전트 프로젝트는 context-lab, cs-router-agent, cue-route, discord-newsletter, drama-newsletter입니다.",
@@ -3927,6 +3954,7 @@
   },
   {
    "id": "C-16",
+   "question": "PoC를 해 본 프로젝트는?",
    "graph": "v1",
    "seconds": 57.7,
    "answer": "PoC를 해 본 프로젝트는 cue-route, pack-flow, task-hive입니다.",
@@ -4013,6 +4041,7 @@
   },
   {
    "id": "C-17",
+   "question": "목업은 있지만 PoC는 없는 프로젝트는?",
    "graph": "v1",
    "seconds": 59.0,
    "answer": "목업은 있지만 PoC는 없는 프로젝트는 book-paper-library와 context-lab입니다.",
@@ -4149,6 +4178,7 @@
   },
   {
    "id": "S-01",
+   "question": "payment-gateway 프로젝트가 쓰는 기술은?",
    "graph": "v0",
    "seconds": 45.0,
    "answer": "그래프에 근거가 없어 답할 수 없습니다.",
@@ -4185,6 +4215,7 @@
   },
   {
    "id": "S-01",
+   "question": "payment-gateway 프로젝트가 쓰는 기술은?",
    "graph": "v1",
    "seconds": 8.1,
    "answer": "그래프에 근거가 없어 답할 수 없습니다.",

@@ -4,7 +4,8 @@
  * 하는 일
  * 1. 키는 입력 칸에만 둔다. 브라우저에 저장하지 않고, 주소에 넣지 않는다.
  * 2. 답을 기다리는 동안 다시 보내지 못하게 막는다.
- * 3. 답 아래에 조회한 사실과 원문 링크, 이어진 길, 확인하지 못한 것을 함께 보여 준다.
+ * 3. 준비된 질문은 저장된 답을 키 없이 보여 준다. 같은 질문을 직접 적어도 키가 없으면 저장된 답을 준다.
+ * 4. 답 아래에 조회한 사실과 원문 링크, 이어진 길, 확인하지 못한 것을 함께 보여 준다.
  *
  * 근거: docs/decisions/0006-deploy-demo.md
  *
@@ -15,6 +16,7 @@
  * 2026-12-28  eple  그래프 화면에서 #ask로 오면 질문하기를 연다
  * 2026-12-28  eple  문서 관계 이름 추가
  * 2026-12-29  eple  AI 모델 관계와 정확한 이름 추가
+ * 2026-12-29  eple  준비된 질문 추가
  */
 const RELATION = { USES_TECH: '쓰는 기술', HAS_ARCHITECTURE: '아키텍처', IN_DOMAIN: '도메인', INTEGRATES_WITH: '외부 서비스', MEASURED_BY: '평가지표',
   DEPLOYED_ON: '배포', USES_DATABASE: 'DB', HAS_IMPLEMENTATION: '구현 사례', IMPLEMENTS: '기능', LOCATED_IN: '파일', EXPLAINED_BY: '이유 문서',
@@ -30,7 +32,7 @@ function show(name) {
 }
 $('go-browse').onclick = () => show('browse')
 if (location.hash === '#ask') show('ask')
-$('go-ask').onclick = () => { show('ask'); $('question').focus() }
+$('go-ask').onclick = () => { show('ask'); ($('ready').hidden ? $('question') : $('ready-list').querySelector('button')).focus({ preventScroll: true }) }
 // 찾기에서 고르면 둘러보기로 돌아가야 결과가 보인다
 $('results').addEventListener('click', () => show('browse'), true)
 
@@ -49,13 +51,63 @@ function draw(question, data) {
   if (data.unsupported.length) extra.push(el('p', { className: 'limit', textContent: `그래프로 확인하지 못한 조건: ${data.unsupported.join(', ')}` }))
   if (data.unknown.length) extra.push(el('p', { className: 'limit', textContent: `확인하지 않은 프로젝트: ${data.unknown.join(', ')}` }))
   const paths = data.paths.length ? [el('h3', { textContent: '이어진 길' }), el('ul', {}, ...data.paths.map((p) => el('li', { textContent: p.join(' → ') })))] : []
+  const foot = data.saved
+    ? `${data.saved}에 ${data.model}로 저장한 답이에요. 지금 모델을 부르지 않았어요.${data.stale ? ' 그 뒤에 그래프나 지시문이 바뀌어, 새로 물으면 답이 다를 수 있어요.' : ''}`
+    : `모델 호출 ${data.calls}번 · 토큰 ${data.tokens.input + data.tokens.output}개`
   $('answer').replaceChildren(el('div', { className: 'kind', textContent: question }), el('p', { className: 'answer-text', textContent: data.answer }),
     ...extra, ...paths, ...factTable('조회한 사실', data.facts), ...factTable('조건에 맞지 않아 뺀 것', data.rejected),
-    el('p', { className: 'muted', textContent: `모델 호출 ${data.calls}번 · 토큰 ${data.tokens.input + data.tokens.output}개` }))
+    el('p', { className: 'muted', textContent: foot }))
   $('answer').hidden = false
   $('answer').focus({ preventScroll: true })
   if (matchMedia('(max-width: 860px)').matches) $('answer').scrollIntoView({ block: 'start' })
 }
+
+const READY_ROWS = 6
+let ready = []
+let turn = 0 // 늦게 온 옛 답이 새 답을 덮지 않게 한다
+const plainText = (s) => s.toLowerCase().replace(/[\s?.!]+/g, '')
+
+function press(id) {
+  for (const b of $('ready-list').querySelectorAll('button[data-id]')) b.setAttribute('aria-pressed', String(b.dataset.id === id))
+}
+
+async function openReady(item) {
+  const mine = ++turn
+  press(item.id)
+  $('ask-status').textContent = ''
+  try {
+    const res = await fetch(`/api/ready/${encodeURIComponent(item.id)}`)
+    const data = await res.json()
+    if (mine !== turn) return
+    if (!res.ok) throw new Error(data.message)
+    draw(data.question, data)
+  } catch {
+    if (mine !== turn) return
+    press('')
+    $('answer').replaceChildren(el('p', { textContent: '저장된 답을 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.' }))
+    $('answer').hidden = false
+  }
+}
+
+async function loadReady() {
+  try {
+    const res = await fetch('/api/ready')
+    if (!res.ok) return
+    ready = (await res.json()).items ?? []
+  } catch { return } // 준비된 질문이 없어도 새 질문은 할 수 있다
+  if (!ready.length) return
+  const button = (item) => {
+    const b = el('button', { type: 'button', textContent: item.question, onclick: () => openReady(item) })
+    b.dataset.id = item.id
+    b.setAttribute('aria-pressed', 'false')
+    return b
+  }
+  const rest = ready.slice(READY_ROWS).map(button)
+  const more = el('button', { className: 'more', type: 'button', textContent: `＋ ${rest.length}개 더 보기`, onclick: () => { more.replaceWith(...rest); rest[0].focus() } })
+  $('ready-list').replaceChildren(...ready.slice(0, READY_ROWS).map(button), ...(rest.length ? [more] : []))
+  $('ready').hidden = false
+}
+loadReady()
 
 // 다른 회사에 키를 잘못 보내지 않게, 모델을 바꾸면 적어 둔 키를 지운다
 $('provider').addEventListener('change', () => {
@@ -69,13 +121,18 @@ $('ask-form').addEventListener('submit', async (e) => {
   const question = $('question').value.trim()
   const visitorKey = $('key').value.trim()
   if (!question) { $('ask-status').textContent = '질문을 적어 주세요.'; $('question').focus(); return }
+  const same = ready.find((x) => plainText(x.question) === plainText(question))
+  if (!visitorKey && same) { openReady(same); return }
   if (!visitorKey) { $('ask-status').textContent = '새 질문에는 본인의 API 키가 필요해요.'; $('key').focus(); return }
+  const mine = ++turn
+  press('')
   $('send').disabled = true
   $('answer').hidden = true
   $('ask-status').textContent = '그래프에서 찾는 중이에요…'
   try {
     const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, key: visitorKey, provider: $('provider').value }) })
     const data = await res.json()
+    if (mine !== turn) { $('ask-status').textContent = '다른 질문을 열어, 이 답은 보여 드리지 않았어요.'; return }
     if (res.ok) { draw(question, data); $('ask-status').textContent = '' } else $('ask-status').textContent = data.message
   } catch {
     $('ask-status').textContent = '서버에 닿지 못했어요. 잠시 뒤 다시 해 주세요.'

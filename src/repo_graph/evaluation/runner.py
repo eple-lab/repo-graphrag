@@ -10,7 +10,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 평가 실행
-2026-12-29  eple  v1에만 돌리는 문항 추가
+2026-12-29  eple  v1에만 돌리는 문항 추가, 결과에 질문도 저장
 """
 
 from __future__ import annotations
@@ -90,7 +90,7 @@ def run(llm: PacedLLM, data: Path, out: Path, say: Callable[[str], None] = print
                 continue
             begin = time.monotonic()
             state = flow.ask(graph, llm, check["question"])
-            row = {"id": check["id"], "graph": version, "seconds": round(time.monotonic() - begin, 1)}
+            row = {"id": check["id"], "question": check["question"], "graph": version, "seconds": round(time.monotonic() - begin, 1)}
             row |= {k: state.get(k) for k in ("answer", "names", "model_answer", "model_names", "failure_stage", "calls", "tokens", "plan", "found")}
             saved["rows"].append(row)
             path.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
