@@ -11,7 +11,7 @@
 | [0005](0005-code-first-extraction.md) | 관계는 LLM 없이 뽑고 도구는 tools/에 둔다 | 확정 |
 | [0006](0006-deploy-demo.md) | 데모를 인터넷에 배포한다 | 확정 (Render, 새 질문은 방문자 키로) |
 | [0007](0007-portfolio-schema.md) | 메인 그래프는 모든 저장소에 공통인 기술·아키텍처로 만든다 | 확정 |
-| [0008](0008-llm-providers.md) | LLM은 Gemini, Claude, OpenCode를 API 키로 바꿔 쓰고 최소로 부른다 | 확정 (기본값은 확인 대기) |
+| [0008](0008-llm-providers.md) | LLM은 제공자를 API 키로 바꿔 쓰고 최소로 부른다 | 확정 |
 | [0009](0009-more-nodes-and-aliases.md) | 도메인·서비스·평가지표·배포·DB 노드와 별칭을 더하고 부정 질문을 받는다 | 확정 |
 | [0010](0010-implementation-layer.md) | 구현 사례를 상세 층으로 더해 기능에서 파일과 이유까지 잇는다 | 확정 |
 | [0011](0011-two-screens.md) | 둘러보기는 HTML, 결과 확인은 Gradio로 나누고 한 서버에 담는다 | 확정 |
