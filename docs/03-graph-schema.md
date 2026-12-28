@@ -213,6 +213,20 @@ README의 낱말 수로는 Agent와 3D 여부를 정하지 않습니다. 예를 
 | 배치 시드, 화면 크기, 노드 색 | v0과 v1이 같음 |
 | 바뀐 관계 | 색과 두께로 구분 |
 
+### 전후 그래프
+`visualize.py`로 그린 결과입니다. 움직여 볼 수 있는 HTML은 `output/`에 있습니다.
+
+| 바꾸기 전 (v0) | 바꾼 후 (v1) |
+| --- | --- |
+| ![v0 그래프. json-viewer가 CSS, HTML, JavaScript로 cue-route와 이어져 있다](../output/graph_v0.png) | ![v1 그래프. 프로젝트가 아키텍처, 배포, 기술로 이어져 있다](../output/graph_v1.png) |
+| 노드 18, 관계 28 | 노드 18, 관계 22 |
+
+- `cue-route`에서 두 걸음 안쪽만 그린 것이라 전체 개수(33·43, 42·46)보다 적습니다.
+- v0에서 `json-viewer`를 잇는 것은 언어 세 개뿐이고, v1에서는 GitHub Pages로 배포했다는 사실 하나입니다.
+- `healing-forest-trip`은 React뿐 아니라 "풀스택 웹"이라는 구조로도 이어집니다.
+
+![cue-route의 구현 사례 층. 사례 다섯 개가 파일과 이유 문서로 이어진다](../output/graph_detail.png)
+
 ## 데이터 형식
 ```json
 {

@@ -85,6 +85,7 @@ repo-graphrag/
 │   ├── graph/                # 그래프 조립, 조회, 개수 비교
 │   ├── agent/                # State, 노드, LangGraph 조립
 │   ├── evaluation/           # 지표 계산
+│   ├── commands.py           # 맨 위 실행 파일이 부르는 명령
 │   ├── llm/                  # LLM 연결. 약속(Protocol) 뒤에 둠
 │   └── viz/                  # pyvis 그리기
 ├── data/
