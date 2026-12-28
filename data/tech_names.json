@@ -34,6 +34,9 @@
     "Zod": ["zod"],
     "Zustand": ["zustand"]
   },
+  "files": {
+    "Hugo": ["hugo.toml", "hugo.yaml", "hugo.json"]
+  },
   "service": {
     "Supabase": ["@supabase/supabase-js", "@supabase/ssr"]
   },

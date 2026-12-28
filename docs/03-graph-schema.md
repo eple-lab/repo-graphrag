@@ -144,6 +144,7 @@ README의 낱말 수로는 Agent와 3D 여부를 정하지 않습니다. 예를 
 | `tech_names.json`의 `service` | 패키지 이름 → 서비스 | `@supabase/ssr` → Supabase |
 | `tech_names.json`의 `skip` | 그래프에 넣지 않을 패키지 | `python-dotenv` |
 | `doc_kinds.json` | 파일 이름 → 문서 종류. 위에 적은 종류가 먼저 | `docs/05-security.md` → 보안 문서 |
+| `tech_names.json`의 `files` | 저장소 맨 위의 설정 파일 → 기술. 의존성 파일에 적히지 않는 도구에 쓴다. v0에는 넣지 않는다 | `hugo.toml` → Hugo |
 | `aliases.json` | 사람이 부르는 말 → 노드 | 네온 → Neon |
 | `profiles.json`의 `vocabulary` | 고를 수 있는 아키텍처와 도메인 | 풀스택 웹, 뉴스·콘텐츠 |
 | `profiles.json`의 `service_kinds` | 서비스의 종류 | Neon → 클라우드 DB |

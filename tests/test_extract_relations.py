@@ -9,6 +9,7 @@
 2026-12-28  eple  구현 사례 상세 층 테스트 추가
 2026-12-28  eple  언어와 보조 도구 테스트 추가
 2026-12-28  eple  문서 종류와 생성일 테스트 추가
+2026-12-29  eple  설정 파일로 알아보는 기술 테스트 추가
 """
 
 import copy
@@ -216,7 +217,7 @@ KINDS = json.loads((Path(__file__).parents[1] / "data" / "doc_kinds.json").read_
     ("README.md", None), ("src/security.py", None), ("docs/_template.md", None), ("docs/poc/_template.md", None),
     ("poc/results/poc01.json", None), ("tests/fixtures/prd.md", None), ("docs/03-routing.md", None)])
 def test_document_kinds(path, kind):
-    assert e.documents([path], KINDS) == ({kind: [path]} if kind else {})
+    assert e.documents([path], KINDS)[0] == ({kind: [path]} if kind else {})
 
 
 def test_document_edges_keep_every_file(inputs):
@@ -231,3 +232,18 @@ def test_document_edges_keep_every_file(inputs):
 def test_created_day_is_korean_time():
     assert e.created_day({"created_at": "2026-12-07T15:22:12Z"}) == "2026-12-08"
     assert e.created_day({}) is None
+
+
+def test_documents_without_a_kind_are_listed():
+    assert e.documents(["docs/03-routing.md", "README.md", "src/a.py"], KINDS) == ({}, ["docs/03-routing.md"])
+
+
+def test_tools_known_by_a_config_file(inputs):
+    inputs[1]["files"] = {"Hugo": ["hugo.toml"]}
+    root, nested = (next(s for s in inputs[0] if s["repo"] == r) for r in ("json-viewer", "cue-route"))
+    root["paths"].append("hugo.toml")
+    nested["paths"].append("samples/hugo.toml")
+    graph = e.extract(*inputs)[0]
+    edge = next(t for t in graph["v1"]["triples"] if t["t"] == "Hugo")
+    assert (edge["h"], edge["source"]["path"], edge["method"]) == ("json-viewer", "hugo.toml", "code")
+    assert tails(graph["v1"], "cue-route", "USES_TECH") & {"Hugo"} == set() and "Hugo" not in str(graph["v0"]["triples"])

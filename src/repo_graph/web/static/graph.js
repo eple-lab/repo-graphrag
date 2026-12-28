@@ -6,7 +6,8 @@
  * 3. 노드를 누르면 이웃만 또렷하게 하고 안내 칸을 띄운다. 키보드로는 프로젝트 고르기 칸을 쓴다.
  * 4. 자리를 잡은 뒤 화면 비율에 맞춰 벌리고, 겹친 이름을 밀어낸다.
  * 5. 누른 노드의 이름을 Ctrl+C나 단추로 복사한다. 글자를 끌어 고른 것이 있으면 원래대로 그것을 복사한다.
- * 6. 글자는 textContent로만 넣는다.
+ * 6. '움직이기'를 누른 동안만 물리 계산을 켠다. 다시 누르면 전후를 비교할 수 있게 원래 자리로 돌린다.
+ * 7. 글자는 textContent로만 넣는다.
  *
  * 근거: docs/decisions/0012-language-as-toggle.md, 0013-all-public-repos.md
  *
@@ -15,6 +16,7 @@
  * 2026-12-28  eple  저장소 23개에 맞게 다시 씀 — 종류별 거르기, 이웃 강조, 사이트 화면
  * 2026-12-28  eple  전체 선택·해제, 이름 복사, 모든 노드에 안내 칸, 상세 보기를 단추 모양으로
  * 2026-12-28  eple  이어진 프로젝트를 누를 수 있는 태그로, 단추 간격 정리
+ * 2026-12-29  eple  움직이기 단추 추가
  */
 (async () => {
   const root = document.getElementById("graph");
@@ -82,7 +84,8 @@
   const zoomIn = make("button", { type: "button", textContent: "확대" });
   const zoomOut = make("button", { type: "button", textContent: "축소" });
   const whole = make("button", { type: "button", textContent: "전체 보기" });
-  bar.append(zoomIn, zoomOut, whole);
+  const mover = make("button", { type: "button", textContent: "움직이기", disabled: true, title: "노드를 끌면 이어진 것이 따라 움직입니다" });
+  bar.append(zoomIn, zoomOut, whole, mover);
 
   const switches = Object.keys(data.toggles).map((kind) => check(data.kinds[kind].label, on[kind],
     (value) => { on[kind] = value; redraw(); }, dot(kind)));
@@ -244,6 +247,8 @@
     items.forEach((n) => network.moveNode(n.id, n.x, n.y));
   };
 
+  let moving = false;
+  let home = {}; // 움직이기 전의 자리
   const redraw = () => {
     if (focus && !shown(byId.get(focus))) close();
     near = new Set(focus ? [focus] : []);
@@ -253,8 +258,8 @@
         if (e.to === focus) near.add(e.from);
       }
     }
-    nodes.update(data.nodes.map((n) => ({ ...nodeStyle(n), hidden: !shown(n) })));
-    edges.update(data.edges.map((e) => ({ ...edgeStyle(e), hidden: !visible(e) })));
+    nodes.update(data.nodes.map((n) => ({ ...nodeStyle(n), hidden: !shown(n), physics: shown(n) })));
+    edges.update(data.edges.map((e) => ({ ...edgeStyle(e), hidden: !visible(e), physics: visible(e) })));
     count();
   };
 
@@ -301,6 +306,23 @@
   }
   const dismiss = () => { close(); redraw(); };
 
+  const move = () => {
+    if (!ready) return;
+    moving = !moving;
+    mover.textContent = moving ? "제자리로" : "움직이기";
+    if (moving) {
+      home = network.getPositions();
+      redraw(); // 감춘 노드가 보이지 않게 밀고 당기지 않도록 먼저 뺀다
+      network.setOptions({ physics: { enabled: true } });
+      network.startSimulation();
+    } else {
+      network.stopSimulation();
+      network.setOptions({ physics: { enabled: false } });
+      for (const [id, p] of Object.entries(home)) network.moveNode(id, p.x, p.y);
+      fit();
+    }
+  };
+
   const begin = () => {
     if (ready) return;
     ready = true;
@@ -311,6 +333,7 @@
     placeHidden();
     fit();
     root.querySelectorAll("input").forEach((box) => { box.disabled = false; });
+    mover.disabled = false;
     root.dataset.ready = "true";
   };
   network.once("stabilizationIterationsDone", () => setTimeout(begin, 0));
@@ -354,6 +377,7 @@
   zoomIn.addEventListener("click", () => zoom(1.3));
   zoomOut.addEventListener("click", () => zoom(1 / 1.3));
   whole.addEventListener("click", fit);
+  mover.addEventListener("click", move);
   addEventListener("resize", () => { if (ready && !focus) fit(); });
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", redraw);
 })();

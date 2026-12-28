@@ -97,7 +97,8 @@ def cards(graph: nx.MultiDiGraph, href: Callable[[str, str], str | None] = lambd
         lines = [f"{'있는' if kind == 'DocKind' else '쓰는'} 프로젝트 {len(repos)}곳"]
         if kind == "Tech":
             packages = sorted({p for *_, names in used for p in names or []})
-            lines.insert(0, f"패키지 이름: {', '.join(packages) or '기록 없음'}")
+            if packages:
+                lines.insert(0, f"패키지 이름: {', '.join(packages)}")
         out[f"{kind}:{name}"] = {"title": name, "href": href(kind, name), "go": "파일 목록 보기 →", "lines": lines,
                                    "chips": [f"Repo:{repo}" for repo in repos]}
     return out

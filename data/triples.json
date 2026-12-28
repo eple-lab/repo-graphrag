@@ -2448,6 +2448,10 @@
         "url": "https://github.com/eple-lab/3d-viewer",
         "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727",
         "created": "2026-11-13",
+        "other_docs": [
+          "docs/CAPTURE.md",
+          "docs/LIMITATIONS.md"
+        ],
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": false,
@@ -2462,6 +2466,7 @@
         "url": "https://github.com/eple-lab/book-paper-library",
         "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0",
         "created": "2026-12-03",
+        "other_docs": [],
         "main_language": "TypeScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2476,6 +2481,9 @@
         "url": "https://github.com/eple-lab/context-lab",
         "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32",
         "created": "2026-12-02",
+        "other_docs": [
+          "docs/00-why-this-assignment.md"
+        ],
         "main_language": "JavaScript",
         "uses_agent": true,
         "light_agent": false,
@@ -2493,6 +2501,9 @@
         "url": "https://github.com/eple-lab/cs-router-agent",
         "sha": "ca3419798b887384ac6cea4252375e6891465c67",
         "created": "2026-12-22",
+        "other_docs": [
+          "docs/08-token-usage.md"
+        ],
         "main_language": "Python",
         "uses_agent": true,
         "light_agent": false,
@@ -2509,6 +2520,11 @@
         "url": "https://github.com/eple-lab/cue-route",
         "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4",
         "created": "2026-12-23",
+        "other_docs": [
+          "docs/03-routing.md",
+          "docs/10-parallel-work.md",
+          "docs/13-transcript-extractor.md"
+        ],
         "main_language": "Python",
         "uses_agent": true,
         "light_agent": false,
@@ -2523,6 +2539,9 @@
         "url": "https://github.com/eple-lab/dalbit-lake",
         "sha": "5ee9d8d6a94b1a4dadf9b3436255500edb524a8a",
         "created": "2026-10-27",
+        "other_docs": [
+          "fireflies-request.md"
+        ],
         "main_language": "JavaScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2539,6 +2558,7 @@
         "url": "https://github.com/eple-lab/discord-newsletter",
         "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242",
         "created": "2026-12-18",
+        "other_docs": [],
         "main_language": "Python",
         "uses_agent": true,
         "light_agent": false,
@@ -2554,6 +2574,10 @@
         "url": "https://github.com/eple-lab/docu-revive-ocr",
         "sha": "02fbcd757289a7928d11333fa067b458ee377781",
         "created": "2026-11-12",
+        "other_docs": [
+          "docs/review.md",
+          "docs/sources.md"
+        ],
         "main_language": "Jupyter Notebook",
         "uses_agent": false,
         "light_agent": false,
@@ -2569,6 +2593,7 @@
         "url": "https://github.com/eple-lab/drama-newsletter",
         "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e",
         "created": "2026-12-21",
+        "other_docs": [],
         "main_language": "Python",
         "uses_agent": true,
         "light_agent": false,
@@ -2583,6 +2608,7 @@
         "url": "https://github.com/eple-lab/eple-lab.github.io",
         "sha": "f7ed512fa499e0ccd9ad7ea463598cf6b1fb93aa",
         "created": "2026-10-23",
+        "other_docs": [],
         "main_language": "HTML",
         "uses_agent": false,
         "light_agent": false,
@@ -2599,6 +2625,9 @@
         "url": "https://github.com/eple-lab/flux-pose-controller",
         "sha": "eb22d396709de452b09b5d180c3ace30d09af877",
         "created": "2026-11-11",
+        "other_docs": [
+          "samples/experiment_log.md"
+        ],
         "main_language": "Jupyter Notebook",
         "uses_agent": false,
         "light_agent": false,
@@ -2614,6 +2643,11 @@
         "url": "https://github.com/eple-lab/healing-forest-trip",
         "sha": "979949338cb53f3ea90f626222532269cd93be3a",
         "created": "2026-11-03",
+        "other_docs": [
+          "docs/05-multiplayer.md",
+          "docs/06-world.md",
+          "docs/07-audio.md"
+        ],
         "main_language": "TypeScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2628,6 +2662,7 @@
         "url": "https://github.com/eple-lab/honey-voice-log",
         "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d",
         "created": "2026-11-14",
+        "other_docs": [],
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": true,
@@ -2642,6 +2677,7 @@
         "url": "https://github.com/eple-lab/json-viewer",
         "sha": "84b20c16a5809031be783dcc358438e9fde85692",
         "created": "2026-12-08",
+        "other_docs": [],
         "main_language": "JavaScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2658,6 +2694,7 @@
         "url": "https://github.com/eple-lab/llm-chatbot",
         "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7",
         "created": "2026-11-09",
+        "other_docs": [],
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": true,
@@ -2674,6 +2711,7 @@
         "url": "https://github.com/eple-lab/mockup-dessert",
         "sha": "e6c1cd30537f87cd78634fba1bed944df54e704e",
         "created": "2026-10-29",
+        "other_docs": [],
         "main_language": "TypeScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2690,6 +2728,7 @@
         "url": "https://github.com/eple-lab/news-pick",
         "sha": "f25475fcb009d78933137d5f5f422b6df9c8a404",
         "created": "2026-10-23",
+        "other_docs": [],
         "main_language": null,
         "uses_agent": true,
         "light_agent": false,
@@ -2707,6 +2746,20 @@
         "url": "https://github.com/eple-lab/pack-flow",
         "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf",
         "created": "2026-11-19",
+        "other_docs": [
+          "docs/records/ai-cases-eple.md",
+          "docs/records/ai-cases.md",
+          "docs/records/ai-limits.md",
+          "docs/records/ai-usage-eple.md",
+          "docs/records/eple-skeleton-review.md",
+          "docs/records/eple-step2-evidence.md",
+          "docs/records/eple-wu01-checks.md",
+          "docs/records/eple-wu02-checks.md",
+          "docs/records/eple-wu06-checks.md",
+          "docs/records/review-eple.md",
+          "docs/records/templates/ai-usage.md",
+          "docs/records/templates/review.md"
+        ],
         "main_language": "TypeScript",
         "uses_agent": false,
         "light_agent": true,
@@ -2719,6 +2772,7 @@
         "url": "https://github.com/eple-lab/pair-programming",
         "sha": "8c5231135696619984d2feb27e2d3f11b7880d3c",
         "created": "2026-10-27",
+        "other_docs": [],
         "main_language": "HTML",
         "uses_agent": false,
         "light_agent": false,
@@ -2735,6 +2789,7 @@
         "url": "https://github.com/eple-lab/qrcode-generator",
         "sha": "3e0300d42287519a609efbf77ab4f13e1a1e5b5a",
         "created": "2026-12-12",
+        "other_docs": [],
         "main_language": "HTML",
         "uses_agent": false,
         "light_agent": false,
@@ -2751,6 +2806,9 @@
         "url": "https://github.com/eple-lab/task-hive",
         "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66",
         "created": "2026-11-17",
+        "other_docs": [
+          "eval/samples/dialogs_for_reading.md"
+        ],
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": false,
@@ -2765,6 +2823,9 @@
         "url": "https://github.com/eple-lab/todo",
         "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267",
         "created": "2026-10-29",
+        "other_docs": [
+          "Review.md"
+        ],
         "main_language": "JavaScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2779,6 +2840,7 @@
         "url": "https://github.com/eple-lab/yolo-beat",
         "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b",
         "created": "2026-11-12",
+        "other_docs": [],
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": false,
@@ -3558,6 +3620,13 @@
         "name": "HTTPX",
         "aliases": [
           "httpx"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "Hugo",
+        "aliases": [
+          "휴고"
         ]
       },
       {
@@ -6667,6 +6736,20 @@
           "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
         },
         "method": "confirmed"
+      },
+      {
+        "h": "eple-lab.github.io",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Hugo",
+        "t_type": "Tech",
+        "source": {
+          "repo": "eple-lab.github.io",
+          "path": "hugo.toml",
+          "sha": "f7ed512fa499e0ccd9ad7ea463598cf6b1fb93aa"
+        },
+        "method": "code",
+        "packages": []
       },
       {
         "h": "eple-lab.github.io",

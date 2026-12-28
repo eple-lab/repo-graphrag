@@ -29,8 +29,8 @@ REPOS = {n for k, n in V1 if k == "Repo"}
 def test_sizes():
     assert len(REPOS) == 23 and (V0.number_of_nodes(), V0.number_of_edges()) == (77, 146)
     base = load_graph(DATA / "triples.json", "v1")
-    assert (base.number_of_nodes(), base.number_of_edges()) == (144, 425)
-    assert (V1.number_of_nodes(), V1.number_of_edges()) == (144 + 314, 425 + 395)
+    assert (base.number_of_nodes(), base.number_of_edges()) == (145, 426)
+    assert (V1.number_of_nodes(), V1.number_of_edges()) == (145 + 314, 426 + 395)
 
 
 def test_snapshots_match_the_allow_list_and_hold_no_text():
@@ -65,7 +65,7 @@ def test_run_environments():
 
 
 def test_words_people_use():
-    for word, name in {"드라마 뉴스레터": "drama-newsletter", "수파베이스": "Supabase", "쇼핑몰": "쇼핑·커머스", "블로그": "eple-lab.github.io",
+    for word, name in {"드라마 뉴스레터": "drama-newsletter", "수파베이스": "Supabase", "쇼핑몰": "쇼핑·커머스", "블로그": "eple-lab.github.io", "휴고": "Hugo",
                        "분류 성능 평가": "LLM 성능 평가", "구글 시트": "Google Sheets", "코랩": "Google Colab", "PRD": "기획·PRD", "목업": "목업·시안", "보안": "보안 문서",
                        "player-sync": "PoC"}.items():
         assert search(V1, word)[0]["name"] == name, word

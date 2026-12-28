@@ -20,6 +20,7 @@
 2026-12-28  eple  v1에도 언어와 보조 도구를 넣고, 기술 관계에 원래 패키지 이름을 남김
 2026-12-28  eple  경량 에이전트, 팀 프로젝트, 원문에서 확인한 기술 추가
 2026-12-28  eple  문서 종류(목업, PoC 포함)와 저장소 생성일 추가
+2026-12-29  eple  설정 파일로 알아보는 기술(Hugo)과, 종류를 가르지 못한 문서 목록 추가
 """
 
 from __future__ import annotations
@@ -159,13 +160,14 @@ def created_day(snap: dict) -> str | None:
     return stamp and datetime.fromisoformat(stamp).astimezone(timezone(timedelta(hours=9))).date().isoformat()
 
 
-def documents(paths: list[str], doc_kinds: dict) -> dict[str, list[str]]:
-    """파일을 이름으로 갈라 {문서 종류: 파일들}을 돌려준다. 앞에 적은 종류가 먼저이고, 대표할 파일을 맨 앞에 둔다."""
+def documents(paths: list[str], doc_kinds: dict) -> tuple[dict[str, list[str]], list[str]]:
+    """파일을 이름으로 갈라 ({문서 종류: 파일들}, 어느 종류도 아닌 문서)를 돌려준다. 앞에 적은 종류가 먼저이고, 대표할 파일을 맨 앞에 둔다."""
     skip = re.compile(doc_kinds["skip"], re.I)
     rules = [(k["name"], re.compile(k["pattern"], re.I), re.compile(k.get("files", r"\.md$"), re.I), k.get("readme", False))
              for k in doc_kinds["kinds"]]
     is_readme = lambda path: path.rsplit("/", 1)[-1].lower() == "readme.md"
     found: dict[str, list[str]] = {}
+    rest = []
     for path in paths:
         for name, pattern, files, readme in rules:
             if skip.search(path) and not (readme and is_readme(path)):
@@ -173,8 +175,12 @@ def documents(paths: list[str], doc_kinds: dict) -> dict[str, list[str]]:
             if files.search(path) and pattern.search(path):
                 found.setdefault(name, []).append(path)
                 break
-    return {name: sorted(items, key=lambda p: (not is_readme(p), not p.endswith(".md"), p.count("/"), p))
-            for name, items in sorted(found.items())}
+        else:
+            if path.endswith(".md") and not skip.search(path):
+                rest.append(path)
+    kinds = {name: sorted(items, key=lambda p: (not is_readme(p), not p.endswith(".md"), p.count("/"), p))
+             for name, items in sorted(found.items())}
+    return kinds, rest
 
 
 def implementation_layer(snaps: list[dict], data: dict, aliases: dict, method: str) -> dict:
@@ -241,15 +247,20 @@ def extract(snaps: list[dict], tech_names: dict, profiles: dict, aliases: dict,
             tech = techs.setdefault(table.get(name, name), {"path": path, "packages": []})
             if name not in tech["packages"]:
                 tech["packages"].append(name)
+        # 의존성 파일에 적히지 않는 도구는 저장소 맨 위의 설정 파일로 알아본다. v0는 의존성만 보므로 넣지 않는다
+        for tech, names in tech_names.get("files", {}).items():
+            path = next((n for n in names if n in snap["paths"]), None)
+            if path:
+                techs.setdefault(tech, {"path": path, "packages": []})
         v0 += [triple(snap, "DEPENDS_ON", n, "Library", p, "code") for n, p in sorted(libraries.items())]
         v1 += [triple(snap, "USES_TECH", n, "Tech", d["path"], "code") | {"packages": sorted(d["packages"])} for n, d in sorted(techs.items())]
         v1 += [triple(snap, "USES_HELPER", n, "Helper", p, "code") for n, p in sorted(helpers.items())]
         v1 += [triple(snap, "USES_LANGUAGE", lang, "Language", "GitHub 언어 API", "code") for lang in sorted(langs)]
 
-        docs = documents(snap["paths"], doc_kinds) if doc_kinds else {}
+        docs, other_docs = documents(snap["paths"], doc_kinds) if doc_kinds else ({}, [])
         v1 += [triple(snap, "HAS_DOC", n, "DocKind", files[0], "code") | {"files": files} for n, files in docs.items()]
 
-        node = {"name": repo, "url": snap["url"], "sha": snap["sha"], "created": created_day(snap),
+        node = {"name": repo, "url": snap["url"], "sha": snap["sha"], "created": created_day(snap), "other_docs": other_docs,
                 "main_language": max(sorted(langs), key=langs.get) if langs else None,
                 "uses_agent": None, "light_agent": None, "uses_3d": None, "team": False, "absent": []}
         cands[repo] = cand = candidates(snap, tech_names["service"])

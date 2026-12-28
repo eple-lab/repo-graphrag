@@ -138,7 +138,7 @@ def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = ma
     """서버를 만든다. 그래프 데이터가 틀리면 켜지지 않는다."""
     graph = load_graph(data, "v1", detail=True)
     check_screen = os.environ.get("CHECK_SCREEN", "1") != "0"
-    keep = ("url", "sha", "main_language", "uses_agent", "light_agent", "uses_3d", "team", "absent", "summary", "limit", "first_choice", "kind", "aliases", "created")
+    keep = ("url", "sha", "main_language", "uses_agent", "light_agent", "uses_3d", "team", "absent", "summary", "limit", "first_choice", "kind", "aliases", "created", "other_docs")
     payload = {
         "nodes": [{"type": kind, "name": name, **{k: d[k] for k in keep if k in d}}
                   for (kind, name), d in graph.nodes(data=True)],

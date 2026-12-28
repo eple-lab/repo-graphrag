@@ -21,6 +21,7 @@
     "Anthropic SDK": ["Claude API", "클로드"],
     "FastAPI": ["패스트API"],
     "Google GenAI SDK": ["Gemini API", "제미나이"],
+    "Hugo": ["휴고"],
     "LangGraph": ["랭그래프"],
     "Next.js": ["넥스트"],
     "OpenAI SDK": ["OpenAI API", "오픈AI"],

@@ -16,6 +16,7 @@
  * 2026-12-28  eple  경량 에이전트·팀 프로젝트 표시, 도메인 거르기, 기능 더 보기, 그래프로 보기
  * 2026-12-28  eple  언제든 처음 화면으로 돌아가는 "한눈에 보기" 추가
  * 2026-12-28  eple  문서 종류(목업, PoC 포함)와 파일 링크, 저장소 생성일 추가
+ * 2026-12-29  eple  한눈에 보기에 문서 종류와 그 밖의 문서, 찾기에 문서 파일 추가
  */
 const KIND = { Repo: '프로젝트', Implementation: '구현 사례', Feature: '기능', Tech: '기술', Architecture: '아키텍처', Domain: '도메인',
   Service: '외부 서비스', Metric: '평가지표', Deployment: '배포', Database: 'DB', Language: '언어',
@@ -48,8 +49,24 @@ function link(n, text) {
 /** 프로젝트에 있는 그 종류의 파일들. 커밋을 고정한 GitHub 주소로 잇는다. */
 function docFiles(repo, kind) {
   const files = edges.find((e) => e.from === repo.id && e.to === kind.id)?.files ?? []
-  const path = (f) => f.split('/').map(encodeURIComponent).join('/')
-  return files.map((f) => ({ name: `${repo.name}/${f}`, type: 'File', url: `${repo.url}/blob/${repo.sha}/${path(f)}` }))
+  return files.map((f) => docFile(repo, f))
+}
+
+function docFile(repo, f) {
+  const path = f.split('/').map(encodeURIComponent).join('/')
+  return { name: `${repo.name}/${f}`, type: 'File', repo: repo.name, url: `${repo.url}/blob/${repo.sha}/${path}` }
+}
+
+const all = (type) => [...nodes.values()].filter((n) => n.type === type)
+const otherDocs = () => all('Repo').flatMap((r) => (r.other_docs ?? []).map((f) => docFile(r, f)))
+
+/** 파일 이름에 찾는 말이 든 문서. 이름이 겹치는 것이 많아 프로젝트 이름을 함께 보여 준다. */
+function findDocs(text) {
+  const plain = (s) => s.toLowerCase().replace(/[\s_-]+/g, '')
+  const want = plain(text)
+  if (want.length < 2) return []
+  const docs = [...all('DocKind').flatMap((k) => into(k.id).flatMap((r) => docFiles(r, k))), ...otherDocs()]
+  return docs.filter((d) => plain(d.name.split('/').pop()).includes(want))
 }
 
 function tag(n, text = shortName(n)) {
@@ -106,9 +123,9 @@ function drawTree() {
       return mine.includes(domain) ? domain : mine.length || r.absent.includes('Domain') ? '' : null
     }],
   ].filter(([want]) => want)
-  const all = [...nodes.values()].filter((n) => n.type === 'Repo')
-  const shown = all.filter((r) => tests.every(([want, value]) => value(r) === want))
-  const unknown = all.filter((r) => tests.some(([, value]) => value(r) === null)).length
+  const repos = all('Repo')
+  const shown = repos.filter((r) => tests.every(([want, value]) => value(r) === want))
+  const unknown = repos.filter((r) => tests.some(([, value]) => value(r) === null)).length
   $('count').textContent = shown.length ? `프로젝트 ${shown.length}개` : '조건에 맞는 프로젝트가 없어요. 조건을 하나 풀어 보세요.'
   if (unknown) $('count').textContent += ` · 확인하지 않은 프로젝트 ${unknown}개는 뺐어요`
   $('tree').replaceChildren(...shown.map(repoBranch))
@@ -189,6 +206,7 @@ function toList() {
   row?.focus({ preventScroll: true })
 }
 
+const DOC_ROWS = 20
 let asked = 0
 let timer = 0
 async function find() {
@@ -202,9 +220,16 @@ async function find() {
   } catch { /* 아래에서 안내한다 */ }
   if (turn !== asked) return
   const say = (message) => [el('li', {}, el('p', { className: 'muted', textContent: message }))]
-  const rows = !items ? say('찾지 못했어요. 잠시 뒤 다시 해 주세요.') : !items.length ? say('맞는 것이 없어요. 다른 말로 찾아보세요.')
+  const docs = findDocs(text)
+  // 아래 문서 파일에 나올 것은 위에서 뺀다
+  items = items?.filter((x) => x.type !== 'Document' || !docs.some((d) => d.name === x.name))
+  const rows = !items ? say('찾지 못했어요. 잠시 뒤 다시 해 주세요.') : !items.length && !docs.length ? say('맞는 것이 없어요. 다른 말로 찾아보세요.')
     : items.map((x) => el('li', {}, el('button', { className: 'row', type: 'button', onclick: () => pick(key(x.type, x.name)) },
       el('span', { textContent: shortName(x) }), el('span', { className: 'kind', textContent: KIND[x.type] }))))
+  if (items && docs.length) {
+    rows.push(el('li', { className: 'docs-head', textContent: `문서 파일 ${docs.length}개${docs.length > DOC_ROWS ? ` 가운데 ${DOC_ROWS}개` : ''}` }),
+      ...docs.slice(0, DOC_ROWS).map((d) => el('li', { className: 'doc-row' }, link(d, shortName(d)), el('span', { className: 'kind', textContent: d.repo }))))
+  }
   $('results').replaceChildren(...rows)
   $('results').hidden = false
 }
@@ -267,10 +292,16 @@ function welcome() {
     more.setAttribute('aria-expanded', String(!hidden.hidden))
     more.textContent = hidden.hidden ? `＋ ${rest.length}개 더 보기` : '접기'
   }
+  const kinds = all('DocKind').map((n) => ({ n, count: into(n.id).length })).sort((a, b) => b.count - a.count || a.n.name.localeCompare(b.n.name, 'ko'))
+  const others = otherDocs()
   const back = el('button', { className: 'tag back', type: 'button', textContent: '↑ 목록으로', onclick: toList })
   $('detail').replaceChildren(back, el('h2', { textContent: '어디부터 볼까요?' }),
     el('p', { textContent: '왼쪽에서 프로젝트를 누르면 만든 기능과 파일이 펼쳐져요. 기능으로 찾아도 돼요.' }),
     ...(shared.length ? [el('h3', { textContent: '여러 프로젝트에서 만든 기능' }), tags(shared)] : []),
-    ...(rest.length ? [el('h3', { textContent: '한 프로젝트에서 만든 기능' }), hidden, el('p', {}, more)] : []))
+    ...(rest.length ? [el('h3', { textContent: '한 프로젝트에서 만든 기능' }), hidden, el('p', {}, more)] : []),
+    ...(kinds.length ? [el('h3', { textContent: '문서 종류로 찾기' }), tags(kinds),
+      el('p', { className: 'muted', textContent: '파일 이름을 알면 위의 찾기 칸에 적어 보세요. 예: handoff, prd, llm' })] : []),
+    ...(others.length ? [el('details', { className: 'others' }, el('summary', { textContent: `어느 종류에도 넣지 못한 문서 ${others.length}개` }),
+      el('ul', { className: 'files' }, ...others.map((d) => el('li', {}, link(d, shortName(d)), el('span', { className: 'kind', textContent: ` ${d.repo}` })))))] : []))
 }
 start()
