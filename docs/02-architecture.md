@@ -35,10 +35,8 @@ flowchart TB
 ```mermaid
 flowchart TB
     Q["질문"] --> I["parse<br/>LLM이 관계, 대상, 속성 조건 고르기"]
-    I --> L["link<br/>코드가 이름과 별칭으로 시작 노드 찾기"]
-    L -->|"못 찾음"| N["no_evidence<br/>LLM 없이 근거 없음"]
-    L -->|"찾음"| R["retrieve<br/>코드가 그래프 조회"]
-    R -->|"결과 없음"| N
+    I --> R["retrieve<br/>코드가 이름과 별칭으로 노드를 찾고 그래프 조회"]
+    R -->|"이름을 못 찾거나 결과 없음"| N["no_evidence<br/>LLM 없이 근거 없음"]
     R -->|"결과 있음"| W["answer<br/>LLM이 조회 결과만 보고 답하기"]
     W --> K["check<br/>답의 이름을 조회 결과와 대조"]
     K --> O["화면"]
@@ -50,13 +48,12 @@ flowchart TB
 | `question` | 사용자 질문 |
 | `graph_version` | `v0` 또는 `v1` |
 | `plan` | 고른 관계, 대상 이름, 속성 조건(Agent, 3D, 주요 언어), **제외 조건** |
-| `unknown_repos` | 제외 조건을 확인하지 못한 저장소. 답에 섞지 않고 따로 알림 |
-| `start_nodes` | 그래프에서 찾은 시작 노드 |
-| `triples`, `attributes`, `paths` | 조회한 삼중항, 속성(모두 출처 포함), 경로 |
-| `answer` | 답 |
+| `found` | 조회한 사실(출처 포함), 경로, 조건에 맞지 않아 뺀 것, 확인하지 못한 저장소(`unknown`) |
+| `answer`, `names` | 답과 답에 든 이름 |
+| `calls`, `tokens` | 모델 호출 수와 토큰 |
 | `failure_stage` | `link`, `retrieve`, `answer` 가운데 멈춘 곳 |
 
-`failure_stage`가 있으면 틀린 문항의 원인을 바로 나눌 수 있습니다. LLM은 질문 하나에 최대 2번 부릅니다.
+`failure_stage`가 있으면 틀린 문항의 원인을 바로 나눌 수 있습니다. LLM은 질문 하나에 최대 2번 부릅니다. `check`에서 근거에 없는 이름이 나오면 모델의 답을 버리고 조회 결과를 그대로 보여 줍니다.
 
 ## 화면
 둘러보기(`/`)는 직접 만든 HTML, 결과 확인(`/check`)은 Gradio입니다 ([D-0011](decisions/0011-two-screens.md)).
