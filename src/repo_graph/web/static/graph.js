@@ -5,13 +5,15 @@
  * 2. 종류별 켜고 끄기, 한 곳에서만 쓰는 노드 보기.
  * 3. 노드를 누르면 이웃만 또렷하게 하고 안내 칸을 띄운다. 키보드로는 프로젝트 고르기 칸을 쓴다.
  * 4. 자리를 잡은 뒤 화면 비율에 맞춰 벌리고, 겹친 이름을 밀어낸다.
- * 5. 글자는 textContent로만 넣는다.
+ * 5. 누른 노드의 이름을 Ctrl+C나 단추로 복사한다. 글자를 끌어 고른 것이 있으면 원래대로 그것을 복사한다.
+ * 6. 글자는 textContent로만 넣는다.
  *
  * 근거: docs/decisions/0012-language-as-toggle.md, 0013-all-public-repos.md
  *
  * 이력
  * 2026-12-28  eple  처음 작성 — 켜고 끄기와 안내 칸
  * 2026-12-28  eple  저장소 23개에 맞게 다시 씀 — 종류별 거르기, 이웃 강조, 사이트 화면
+ * 2026-12-28  eple  전체 선택·해제, 이름 복사, 모든 노드에 안내 칸, 상세 보기를 단추 모양으로
  */
 (async () => {
   const root = document.getElementById("graph");
@@ -83,12 +85,20 @@
 
   const switches = Object.keys(data.toggles).map((kind) => check(data.kinds[kind].label, on[kind],
     (value) => { on[kind] = value; redraw(); }, dot(kind)));
+  const boxes = [...switches];
   if (data.single) {
     const label = check("한 곳에서만 쓰는 것도 보기", false, (value) => { single = value; redraw(); });
     label.className = "single";
     switches.push(label);
   }
   if (switches.length) {
+    // 종류만 한꺼번에 바꾼다. '한 곳에서만 쓰는 것'은 뜻이 달라 따로 둔다
+    const setAll = (value) => make("button", { type: "button", textContent: value ? "전체 선택" : "전체 해제", onclick: () => {
+      if (!ready) return;
+      Object.keys(data.toggles).forEach((kind, i) => { on[kind] = value; boxes[i].querySelector("input").checked = value; });
+      redraw();
+    } });
+    if (Object.keys(data.toggles).length > 2) switches.unshift(make("span", { className: "all" }, setAll(true), setAll(false)));
     bar.append(make("details", { className: "picks", open: !matchMedia("(max-width: 600px)").matches },
       make("summary", { textContent: "표시할 항목" }), make("div", {}, ...switches)));
   }
@@ -99,9 +109,12 @@
   const canvas = make("div", { id: "mynetwork" });
   const title = make("h2");
   const body = make("div");
-  const more = make("a", { href: "#", textContent: "구현 사례 보기" });
+  const more = make("a", { href: "#", className: "go", textContent: "구현 상세 보기 (세부 그래프) →" });
+  const copier = make("button", { type: "button", textContent: "이름 복사" });
+  const copied = make("p", { className: "copied" });
+  copied.setAttribute("role", "status");
   const closer = make("button", { type: "button", textContent: "닫기" });
-  const card = make("aside", { id: "card", hidden: true }, title, body, more, closer);
+  const card = make("aside", { id: "card", hidden: true }, title, body, more, copier, closer, copied);
   card.setAttribute("aria-live", "polite");
   root.replaceChildren(bar, legend, make("p", { className: "note", textContent: data.note, hidden: !data.note }),
     make("div", { className: "stage" }, canvas, card));
@@ -244,9 +257,16 @@
     count();
   };
 
+  // 서버가 준 안내가 없는 노드(도메인, 언어, 파일 등)는 종류와 이어진 프로젝트만 보여 준다
+  const plainCard = (n) => {
+    const users = [...new Set(data.edges.filter((e) => e.to === n.id).map((e) => byId.get(e.from).label))].sort();
+    return { title: n.name, lines: [data.kinds[n.kind].label, ...(users.length ? [`이어진 곳 ${users.length}: ${users.join(", ")}`] : [])] };
+  };
+
   const select = (id) => {
-    const info = data.cards[id];
     focus = byId.has(id) ? id : "";
+    const info = data.cards[id] ?? (focus ? plainCard(byId.get(id)) : null);
+    copied.textContent = "";
     card.hidden = !info;
     if (chooser) chooser.value = projects.some((n) => n.id === focus) ? focus : "";
     if (info) {
@@ -304,6 +324,17 @@
     chooser.addEventListener("keydown", (event) => { if (event.key === "Enter" && !card.hidden && !more.hidden) more.focus(); });
   }
   closer.addEventListener("click", dismiss);
+  // 붙여 넣기 권한을 묻지 않도록 브라우저의 복사 동작에 이름만 실어 보낸다
+  document.addEventListener("copy", (event) => {
+    if (!focus || String(getSelection()) || event.target.closest?.("input, textarea")) return;
+    event.clipboardData.setData("text/plain", byId.get(focus).name);
+    event.preventDefault();
+    copied.textContent = `복사했어요: ${byId.get(focus).name}`;
+  });
+  copier.addEventListener("click", () => {
+    getSelection().removeAllRanges();
+    if (!document.execCommand("copy")) copied.textContent = "복사하지 못했어요. 이름을 끌어서 복사해 주세요.";
+  });
   document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !card.hidden) dismiss(); });
   const zoom = (factor) => network.moveTo({ scale: network.getScale() * factor });
   zoomIn.addEventListener("click", () => zoom(1.3));
