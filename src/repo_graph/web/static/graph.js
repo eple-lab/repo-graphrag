@@ -18,7 +18,7 @@
  * 2026-12-28  eple  전체 선택·해제, 이름 복사, 모든 노드에 안내 칸, 상세 보기를 단추 모양으로
  * 2026-12-28  eple  이어진 프로젝트를 누를 수 있는 태그로, 단추 간격 정리
  * 2026-12-29  eple  움직이기 단추 추가
- * 2026-12-29  eple  선을 누르면 근거 파일 보기, 모델명 태그 추가
+ * 2026-12-29  eple  선을 누르면 근거 파일 보기, 모델명 태그 추가, 움직이기를 천천히
  */
 (async () => {
   const root = document.getElementById("graph");
@@ -355,7 +355,9 @@
     if (moving) {
       home = network.getPositions();
       redraw(); // 감춘 노드가 보이지 않게 밀고 당기지 않도록 먼저 뺀다
-      network.setOptions({ physics: { enabled: true } });
+      // 자리를 잡을 때의 힘을 그대로 쓰면 1초에 천 점 넘게 튄다. 눈으로 따라갈 수 있게 빠르기를 묶고 더 빨리 가라앉힌다
+      network.setOptions({ physics: { enabled: true, maxVelocity: 5, minVelocity: 0.1, timestep: 0.2, adaptiveTimestep: false,
+        forceAtlas2Based: { damping: 0.9, avoidOverlap: 0.2 } } });
       network.startSimulation();
     } else {
       network.stopSimulation();
