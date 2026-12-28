@@ -14,7 +14,7 @@ import pytest
 from repo_graph.evaluation.runner import BudgetError, PacedLLM, report, run
 from repo_graph.llm.base import LLMBusyError
 
-DATA = Path(__file__).parents[1] / "data"
+DATA = Path(__file__).parent / "fixtures" / "four-repos"
 CHECKS = {c["question"]: c for c in json.loads((DATA / "checks.json").read_text("utf-8"))}
 
 

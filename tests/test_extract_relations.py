@@ -18,7 +18,7 @@ import pytest
 
 import extract_relations as e
 
-DATA = Path(__file__).parents[1] / "data"
+DATA = Path(__file__).parent / "fixtures" / "four-repos"
 
 
 @pytest.fixture

@@ -17,7 +17,7 @@ from repo_graph.domain.schema import SchemaError
 from repo_graph.graph.store import counts, load_graph, neighborhood
 from repo_graph.viz.render import render_html
 
-DATA = Path(__file__).parents[1] / "data" / "triples.json"
+DATA = Path(__file__).parent / "fixtures" / "four-repos" / "triples.json"
 CUE = ("Repo", "cue-route")
 REPOS = ["cue-route", "discord-newsletter", "healing-forest-trip", "json-viewer"]
 

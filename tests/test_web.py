@@ -15,7 +15,7 @@ from repo_graph.graph.store import load_graph
 from repo_graph.llm.base import LLMAuthError
 from repo_graph.web.server import PER_VISITOR, STATIC, RateLimit, create_app
 
-DATA = Path(__file__).parents[1] / "data" / "triples.json"
+DATA = Path(__file__).parent / "fixtures" / "four-repos" / "triples.json"
 
 
 @pytest.fixture(scope="module")

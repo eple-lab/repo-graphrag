@@ -21,7 +21,7 @@ from repo_graph.llm.factory import client_from_env
 from repo_graph.llm.gemini import GeminiClient
 from repo_graph.llm.openai import OpenAIClient, strict
 
-DATA = Path(__file__).parents[1] / "data" / "triples.json"
+DATA = Path(__file__).parent / "fixtures" / "four-repos" / "triples.json"
 V0, V1 = load_graph(DATA, "v0"), load_graph(DATA, "v1", detail=True)
 NEWS, CUE, FOREST, VIEWER = "discord-newsletter", "cue-route", "healing-forest-trip", "json-viewer"
 

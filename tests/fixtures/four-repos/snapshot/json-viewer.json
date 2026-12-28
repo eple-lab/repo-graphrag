@@ -1,0 +1,42 @@
+{
+  "repo": "json-viewer",
+  "url": "https://github.com/eple-lab/json-viewer",
+  "sha": "84b20c16a5809031be783dcc358438e9fde85692",
+  "languages": {
+    "JavaScript": 98281,
+    "CSS": 10083,
+    "HTML": 4988
+  },
+  "dependencies": [],
+  "layout": {
+    "root_index_html": true,
+    "notebooks": [],
+    "src_folders": [],
+    "deploy_files": [],
+    "scheduled_workflows": [],
+    "has_pages": true
+  },
+  "paths": [
+    ".gitignore",
+    ".nojekyll",
+    "README.md",
+    "css/style.css",
+    "docs/PLAN.md",
+    "docs/PRD.md",
+    "index.html",
+    "js/jsonl.js",
+    "js/main.js",
+    "js/model.js",
+    "js/parse.js",
+    "js/records.js",
+    "js/search.js",
+    "js/table.js",
+    "js/tree.js",
+    "package.json",
+    "tests/jsonl.test.js",
+    "tests/model.test.js",
+    "tests/parse.test.js",
+    "tests/search.test.js"
+  ],
+  "problems": []
+}
