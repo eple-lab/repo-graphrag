@@ -32,6 +32,7 @@ h1 { font-size: 18px; margin: 0; white-space: nowrap; }
 #results button { display: flex; justify-content: space-between; gap: 12px; width: 100%; }
 #results p { margin: 0; padding: 8px 10px; }
 main { display: grid; grid-template-columns: minmax(320px, 5fr) minmax(0, 7fr); gap: 20px; padding: 20px 24px; }
+.overview { margin-bottom: 12px; border: 1px solid var(--line); background: var(--panel); font-weight: 700; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--sub); }
 .filters select { margin-left: 4px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); }
 .muted { color: var(--sub); font-size: 14px; margin: 10px 0; }

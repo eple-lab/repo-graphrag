@@ -14,6 +14,7 @@
  * 2026-12-28  eple  서버가 켜 둔 경우에만 결과 확인 링크를 보임
  * 2026-12-28  eple  언어와 보조 도구 묶음 추가
  * 2026-12-28  eple  경량 에이전트·팀 프로젝트 표시, 도메인 거르기, 기능 더 보기, 그래프로 보기
+ * 2026-12-28  eple  언제든 처음 화면으로 돌아가는 "한눈에 보기" 추가
  */
 const KIND = { Repo: '프로젝트', Implementation: '구현 사례', Feature: '기능', Tech: '기술', Architecture: '아키텍처', Domain: '도메인',
   Service: '외부 서비스', Metric: '평가지표', Deployment: '배포', Database: 'DB', Language: '언어',
@@ -107,6 +108,7 @@ function drawTree() {
 
 function mark() {
   for (const row of $('tree').querySelectorAll('.row')) row.classList.toggle('on', row.dataset.id === current)
+  $('overview').classList.toggle('on', !current)
 }
 
 function fileList(title, items) {
@@ -204,6 +206,15 @@ $('q').addEventListener('keydown', (e) => {
 document.addEventListener('click', (e) => { if (!e.target.closest('.search')) $('results').hidden = true })
 for (const id of ['f-agent', 'f-3d', 'f-lang', 'f-domain']) $(id).addEventListener('change', drawTree)
 
+$('overview').onclick = () => {
+  current = ''
+  mark()
+  welcome()
+  $('detail').scrollTop = 0
+  history.replaceState(null, '', location.pathname)
+  if (matchMedia('(max-width: 860px)').matches) $('detail').scrollIntoView({ block: 'start' })
+}
+
 async function start() {
   try {
     const res = await fetch('/api/graph')
@@ -244,7 +255,8 @@ function welcome() {
     more.setAttribute('aria-expanded', String(!hidden.hidden))
     more.textContent = hidden.hidden ? `＋ ${rest.length}개 더 보기` : '접기'
   }
-  $('detail').replaceChildren(el('h2', { textContent: '어디부터 볼까요?' }),
+  const back = el('button', { className: 'tag back', type: 'button', textContent: '↑ 목록으로', onclick: toList })
+  $('detail').replaceChildren(back, el('h2', { textContent: '어디부터 볼까요?' }),
     el('p', { textContent: '왼쪽에서 프로젝트를 누르면 만든 기능과 파일이 펼쳐져요. 기능으로 찾아도 돼요.' }),
     ...(shared.length ? [el('h3', { textContent: '여러 프로젝트에서 만든 기능' }), tags(shared)] : []),
     ...(rest.length ? [el('h3', { textContent: '한 프로젝트에서 만든 기능' }), hidden, el('p', {}, more)] : []))
