@@ -10,6 +10,7 @@
 이력
 2026-12-28  eple  처음 작성 — 지표 계산
 2026-12-28  eple  v0에서 언어로 이은 답을 관계 선택 정답으로 보지 않음
+2026-12-29  eple  v1에만 돌리는 문항의 평균을 따로 냄
 """
 
 from __future__ import annotations
@@ -96,6 +97,12 @@ def score(check: dict, state: dict, graph: nx.MultiDiGraph, tech: dict[str, str]
     if check.get("must_exclude") and not old:
         result["exclude"] = float(bool(named) and not named & {fold(n) for n in check["must_exclude"]})
     return result
+
+
+def means_by_group(scores: dict[tuple[str, str], dict], checks: dict[str, dict]) -> dict[str, dict]:
+    """v0과 v1은 둘 다 돌린 문항만 평균 낸다. v1에만 돌린 문항을 섞으면 같은 문항을 견준 것이 아니게 된다."""
+    group = lambda check_id, version: "only" if checks[check_id].get("only") else version
+    return {name: average([s for (i, v), s in scores.items() if group(i, v) == name]) for name in ("v0", "v1", "only")}
 
 
 def average(rows: list[dict]) -> dict:

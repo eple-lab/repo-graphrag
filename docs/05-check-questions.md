@@ -23,6 +23,17 @@
 - v0이 "근거가 없다"고 답하면 지어낸 것은 아니지만, 기대 답이 아니면 **틀림**으로 적고 원인에 "그래프에 관계 없음"을 씁니다.
 - 정답은 조회 코드를 쓰지 않고 의존성 파일과 확정한 값에서 따로 계산했습니다.
 
+### v1에만 묻는 문항
+바꾸기 전 그래프에는 AI 모델과 문서 정보가 없어 물을 것이 없습니다. 그래서 v1에만 돌리고, **전후 비교 평균에는 넣지 않고 따로** 냅니다. eple이 새 문항을 넣자고 했고, 문항은 Claude가 정했습니다(2026-12-29).
+
+| 번호 | 질문 | 따라갈 관계와 속성 | 기대 답 | 보는 것 |
+| --- | --- | --- | --- | --- |
+| C-13 | Qwen 모델을 쓰는 프로젝트는? | `USES_MODEL` 거꾸로 | book-paper-library, flux-pose-controller, llm-chatbot, pack-flow, task-hive | 모델 계열 |
+| C-14 | gpt-6-luna를 쓰는 프로젝트는? | `USES_MODEL`과 관계에 적힌 정확한 이름 | cs-router-agent, cue-route | 다른 GPT를 쓰는 곳을 섞지 않나 |
+| C-15 | 보안 문서가 있는 에이전트 프로젝트는? | `HAS_DOC`, `uses_agent` | context-lab, cs-router-agent, cue-route, discord-newsletter, drama-newsletter | 문서와 속성 함께 |
+| C-16 | PoC를 해 본 프로젝트는? | `HAS_DOC` 거꾸로 | cue-route, pack-flow, task-hive | PoC 찾기 |
+| C-17 | 목업은 있지만 PoC는 없는 프로젝트는? | `HAS_DOC` 두 번, 하나는 없음 | book-paper-library, context-lab | 제외 조건 |
+
 ### 저장소를 늘리며 바꾼 문항
 | 문항 | 4개일 때 | 바꾼 이유 |
 | --- | --- | --- |

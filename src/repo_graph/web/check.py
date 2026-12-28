@@ -3,6 +3,7 @@
 하는 일
 1. 저장된 평가 결과를 켤 때 한 번 읽는다. 없거나 깨졌으면 그 사실만 알리고 서버는 그대로 둔다.
 2. 문항 하나를 고르면 답, 멈춘 곳, 지표, 조회한 사실과 뺀 것, 부분 그래프를 두 그래프 나란히 보여 준다.
+   v0에 없는 정보를 묻는 문항(only)은 v1만 보여 준다.
 3. 읽기 전용이다. 모델을 부르지 않고 키를 받지 않는다. 판정은 사람이 CSV에 적는다.
 4. 화면에 넣는 글은 모두 이스케이프하고, 그래프는 격리한 틀(sandbox iframe) 안에 그린다.
 5. 바깥 주소로 나가는 것(사용 통계, 외부 글꼴, 공유 링크)을 쓰지 않는다. gradio는 붙일 때만 불러온다.
@@ -13,6 +14,7 @@
 2026-12-28  eple  처음 작성 — Gradio 결과 확인 화면
 2026-12-28  eple  새 그래프 그리기에 맞춤(관계 이름과 높이를 render_html에 맡김)
 2026-12-29  eple  부분 그래프의 선에도 근거 파일을 넘김
+2026-12-29  eple  v1에만 있는 문항은 v1만 보이고, 문항 고르기에 표시함
 """
 
 from __future__ import annotations
@@ -27,7 +29,7 @@ from pathlib import Path
 import networkx as nx
 from fastapi import FastAPI
 
-from repo_graph.evaluation.metrics import average, score
+from repo_graph.evaluation.metrics import means_by_group, score
 from repo_graph.evaluation.runner import LABELS, fingerprint, load_tech
 from repo_graph.graph.store import load_graph
 from repo_graph.viz.render import LABELS as KINDS
@@ -45,6 +47,7 @@ STOPPED = {
 }
 CSS = """
 .ck-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.ck-grid.ck-one { grid-template-columns: minmax(0, 1fr); }
 .ck-card { border: 1px solid var(--border-color-primary); border-radius: 12px; padding: 16px 18px; min-width: 0;
   background: var(--block-background-fill); overflow-wrap: anywhere; }
 .ck-card h2 { margin: 0 0 8px; font-size: 16px; color: var(--ck-mint); }
@@ -66,7 +69,7 @@ CSS = """
 .ck-head h1 { margin: 0; font-size: 20px; }
 .ck-head a { color: var(--ck-mint); }
 .ck-card summary { cursor: pointer; font-weight: 700; }
-.ck-means { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 0; }
+.ck-means { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 0; }
 .ck-means div { border-top: 1px solid var(--border-color-primary); padding-top: 4px; }
 .ck-means dt { font-size: 13px; color: var(--body-text-color-subdued); }
 .ck-means dd { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -99,7 +102,7 @@ class Results:
         self.rows = {(r["id"], r["graph"]): r for r in saved["rows"] if r["id"] in known}
         self.checks = {c["id"]: c for c in checks if any((c["id"], v) in self.rows for v in VERSIONS)}
         self.scores = {(i, v): score(self.checks[i], r, graphs[v], tech) for (i, v), r in self.rows.items()}
-        self.means = {v: average([s for (_, g), s in self.scores.items() if g == v]) for v in VERSIONS}
+        self.means = means_by_group(self.scores, self.checks)
         if not self.checks:
             raise LookupError("문항이 없음")
 
@@ -179,23 +182,27 @@ def question_html(results: Results, check_id: str) -> str:
     names = check["expected_names"] or ["그래프에 근거가 없다고 답해야 함"]
     expected = "<br>".join(map(escape, names)) if len(names) > 4 else escape(", ".join(names))
     try:
-        sides = "".join(_side(results, check_id, v) for v in VERSIONS)
+        sides = "".join(_side(results, check_id, v) for v in VERSIONS if check.get("only", v) == v)
     except Exception as err:  # noqa: BLE001 - 내부 사정은 화면에 내보내지 않는다
         log.error("결과 확인 화면을 그리지 못함: %s %s", check_id, type(err).__name__)
         sides = '<p class="ck-muted">이 문항의 결과를 읽지 못했어요. 평가 결과 파일을 확인해 주세요.</p>'
+    only = check.get("only")
+    note = '<p class="ck-muted">바꾸기 전 그래프(v0)에는 없는 정보를 묻는 문항이라 v1만 돌렸습니다.</p>' if only else ""
     return (f'<div class="ck-card ck-question"><p class="ck-muted">질문</p><p class="ck-answer">{escape(check["question"])}</p>'
-            f'<p class="ck-muted">기대 답</p><p>{expected}</p></div><div class="ck-grid">{sides}</div>')
+            f'<p class="ck-muted">기대 답</p><p>{expected}</p>{note}</div><div class="ck-grid{" ck-one" if only else ""}">{sides}</div>')
 
 
 def _summary_html(results: Results) -> str:
     def cell(value: tuple | None) -> str:
         return "해당 없음" if not value or value[0] is None else f"{value[0]:.3f} ({value[1]})"
 
+    shown = {"v0": "v0", "v1": "v1"} | ({"only": "v1만"} if results.means["only"] else {})
+    note = " · v0과 v1은 둘 다 돌린 문항, 'v1만'은 v0에 없는 정보를 묻는 문항의 평균" if results.means["only"] else ""
     tiles = "".join(
-        f"<div><dt>{label}</dt><dd>" + " · ".join(f"{v} {cell(results.means[v].get(k))}" for v in VERSIONS) + "</dd></div>"
+        f"<div><dt>{label}</dt><dd>" + " · ".join(f"{name} {cell(results.means[v].get(k))}" for v, name in shown.items()) + "</dd></div>"
         for k, label in LABELS.items())
     return (f'<details class="ck-card" open><summary>전체 지표 평균</summary><p class="ck-muted">모델 {escape(results.model)} · '
-            f'평가 시작 {escape(results.started)} · 괄호는 잰 문항 수</p><dl class="ck-means">{tiles}</dl></details>')
+            f'평가 시작 {escape(results.started)} · 괄호는 잰 문항 수{note}</p><dl class="ck-means">{tiles}</dl></details>')
 
 
 def build(data: Path, results_path: Path):
@@ -228,7 +235,7 @@ def build(data: Path, results_path: Path):
             html('<p class="ck-card ck-warn">이 결과를 잰 뒤에 그래프나 코드가 바뀌었습니다. 답과 조회한 사실은 잰 때의 것이지만, '
                  "지표는 지금 그래프로 다시 계산해 평가 보고서와 다를 수 있습니다. 판정하기 전에 평가를 다시 돌리는 것이 좋습니다.</p>")
         html(_summary_html(results))
-        choices = [(f"{i} · {c['question']}", i) for i, c in results.checks.items()]
+        choices = [(f"{i} · {'[v1만] ' if c.get('only') else ''}{c['question']}", i) for i, c in results.checks.items()]
         first = choices[0][1]
         picked = gr.Dropdown(choices, value=first, label="문항 고르기", filterable=False, elem_classes="ck-pick")
         body = html(question_html(results, first))

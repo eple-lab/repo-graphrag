@@ -1,6 +1,7 @@
 """결과 확인 화면(/check)을 확인한다. 결과가 없거나 깨졌을 때, 껐을 때, 이상한 글이 섞였을 때도 본다.
 
 이력
+2026-12-29  eple  v1에만 있는 문항 테스트
 2026-12-28  eple  처음 작성 — 결과 확인 화면 테스트
 """
 
@@ -163,3 +164,13 @@ def test_lines_in_the_small_graph_keep_their_evidence():
     fact = {"h": "cue-route", "r": "USES_TECH", "t": "React", "t_type": "Tech", "source": {"repo": "cue-route", "path": "web/package.json", "sha": "a" * 40}}
     edges = graph_data(fact_graph([fact, {**fact, "t": "Vue", "source": None}]))["edges"]
     assert [[s["path"] for s in e["sources"]] for e in edges] == [["web/package.json"], []]
+
+
+def test_questions_only_for_v1_show_one_side(tmp_path):
+    _, components, text = open_screen(saved(tmp_path, row("v0"), row(), row(id="C-13")))
+    labels = [label for label, _ in next(c for c in components if c["type"] == "dropdown")["props"]["choices"]]
+    assert labels[0].startswith("C-01 · LangGraph") and labels[1].startswith("C-13 · [v1만] Qwen") and "v1만" in text
+    results = Results(DATA, tmp_path / "results.json")
+    alone, both = question_html(results, "C-13"), question_html(results, "C-01")
+    assert "v0 ·" not in alone and "v1 ·" in alone and "ck-one" in alone and "v1만 돌렸습니다" in alone
+    assert "v0 ·" in both and "ck-one" not in both

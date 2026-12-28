@@ -4209,7 +4209,7 @@
           "path": "notebook/room3d.ipynb",
           "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "facebook/map-anything-apache"
         ]
@@ -4573,7 +4573,7 @@
           "path": "src/engines/gemini.ts",
           "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "gemini-3.5-flash-lite"
         ]
@@ -4589,7 +4589,7 @@
           "path": "src/engines/ollama.ts",
           "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "qwen3.5:2b"
         ]
@@ -4605,7 +4605,7 @@
           "path": "scripts/build-vectorstore.mjs",
           "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "onnx-community/embeddinggemma-300m-ONNX"
         ]
@@ -4814,7 +4814,7 @@
           "path": "lab/server.mjs",
           "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "claude-haiku-5-5"
         ]
@@ -5185,7 +5185,7 @@
           "path": "docs/03-architecture.md",
           "sha": "ca3419798b887384ac6cea4252375e6891465c67"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "gpt-6-luna",
           "gpt-5.6-luna",
@@ -5784,7 +5784,7 @@
           "path": "docs/09-models.md",
           "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "gpt-6-luna",
           "gpt-6.2-sol"
@@ -5801,7 +5801,7 @@
           "path": "src/cue_route/llm/__init__.py",
           "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "claude-sonnet-5-6"
         ]
@@ -6344,7 +6344,7 @@
           "path": "src/newsletter/llm/factory.py",
           "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "claude-sonnet-5-5",
           "sonnet"
@@ -6361,7 +6361,7 @@
           "path": "docs/07-runbook.md",
           "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "gpt-6.2-sol"
         ]
@@ -6601,7 +6601,7 @@
           "path": "pipeline/ocr_table.py",
           "sha": "02fbcd757289a7928d11333fa067b458ee377781"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "PP-OCRv5_server_det",
           "en_PP-OCRv5_mobile_rec"
@@ -7103,7 +7103,7 @@
           "path": "src/newsletter/llm/factory.py",
           "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "claude-sonnet-5-5",
           "sonnet"
@@ -7120,7 +7120,7 @@
           "path": "docs/07-runbook.md",
           "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "gpt-6.2-sol"
         ]
@@ -7433,7 +7433,7 @@
           "path": "pose_tool.ipynb",
           "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "flux-2-klein-4b-Q4_K_M.gguf"
         ]
@@ -7449,7 +7449,7 @@
           "path": "pose_tool.ipynb",
           "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "Qwen3-4B-Q4_K_M.gguf"
         ]
@@ -7465,7 +7465,7 @@
           "path": "pose_tool.ipynb",
           "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "dw-ll_ucoco_384_bs5.torchscript.pt"
         ]
@@ -8447,7 +8447,7 @@
           "path": "app/config.py",
           "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "faster-whisper small"
         ]
@@ -8463,7 +8463,7 @@
           "path": "app/config.py",
           "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "llama3.2"
         ]
@@ -8834,7 +8834,7 @@
           "path": "config.py",
           "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "cyankiwi/Qwen3.5-4B-AWQ-4bit"
         ]
@@ -9658,7 +9658,7 @@
           "path": "README.md",
           "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "gemini-3.5-flash-lite"
         ]
@@ -9674,7 +9674,7 @@
           "path": "docs/records/ai-limits.md",
           "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "qwen3.5:0.8b"
         ]
@@ -10369,7 +10369,7 @@
           "path": "README.md",
           "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "llama3.2"
         ]
@@ -10385,7 +10385,7 @@
           "path": "colab/task_hive_server.ipynb",
           "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "cyankiwi/Qwen3.5-4B-AWQ-4bit"
         ]
@@ -10941,7 +10941,7 @@
           "path": "src/yolo_beat/pose_preview.py",
           "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": [
           "yolo11n-pose.pt"
         ]

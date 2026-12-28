@@ -7,7 +7,8 @@
     "deployment",
     "database",
     "implementation",
-    "tech"
+    "tech",
+    "model"
   ],
   "vocabulary": {
     "architecture": [
@@ -549,8 +550,7 @@
       "model": {
         "Claude": {
           "path": "output/2026-10-23.md",
-          "names": [],
-          "confirmed": true
+          "names": []
         }
       }
     },

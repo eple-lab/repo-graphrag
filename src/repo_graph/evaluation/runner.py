@@ -3,12 +3,14 @@
 하는 일
 1. 호출 사이를 쉬고, 정한 호출 수를 넘으면 멈춘다. 한도 오류는 기다렸다가 다시 부르되 횟수를 제한한다.
 2. 모델, 데이터, 지시문, 문항이 모두 같을 때만 앞의 결과를 이어 쓴다.
-3. 지표 표와, 사람이 판정할 표(CSV)를 만든다. 이미 적은 판정은 답이 같으면 지우지 않는다.
+3. only가 적힌 문항은 그 그래프에만 돌리고, 평균도 따로 낸다. v0에 물을 것이 없는 문항에 호출을 쓰지 않는다.
+4. 지표 표와, 사람이 판정할 표(CSV)를 만든다. 이미 적은 판정은 답이 같으면 지우지 않는다.
 
 근거: docs/08-evaluation.md 재는 규칙
 
 이력
 2026-12-28  eple  처음 작성 — 평가 실행
+2026-12-29  eple  v1에만 돌리는 문항 추가
 """
 
 from __future__ import annotations
@@ -21,7 +23,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from repo_graph.agent import flow, plan, prompts
-from repo_graph.evaluation.metrics import average, score
+from repo_graph.evaluation.metrics import means_by_group, score
 from repo_graph.graph import query, store
 from repo_graph.llm.base import LLMBusyError, LLMClient
 
@@ -84,7 +86,7 @@ def run(llm: PacedLLM, data: Path, out: Path, say: Callable[[str], None] = print
     out.mkdir(parents=True, exist_ok=True)
     for check in checks:
         for version, graph in graphs.items():
-            if (check["id"], version) in done:
+            if (check["id"], version) in done or check.get("only", version) != version:
                 continue
             begin = time.monotonic()
             state = flow.ask(graph, llm, check["question"])
@@ -103,14 +105,18 @@ def report(saved: dict, data: Path, out: Path) -> str:
     graphs = {v: store.load_graph(data / "triples.json", v, detail=v == "v1") for v in ("v0", "v1")}
     rows = sorted(saved["rows"], key=lambda r: (r["id"], r["graph"]))
     scores = {(r["id"], r["graph"]): score(checks[r["id"]], r, graphs[r["graph"]], tech) for r in rows}
-    means = {v: average([s for (_, g), s in scores.items() if g == v]) for v in graphs}
+    means = means_by_group(scores, checks)
+    only = [r["id"] for r in rows if checks[r["id"]].get("only")]
+    head = " v1만 있는 문항 |" if only else ""
 
     def cell(value: tuple | None) -> str:
         return "해당 없음" if not value or value[0] is None else f"{value[0]:.3f} ({value[1]})"
 
     lines = ["# 평가 결과", "", f"`evaluate.py`가 만든 표입니다. 모델 `{saved['model']}`, 시작 {saved['started']}, 실행 1번.", "",
-             "## 지표 평균", "괄호는 잰 문항 수입니다.", "", "| 지표 | v0 | v1 |", "| --- | ---: | ---: |"]
-    lines += [f"| {label} | {cell(means['v0'].get(k))} | {cell(means['v1'].get(k))} |" for k, label in LABELS.items()]
+             "## 지표 평균", "괄호는 잰 문항 수입니다.", "", "| 지표 | v0 | v1 |" + head, "| --- | ---: | ---: |" + (" ---: |" if only else "")]
+    if only:
+        lines[-2:-2] = [f"v0과 v1은 둘 다 돌린 문항만 평균 냈습니다. {only[0]}~{only[-1]}은 v0에 없는 정보를 물어 v1에만 돌렸습니다.", ""]
+    lines += [f"| {label} | {cell(means['v0'].get(k))} | {cell(means['v1'].get(k))} |" + (f" {cell(means['only'].get(k))} |" if only else "") for k, label in LABELS.items()]
     lines += ["", "## 사용량", "", "| | v0 | v1 |", "| --- | ---: | ---: |"]
     for label, pick in (("모델 호출", lambda r: r["calls"]), ("입력 토큰", lambda r: r["tokens"]["input"]), ("출력 토큰", lambda r: r["tokens"]["output"])):
         lines.append(f"| {label} | " + " | ".join(f"{sum(pick(r) for r in rows if r['graph'] == v):,}" for v in graphs) + " |")

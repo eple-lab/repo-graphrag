@@ -8,6 +8,7 @@
 
 이력
 2026-12-28  eple  처음 작성
+2026-12-29  eple  새 문항 5건에 맞춰 호출 상한을 62번으로
 """
 
 import argparse
@@ -29,7 +30,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="확인 문항으로 전후 그래프를 평가한다.")
     parser.add_argument("--yes", action="store_true", help="모델을 실제로 부른다")
     parser.add_argument("--report", action="store_true", help="저장한 결과로 표만 다시 만든다")
-    parser.add_argument("--budget", type=int, default=48, help="이번 실행의 최대 호출 수(한도 오류도 센다)")
+    parser.add_argument("--budget", type=int, default=62, help="이번 실행의 최대 호출 수(한도 오류도 센다)")
     args = parser.parse_args()
     if args.report:
         print(report(json.loads((OUT / "results.json").read_text("utf-8")), DATA, OUT))

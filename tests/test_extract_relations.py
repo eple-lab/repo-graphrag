@@ -273,7 +273,7 @@ def test_model_evidence_must_exist(inputs):
 
 def test_model_without_a_written_name_is_kept_and_reported(inputs):
     inputs[2]["model_makers"] = {"Claude": "Anthropic"}
-    inputs[2]["repos"]["cue-route"]["model"] = {"Claude": {"path": "README.md", "names": [], "confirmed": True}}
+    inputs[2]["repos"]["cue-route"]["model"] = {"Claude": {"path": "README.md", "names": []}}
     graph, _, notes = e.extract(*inputs)
     edge = next(t for t in graph["v1"]["triples"] if t["r"] == "USES_MODEL")
-    assert (edge["packages"], edge["method"]) == ([], "confirmed") and any("모델명이" in n for n in notes)
+    assert (edge["packages"], edge["method"]) == ([], "proposed") and any("모델명이" in n for n in notes)

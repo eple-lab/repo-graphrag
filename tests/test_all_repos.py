@@ -90,6 +90,10 @@ def test_check_questions_have_reachable_answers():
         "C-10": Plan(goal="repos", conditions=[cond("USES_TECH", "React")], flags=[flag("uses_3d", "false")]),
         "C-11": Plan(goal="repos", conditions=[cond("MEASURED_BY", None, True)], flags=[flag("uses_agent", "true")]),
         "C-12": Plan(goal="feature", feature="로그인"),
+        "C-13": Plan(goal="repos", conditions=[cond("USES_MODEL", "Qwen")]),
+        "C-15": Plan(goal="repos", conditions=[cond("HAS_DOC", "보안 문서")], flags=[flag("uses_agent", "true")]),
+        "C-16": Plan(goal="repos", conditions=[cond("HAS_DOC", "PoC")]),
+        "C-17": Plan(goal="repos", conditions=[cond("HAS_DOC", "목업"), cond("HAS_DOC", "PoC", True)]),
     }
     for check in json.loads((DATA / "checks.json").read_text("utf-8")):
         if check["id"] in plans:

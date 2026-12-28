@@ -2,6 +2,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 지표, 이어 하기, 호출 제한 테스트
+2026-12-29  eple  v1에만 돌리는 문항 테스트
 """
 
 import csv
@@ -150,3 +151,16 @@ def test_verdicts_survive_a_new_report(data, tmp_path):
         writer.writerows(rows)
     report(saved, data, out)
     assert next(csv.DictReader(sheet.open(encoding="utf-8-sig", newline="")))["verdict"] == "맞음"
+
+
+def test_questions_only_for_v1_do_not_touch_the_comparison(data, tmp_path):
+    before = means(report(run(paced(Oracle()), data, tmp_path / "a", lambda s: None), data, tmp_path / "a"))
+    checks = json.loads((data / "checks.json").read_text("utf-8"))
+    extra = {**next(c for c in checks if c["id"] == "C-01"), "id": "C-99", "only": "v1"}
+    (data / "checks.json").write_text(json.dumps([*checks, extra], ensure_ascii=False), "utf-8")
+    saved = run(paced(Oracle()), data, tmp_path / "b", lambda s: None)
+    assert [r["graph"] for r in saved["rows"] if r["id"] == "C-99"] == ["v1"]
+    text = report(saved, data, tmp_path / "b")
+    table = {r[0]: r[1:] for r in (line.strip("| ").split(" | ") for line in text.splitlines() if line.startswith("| ")) if len(r) == 4}
+    assert {k: [c.split(" ")[0] for c in table[k][:2]] for k in before if k[0] in "①②③"} == {k: v for k, v in before.items() if k[0] in "①②③"}
+    assert table["③ 답변 F1"][2] == "1.000 (1)"
