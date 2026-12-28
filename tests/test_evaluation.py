@@ -36,13 +36,13 @@ PLANS = {
     "C-06": {"goal": "values", "repos": [N], "relations": ["HAS_ARCHITECTURE"]},
     "C-07": {"goal": "repos", "conditions": [cond("USES_TECH", "React")], "flags": [flag("uses_3d", "true")]},
     "C-08": {"goal": "values", "relations": ["USES_TECH"], "flags": [flag("uses_agent", "true")], "shared": True},
-    "C-09": {"goal": "repos", "flags": [flag("main_language", "JavaScript")]},
+    "C-09": {"goal": "repos", "conditions": [cond("USES_LANGUAGE", "JavaScript")]},
     "C-10": {"goal": "repos", "conditions": [cond("USES_TECH", "React")], "flags": [flag("uses_3d", "true", True)]},
     "C-11": {"goal": "repos", "conditions": [cond("MEASURED_BY", None, True)], "flags": [flag("uses_agent", "true")]},
     "C-12": {"goal": "feature", "feature": "프롬프트 인젝션 방어"},
 }
 OLD = {"C-01": {"goal": "repos", "conditions": [cond("DEPENDS_ON", "LangGraph")]}, "C-02": PLANS["C-02"] | {"relations": ["DEPENDS_ON"]},
-       "C-03": PLANS["C-03"] | {"relations": ["DEPENDS_ON", "USES_LANGUAGE"]}, "C-04": PLANS["C-04"] | {"relations": ["DEPENDS_ON"]},
+       "C-03": PLANS["C-03"] | {"relations": ["DEPENDS_ON"]}, "C-04": PLANS["C-04"] | {"relations": ["DEPENDS_ON"]},
        "C-09": {"goal": "repos", "conditions": [cond("USES_LANGUAGE", "JavaScript")]}}
 
 
@@ -84,12 +84,12 @@ def means(text):
 def test_perfect_model_reaches_the_ceiling(data, tmp_path):
     text = report(run(paced(Oracle()), data, tmp_path / "out", lambda s: None), data, tmp_path / "out")
     got = means(text)
-    assert got["① 기준 사실 커버리지"] == ["0.527", "0.939"]
-    assert got["② Context Recall"][1] == "0.939" and got["③ 거절 정확도"] == ["0.500", "1.000"]
+    assert got["① 기준 사실 커버리지"] == ["0.527", "1.000"]
+    assert got["② Context Recall"][1] == "1.000" and got["③ 거절 정확도"] == ["1.000", "1.000"]
     for name in ("② 시작 노드 정확도", "② 관계 선택 정확도"):
         assert got[name] == ["1.000", "1.000"]
     assert got["③ 충실도 (검사 전)"] == ["1.000", "1.000"] and got["③ 제외 조건 정확도"][1] == "1.000"
-    assert got["③ 답변 F1"][1] == "0.955"
+    assert got["③ 답변 F1"][1] == "1.000"
 
 
 def test_made_up_names_lower_faithfulness(data, tmp_path):

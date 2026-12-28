@@ -43,7 +43,7 @@ V1_CASES = {
     "C-07": ({"goal": "repos", "conditions": [cond("USES_TECH", "React")], "flags": [flag("uses_3d", "true")]}, {FOREST}),
     "C-08": ({"goal": "values", "relations": ["USES_TECH"], "flags": [flag("uses_agent", "true")], "shared": True},
              {"LangGraph", "OpenAI SDK", "Google GenAI SDK", "Pydantic"}),
-    "C-09": ({"goal": "repos", "flags": [flag("main_language", "JavaScript")]}, {VIEWER}),
+    "C-09": ({"goal": "repos", "conditions": [cond("USES_LANGUAGE", "자바스크립트")]}, {CUE, FOREST, VIEWER}),
     "C-10": ({"goal": "repos", "conditions": [cond("USES_TECH", "React")], "flags": [flag("uses_3d", "true", True)]}, {CUE}),
     "C-11": ({"goal": "repos", "conditions": [cond("MEASURED_BY", None, True)], "flags": [flag("uses_agent", "true")]}, {NEWS}),
 }
@@ -66,6 +66,13 @@ def test_connection_and_feature():
 def test_v0_connects_through_a_language():
     found = run_plan(V0, Plan(goal="connect", repos=[VIEWER, NEWS], relations=["USES_LANGUAGE", "DEPENDS_ON"]))
     assert found.paths and {"CSS", "HTML", "JavaScript"} & set(found.names)
+
+
+def test_languages_connect_only_when_asked():
+    for graph in (V0, V1):
+        asked = run_plan(graph, Plan(goal="connect", repos=[VIEWER, FOREST], relations=["USES_LANGUAGE"]))
+        assert {"CSS", "JavaScript"} <= set(asked.names)
+    assert run_plan(V0, Plan(goal="connect", repos=[VIEWER, NEWS])).names == []
 
 
 def test_excluded_repo_keeps_its_reason():

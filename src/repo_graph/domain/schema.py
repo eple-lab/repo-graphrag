@@ -9,6 +9,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 스키마 정의와 검사
+2026-12-28  eple  v1에 언어와 보조 도구, 약한 연결 표시 추가
 """
 
 from __future__ import annotations
@@ -25,7 +26,11 @@ V1 = {
     "MEASURED_BY": ("Repo", "Metric"),
     "DEPLOYED_ON": ("Repo", "Deployment"),
     "USES_DATABASE": ("Repo", "Database"),
+    "USES_LANGUAGE": ("Repo", "Language"),
+    "USES_HELPER": ("Repo", "Helper"),
 }
+# 너무 흔해서 뜻이 약한 연결. 화면에서는 켜고 끄고, 두 프로젝트를 이을 때는 직접 고른 경우에만 쓴다
+WEAK = {"USES_LANGUAGE", "USES_HELPER"}
 DETAIL = {
     "HAS_IMPLEMENTATION": ("Repo", "Implementation"),
     "IMPLEMENTS": ("Implementation", "Feature"),

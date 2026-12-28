@@ -2,20 +2,21 @@
 
 하는 일
 1. v0: 저장소-언어, 저장소-라이브러리 관계를 이름 그대로 만든다.
-2. v1: 이름표(tech_names.json)로 기술 이름을 합치고 보조 도구를 뺀다.
+2. v1: 이름표(tech_names.json)로 기술 이름을 합치고, 언어와 보조 도구는 켜고 끌 수 있게 따로 된 관계로 넣는다.
 3. 아키텍처, 도메인처럼 사람이 정하는 값은 profiles.json에서 읽는다. 확인받은 항목은 confirmed, 아니면 proposed로 적는다.
 4. 값이 빈 항목은 '없음을 확인함'(absent)으로 남긴다. 적지 않은 항목은 '모름'이므로 부정 질문의 답에 쓰면 안 된다.
 5. 노드마다 별칭을 붙인다. 별칭 하나가 두 노드를 가리키면 오류를 낸다.
 6. 구현 사례(implementations.json)를 저장소 → 구현 → 파일·문서로 잇는 상세 층을 만든다. 없는 파일을 적으면 오류를 낸다.
 7. 이름표에 없는 패키지, 적은 값과 후보의 차이는 숨기지 않고 알린다. 네트워크와 LLM을 쓰지 않는다.
 
-근거: docs/03-graph-schema.md, docs/decisions/0005-code-first-extraction.md, 0007, 0009, 0010
+근거: docs/03-graph-schema.md, docs/decisions/0005-code-first-extraction.md, 0007, 0009, 0010, 0012
 
 이력
 2026-12-28  eple  처음 작성 — 관계 추출
 2026-12-28  eple  도메인·서비스·평가지표·배포·DB 노드, 별칭, 없음 표시 추가
 2026-12-28  eple  서비스 종류(클라우드 DB, 로그인 등)와 서비스 패키지 구분 추가
 2026-12-28  eple  구현 사례 상세 층과 근거 파일 확인 추가
+2026-12-28  eple  v1에도 언어와 보조 도구를 넣고, 기술 관계에 원래 패키지 이름을 남김
 """
 
 from __future__ import annotations
@@ -93,7 +94,10 @@ def candidates(snap: dict, service_packages: dict[str, list[str]]) -> dict:
 
 def alias_table(tech_names: dict) -> tuple[dict[str, str], set[str]]:
     table: dict[str, str] = {}
-    skip = set(tech_names["skip"]) | {p for packages in tech_names["service"].values() for p in packages}
+    skip = {p for packages in tech_names["service"].values() for p in packages}
+    if set(tech_names["skip"]) & skip:
+        raise ExtractError("이름표에서 서비스와 보조 도구가 겹침")
+    skip |= set(tech_names["skip"])
     for tech, packages in tech_names["tech"].items():
         for package in packages:
             if package in table or package in skip:
@@ -194,17 +198,24 @@ def extract(snaps: list[dict], tech_names: dict, profiles: dict, aliases: dict,
         v0 += [triple(snap, "USES_LANGUAGE", lang, "Language", "GitHub 언어 API", "code") for lang in sorted(langs)]
 
         libraries: dict[str, str] = {}
-        techs: dict[str, str] = {}
+        techs: dict[str, dict] = {}
+        helpers: dict[str, str] = {}
         for dep in snap["dependencies"]:
             name, path = dep["name"], dep["path"]
             libraries.setdefault(name, path)
             if name in skip:
+                if name in tech_names["skip"]:
+                    helpers.setdefault(name, path)
                 continue
             if name not in table:
                 notes.append(f"{repo}: 이름표에 없는 패키지 {name}")
-            techs.setdefault(table.get(name, name), path)
+            tech = techs.setdefault(table.get(name, name), {"path": path, "packages": []})
+            if name not in tech["packages"]:
+                tech["packages"].append(name)
         v0 += [triple(snap, "DEPENDS_ON", n, "Library", p, "code") for n, p in sorted(libraries.items())]
-        v1 += [triple(snap, "USES_TECH", n, "Tech", p, "code") for n, p in sorted(techs.items())]
+        v1 += [triple(snap, "USES_TECH", n, "Tech", d["path"], "code") | {"packages": sorted(d["packages"])} for n, d in sorted(techs.items())]
+        v1 += [triple(snap, "USES_HELPER", n, "Helper", p, "code") for n, p in sorted(helpers.items())]
+        v1 += [triple(snap, "USES_LANGUAGE", lang, "Language", "GitHub 언어 API", "code") for lang in sorted(langs)]
 
         node = {"name": repo, "url": snap["url"], "sha": snap["sha"],
                 "main_language": max(sorted(langs), key=langs.get) if langs else None,

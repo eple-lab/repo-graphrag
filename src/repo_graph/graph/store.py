@@ -9,6 +9,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 그래프 조립, 주변 자르기, 개수 비교
+2026-12-28  eple  기술 관계의 원래 패키지 이름도 읽음
 """
 
 from __future__ import annotations
@@ -40,7 +41,7 @@ def load_graph(path: Path, version: str, detail: bool = False) -> nx.MultiDiGrap
         graph.add_node((node["type"], node["name"]), **{**extra, **node})
     for t in triples:
         graph.add_edge((t["h_type"], t["h"]), (t["t_type"], t["t"]), key=t["r"],
-                       source=t["source"], method=t["method"])
+                       source=t["source"], method=t["method"], packages=t.get("packages", []))
     return graph
 
 

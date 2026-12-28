@@ -5,6 +5,7 @@
 이력
 2026-12-28  eple  처음 작성 — 계획과 답변 지시문
 2026-12-28  eple  전후 비교가 공정하도록 DEPENDS_ON과 USES_TECH의 설명을 같게
+2026-12-28  eple  언어는 직접 물었을 때만 연결에 쓰게 함(전후 모두)
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ MEANING = {
     "USES_LANGUAGE": "프로젝트에 들어 있는 프로그래밍 언어",
     "DEPENDS_ON": "프로젝트가 쓰는 기술, 라이브러리, 프레임워크, SDK",
     "USES_TECH": "프로젝트가 쓰는 기술, 라이브러리, 프레임워크, SDK",
+    "USES_HELPER": "설정이나 실행을 돕는 보조 패키지. 값: {values}",
     "HAS_ARCHITECTURE": "구조. 값: {values}",
     "IN_DOMAIN": "도메인, 주제. 값: {values}",
     "INTEGRATES_WITH": "이어 쓰는 외부 서비스(로그인, 클라우드 DB, 메신저 등). 값: {values}",
@@ -39,7 +41,7 @@ PLAN = """너는 프로젝트 그래프를 조회할 계획을 세운다. 답을
 [goal 고르기]
 - repos: 조건에 맞는 프로젝트를 찾는다. conditions{flag_hint}에 조건을 모두 적는다.
 - values: 프로젝트가 가진 값을 찾는다. relations에 볼 관계를 적고, repos에 프로젝트 이름을 적는다. 이름 대신 조건으로 프로젝트를 고르면 repos는 비우고 조건을 적는다. 여러 프로젝트가 "함께", "공통으로" 가진 값이면 shared를 true로 한다.
-- connect: 두 프로젝트가 어떻게 이어지는지, 둘을 잇는 것이 무엇인지 찾는다. repos에 두 이름을, relations에 질문이 말한 종류의 관계만 적는다.
+- connect: 두 프로젝트가 어떻게 이어지는지, 둘을 잇는 것이 무엇인지 찾는다. repos에 두 이름을, relations에 질문이 말한 종류의 관계만 적는다. 언어(USES_LANGUAGE)는 거의 모든 프로젝트가 겹치므로, 질문이 언어로 이어지는지를 직접 물었을 때만 적는다.
 {feature_hint}- unknown: 위 관계로는 찾을 수 없다.
 
 [조건 적기]
@@ -68,7 +70,7 @@ def plan_prompt(repos: list[str], relations: dict[str, list[str]], features: lis
     lines = [f"- {rel}: {MEANING[rel].format(values=', '.join(values))}" for rel, values in relations.items()]
     extra = ""
     if has_flags:
-        extra += '[속성] flags에 적는다. uses_agent: 에이전트 프로젝트인가(value는 "true"나 "false"), uses_3d: 3D를 쓰는가(같음), main_language: 가장 많이 쓴 언어 하나\n'
+        extra += '[속성] flags에 적는다. uses_agent: 에이전트 프로젝트인가(value는 "true"나 "false"), uses_3d: 3D를 쓰는가(같음), main_language: 가장 많이 쓴 언어 하나. 질문이 "주요 언어"를 물을 때만 쓰고, 어떤 언어가 들어 있는지는 USES_LANGUAGE로 찾는다\n'
     if features:
         extra += f"[기능] {', '.join(features)}\n"
     hint = "- feature: 어떤 기능을 어느 프로젝트의 어떤 파일에서 만들었는지, 이유가 어디 있는지 찾는다. feature에 [기능] 가운데 하나를 적는다.\n"

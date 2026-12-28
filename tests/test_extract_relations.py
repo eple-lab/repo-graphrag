@@ -7,6 +7,7 @@
 2026-12-28  eple  새 노드, 별칭, 부정 질문 테스트 추가
 2026-12-28  eple  서비스 종류 테스트 추가
 2026-12-28  eple  구현 사례 상세 층 테스트 추가
+2026-12-28  eple  언어와 보조 도구 테스트 추가
 """
 
 import copy
@@ -36,9 +37,10 @@ def test_expected_counts(inputs):
     graph, _, notes = e.extract(*inputs)
     assert e.count(graph["v0"]) == {"Language": 7, "Library": 22, "Repo": 4, "노드": 33, "USES_LANGUAGE": 14, "DEPENDS_ON": 29, "관계": 43}
     assert e.count(graph["v1"]) == {
-        "Architecture": 6, "Database": 1, "Deployment": 3, "Domain": 4, "Metric": 2, "Repo": 4, "Service": 5, "Tech": 17, "노드": 42,
+        "Architecture": 6, "Database": 1, "Deployment": 3, "Domain": 4, "Helper": 2, "Language": 7, "Metric": 2, "Repo": 4,
+        "Service": 5, "Tech": 17, "노드": 51,
         "USES_TECH": 22, "HAS_ARCHITECTURE": 8, "IN_DOMAIN": 4, "INTEGRATES_WITH": 5, "MEASURED_BY": 2, "DEPLOYED_ON": 4,
-        "USES_DATABASE": 1, "관계": 46}
+        "USES_DATABASE": 1, "USES_LANGUAGE": 14, "USES_HELPER": 3, "관계": 63}
     assert [n for n in notes if not n.startswith("아직 확인받지")] == []
 
 
@@ -186,6 +188,13 @@ def test_evidence_file_must_exist(inputs):
     inputs[2]["repos"]["cue-route"]["domain"] = {"교육·학습": "docs/none.md"}
     with pytest.raises(e.ExtractError):
         e.extract(*inputs)
+
+
+def test_original_package_names_are_kept(inputs):
+    v1 = e.extract(*inputs)[0]["v1"]
+    react = next(t for t in v1["triples"] if t["h"] == "healing-forest-trip" and t["t"] == "React")
+    assert react["packages"] == ["react", "react-dom"]
+    assert tails(v1, "healing-forest-trip", "USES_HELPER") == {"cross-env"}
 
 
 def test_missing_files_fail_without_a_path(tmp_path, capsys):

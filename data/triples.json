@@ -912,6 +912,59 @@
         ]
       },
       {
+        "type": "Helper",
+        "name": "cross-env",
+        "aliases": []
+      },
+      {
+        "type": "Helper",
+        "name": "python-dotenv",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "CSS",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "HTML",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "JavaScript",
+        "aliases": [
+          "JS",
+          "자바스크립트"
+        ]
+      },
+      {
+        "type": "Language",
+        "name": "PLpgSQL",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "Python",
+        "aliases": [
+          "파이썬"
+        ]
+      },
+      {
+        "type": "Language",
+        "name": "Shell",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "TypeScript",
+        "aliases": [
+          "TS",
+          "타입스크립트"
+        ]
+      },
+      {
         "type": "Metric",
         "name": "Macro F1",
         "aliases": [
@@ -1136,7 +1189,10 @@
           "path": "pyproject.toml",
           "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "fastapi"
+        ]
       },
       {
         "h": "cue-route",
@@ -1149,7 +1205,10 @@
           "path": "pyproject.toml",
           "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "google-genai"
+        ]
       },
       {
         "h": "cue-route",
@@ -1162,7 +1221,10 @@
           "path": "pyproject.toml",
           "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "langgraph"
+        ]
       },
       {
         "h": "cue-route",
@@ -1175,7 +1237,10 @@
           "path": "pyproject.toml",
           "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "openai"
+        ]
       },
       {
         "h": "cue-route",
@@ -1188,7 +1253,10 @@
           "path": "pyproject.toml",
           "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "pydantic"
+        ]
       },
       {
         "h": "cue-route",
@@ -1201,7 +1269,11 @@
           "path": "web/package.json",
           "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "react",
+          "react-dom"
+        ]
       },
       {
         "h": "cue-route",
@@ -1212,6 +1284,87 @@
         "source": {
           "repo": "cue-route",
           "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "packages": [
+          "uvicorn"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_HELPER",
+        "t": "python-dotenv",
+        "t_type": "Helper",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "CSS",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "HTML",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "JavaScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "Python",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "TypeScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
           "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
         },
         "method": "code"
@@ -1318,7 +1471,10 @@
           "path": "pyproject.toml",
           "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "anthropic"
+        ]
       },
       {
         "h": "discord-newsletter",
@@ -1331,7 +1487,10 @@
           "path": "pyproject.toml",
           "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "google-genai"
+        ]
       },
       {
         "h": "discord-newsletter",
@@ -1344,7 +1503,10 @@
           "path": "pyproject.toml",
           "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "langgraph"
+        ]
       },
       {
         "h": "discord-newsletter",
@@ -1357,7 +1519,10 @@
           "path": "pyproject.toml",
           "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "openai"
+        ]
       },
       {
         "h": "discord-newsletter",
@@ -1370,7 +1535,10 @@
           "path": "pyproject.toml",
           "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "pydantic"
+        ]
       },
       {
         "h": "discord-newsletter",
@@ -1383,7 +1551,10 @@
           "path": "pyproject.toml",
           "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "requests"
+        ]
       },
       {
         "h": "discord-newsletter",
@@ -1394,6 +1565,35 @@
         "source": {
           "repo": "discord-newsletter",
           "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "packages": [
+          "feedparser"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_HELPER",
+        "t": "python-dotenv",
+        "t_type": "Helper",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "Python",
+        "t_type": "Language",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "GitHub 언어 API",
           "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
         },
         "method": "code"
@@ -1500,7 +1700,10 @@
           "path": "package.json",
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "next"
+        ]
       },
       {
         "h": "healing-forest-trip",
@@ -1513,7 +1716,10 @@
           "path": "package.json",
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "next-auth"
+        ]
       },
       {
         "h": "healing-forest-trip",
@@ -1526,7 +1732,11 @@
           "path": "package.json",
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "react",
+          "react-dom"
+        ]
       },
       {
         "h": "healing-forest-trip",
@@ -1539,7 +1749,11 @@
           "path": "package.json",
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "@react-three/drei",
+          "@react-three/fiber"
+        ]
       },
       {
         "h": "healing-forest-trip",
@@ -1552,7 +1766,11 @@
           "path": "package.json",
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "socket.io",
+          "socket.io-client"
+        ]
       },
       {
         "h": "healing-forest-trip",
@@ -1565,7 +1783,10 @@
           "path": "package.json",
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "three"
+        ]
       },
       {
         "h": "healing-forest-trip",
@@ -1578,7 +1799,10 @@
           "path": "package.json",
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
-        "method": "code"
+        "method": "code",
+        "packages": [
+          "zustand"
+        ]
       },
       {
         "h": "healing-forest-trip",
@@ -1589,6 +1813,87 @@
         "source": {
           "repo": "healing-forest-trip",
           "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "packages": [
+          "pg"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_HELPER",
+        "t": "cross-env",
+        "t_type": "Helper",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "CSS",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "JavaScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "PLpgSQL",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "Shell",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "TypeScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
         "method": "code"
@@ -1683,6 +1988,45 @@
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
         "method": "confirmed"
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "CSS",
+        "t_type": "Language",
+        "source": {
+          "repo": "json-viewer",
+          "path": "GitHub 언어 API",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "code"
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "HTML",
+        "t_type": "Language",
+        "source": {
+          "repo": "json-viewer",
+          "path": "GitHub 언어 API",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "code"
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "JavaScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "json-viewer",
+          "path": "GitHub 언어 API",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "code"
       },
       {
         "h": "json-viewer",

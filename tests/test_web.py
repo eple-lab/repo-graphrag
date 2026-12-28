@@ -52,7 +52,7 @@ def test_pages_and_headers(client):
     assert home.status_code == 200 and "프로젝트 그래프" in home.text
     assert "default-src 'self'" in home.headers["content-security-policy"]
     data = client.get("/api/graph").json()
-    assert len(data["nodes"]) == 123 and len(data["edges"]) == 133
+    assert len(data["nodes"]) == 132 and len(data["edges"]) == 150
 
 
 def test_search_api_limits(client):

@@ -10,6 +10,7 @@
 이력
 2026-12-28  eple  처음 작성 — 계획 실행
 2026-12-28  eple  뺀 프로젝트가 왜 후보였는지도 남김
+2026-12-28  eple  관계를 고르지 않고 이을 때 언어와 보조 도구는 빼기
 """
 
 from __future__ import annotations
@@ -19,12 +20,12 @@ from itertools import islice
 
 import networkx as nx
 
-from repo_graph.domain.schema import DETAIL, SCHEMAS
+from repo_graph.domain.schema import DETAIL, SCHEMAS, WEAK
 from repo_graph.graph.search import fold
 
 Key = tuple[str, str]
 # 의존성 파일과 언어 API에서 모두 읽으므로, 관계가 없으면 없는 것으로 본다
-COMPLETE = {"USES_LANGUAGE", "DEPENDS_ON", "USES_TECH"}
+COMPLETE = {"USES_LANGUAGE", "DEPENDS_ON", "USES_TECH", "USES_HELPER"}
 MAX_STEPS = 6
 MAX_PATHS = 5
 
@@ -148,11 +149,11 @@ def list_values(graph: nx.MultiDiGraph, plan) -> Found:
 
 
 def connect(graph: nx.MultiDiGraph, plan) -> Found:
-    """두 프로젝트를 잇는 가장 짧은 길을 찾는다. 고른 관계만 지난다."""
+    """두 프로젝트를 잇는 가장 짧은 길을 찾는다. 고른 관계만 지나고, 고르지 않았으면 약한 연결은 뺀다."""
     if len(plan.repos) != 2:
         raise LinkError("이을 프로젝트 두 개")
     start, end = (link(graph, r, {"Repo"}) for r in plan.repos)
-    allowed = set(plan.relations or relations_of(graph))
+    allowed = set(plan.relations or relations_of(graph).keys() - WEAK)
     links = nx.Graph()
     for head, tail, rel in sorted(graph.edges(keys=True)):
         if rel in allowed:

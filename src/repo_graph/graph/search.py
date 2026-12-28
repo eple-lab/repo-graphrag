@@ -9,6 +9,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 이름·별칭 검색
+2026-12-28  eple  언어와 보조 도구도 찾기
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ import networkx as nx
 
 MAX_QUERY = 100
 KIND_ORDER = ["Feature", "Repo", "Tech", "Architecture", "Domain", "Service", "Database", "Deployment", "Metric",
-              "File", "Document"]
+              "Language", "Helper", "File", "Document"]
 
 
 def fold(text: str) -> str:

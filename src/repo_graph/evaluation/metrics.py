@@ -9,6 +9,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 지표 계산
+2026-12-28  eple  v0에서 언어로 이은 답을 관계 선택 정답으로 보지 않음
 """
 
 from __future__ import annotations
@@ -83,8 +84,9 @@ def score(check: dict, state: dict, graph: nx.MultiDiGraph, tech: dict[str, str]
         chosen = {*plan["relations"], *(c["relation"] for c in plan["conditions"]), *(f["field"] for f in plan["flags"])}
         chosen |= {"feature"} if plan["goal"] == "feature" else set()
         chosen = {"USES_TECH" if r == "DEPENDS_ON" else r for r in chosen}
-        if old and check["id"] == "C-03":
-            relations = ["USES_TECH", "USES_LANGUAGE"] if "USES_LANGUAGE" in chosen else ["USES_TECH"]
+        # v0에는 구조가 없으므로 고를 수 있는 것만 정답으로 본다
+        if old:
+            relations = [r for r in relations if r in ("USES_TECH", "USES_LANGUAGE")]
         result["entity"] = float({fold(tech.get(e, e)) for e in _linked(graph, plan)} == {fold(e) for e in entities})
         result["relation"] = float(chosen == set(relations))
     if state.get("model_names"):
