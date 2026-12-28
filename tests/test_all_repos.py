@@ -5,14 +5,17 @@
 이력
 2026-12-28  eple  처음 작성 — 23개 데이터 테스트
 2026-12-28  eple  문서 종류와 생성일 확인 추가
+2026-12-29  eple  AI 모델 확인 추가
 """
 
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 import networkx as nx
 
 from repo_graph.agent.plan import Plan
+from repo_graph.agent.prompts import wrap_facts
 from repo_graph.domain.schema import WEAK
 from repo_graph.graph.query import run_plan
 from repo_graph.graph.search import search
@@ -28,8 +31,8 @@ REPOS = {n for k, n in V1 if k == "Repo"}
 def test_sizes():
     assert len(REPOS) == 23 and (V0.number_of_nodes(), V0.number_of_edges()) == (77, 146)
     base = load_graph(DATA / "triples.json", "v1")
-    assert (base.number_of_nodes(), base.number_of_edges()) == (146, 428)
-    assert (V1.number_of_nodes(), V1.number_of_edges()) == (146 + 315, 428 + 396)
+    assert (base.number_of_nodes(), base.number_of_edges()) == (156, 450)
+    assert (V1.number_of_nodes(), V1.number_of_edges()) == (156 + 315, 450 + 396)
 
 
 def test_snapshots_match_the_allow_list_and_hold_no_text():
@@ -64,7 +67,7 @@ def test_run_environments():
 
 
 def test_words_people_use():
-    for word, name in {"드라마 뉴스레터": "drama-newsletter", "수파베이스": "Supabase", "쇼핑몰": "쇼핑·커머스", "블로그": "eple-lab.github.io", "휴고": "Hugo",
+    for word, name in {"드라마 뉴스레터": "drama-newsletter", "수파베이스": "Supabase", "쇼핑몰": "쇼핑·커머스", "블로그": "eple-lab.github.io", "휴고": "Hugo", "클로드": "Claude", "gpt-6-luna": "GPT",
                        "분류 성능 평가": "LLM 성능 평가", "구글 시트": "Google Sheets", "코랩": "Google Colab", "PRD": "기획·PRD", "목업": "목업·시안", "보안": "보안 문서",
                        "player-sync": "PoC"}.items():
         assert search(V1, word)[0]["name"] == name, word
@@ -133,3 +136,13 @@ def test_every_line_has_evidence_to_open():
                 assert source["path"] == "GitHub 언어 API"
             else:
                 assert source["url"].startswith(f"https://github.com/eple-lab/{edge['repo']}/blob/{shas[edge['repo']]}/")
+
+
+def test_models_join_projects_by_family():
+    users = lambda name: {n for _, n in V1.predecessors(("Model", name))}
+    assert users("Claude") == {"context-lab", "cue-route", "discord-newsletter", "drama-newsletter"}
+    assert users("GPT") == {"cs-router-agent", "cue-route", "discord-newsletter", "drama-newsletter"}
+    assert users("Qwen") == {"book-paper-library", "flux-pose-controller", "llm-chatbot", "pack-flow", "task-hive"}
+    found = run_plan(V1, Plan(goal="repos", conditions=[{"relation": "USES_MODEL", "value": "gpt-6-luna"}]))
+    assert next(f["exact"] for f in found.facts if f["h"] == "cs-router-agent") == ["gpt-6-luna", "gpt-5.6-luna", "gpt-5.6-terra"]
+    assert '"cs-router-agent", "USES_MODEL", "GPT", "gpt-6-luna, ' in wrap_facts("q", asdict(found), [])

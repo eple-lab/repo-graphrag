@@ -12,6 +12,7 @@
 2026-12-28  eple  처음 작성 — 이름·별칭 검색
 2026-12-28  eple  언어와 보조 도구도 찾기
 2026-12-28  eple  문서 종류 찾기
+2026-12-29  eple  AI 모델을 정확한 이름으로도 찾기
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ import re
 import networkx as nx
 
 MAX_QUERY = 100
-KIND_ORDER = ["Feature", "Repo", "Tech", "Architecture", "Domain", "Service", "Database", "Deployment", "Metric",
+KIND_ORDER = ["Feature", "Repo", "Tech", "Model", "Architecture", "Domain", "Service", "Database", "Deployment", "Metric",
               "DocKind", "Language", "Helper", "File", "Document"]
 
 
@@ -49,11 +50,13 @@ def search(graph: nx.MultiDiGraph, text: str, limit: int = 12) -> list[dict]:
     if not query:
         return []
     summaries: dict[tuple[str, str], str] = {}
-    for head, tail, rel, files in graph.edges(keys=True, data="files"):
+    for head, tail, rel, edge in graph.edges(keys=True, data=True):
         if rel == "IMPLEMENTS":
             summaries[tail] = summaries.get(tail, "") + fold(graph.nodes[head].get("summary", ""))
         elif rel == "HAS_DOC":
-            summaries[tail] = summaries.get(tail, "") + "\n".join(fold(f.rsplit("/", 1)[-1]) for f in files) + "\n"
+            summaries[tail] = summaries.get(tail, "") + "\n".join(fold(f.rsplit("/", 1)[-1]) for f in edge["files"]) + "\n"
+        elif rel == "USES_MODEL":
+            summaries[tail] = summaries.get(tail, "") + "\n".join(map(fold, edge["packages"])) + "\n"
     found = []
     for (kind, name), data in graph.nodes(data=True):
         if kind not in KIND_ORDER:

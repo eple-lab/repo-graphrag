@@ -14,10 +14,11 @@
  * 2026-12-28  eple  언어와 보조 도구 관계 이름 추가
  * 2026-12-28  eple  그래프 화면에서 #ask로 오면 질문하기를 연다
  * 2026-12-28  eple  문서 관계 이름 추가
+ * 2026-12-29  eple  AI 모델 관계와 정확한 이름 추가
  */
 const RELATION = { USES_TECH: '쓰는 기술', HAS_ARCHITECTURE: '아키텍처', IN_DOMAIN: '도메인', INTEGRATES_WITH: '외부 서비스', MEASURED_BY: '평가지표',
   DEPLOYED_ON: '배포', USES_DATABASE: 'DB', HAS_IMPLEMENTATION: '구현 사례', IMPLEMENTS: '기능', LOCATED_IN: '파일', EXPLAINED_BY: '이유 문서',
-  USES_LANGUAGE: '언어', USES_HELPER: '보조 도구', HAS_DOC: '있는 문서', uses_agent: '에이전트', uses_3d: '3D', main_language: '주요 언어' }
+  USES_LANGUAGE: '언어', USES_HELPER: '보조 도구', HAS_DOC: '있는 문서', USES_MODEL: '쓰는 AI 모델', uses_agent: '에이전트', uses_3d: '3D', main_language: '주요 언어' }
 const NOTE = { link: '질문에 나온 이름을 그래프에서 찾지 못했어요. 둘러보기에서 이름을 확인해 보세요.',
   retrieve: '조건에 맞는 사실이 그래프에 없어요.', declined: '찾은 사실이 질문에 답하기에는 모자라요.', answer: '모델의 답에 근거 없는 내용이 있어, 조회한 결과를 그대로 보여 드려요.' }
 
@@ -37,7 +38,7 @@ function factTable(title, facts) {
   if (!facts.length) return []
   const value = (t) => (t === true ? '사용' : t === false ? '사용 안 함' : String(t))
   const rows = facts.map((f) => el('tr', {}, el('td', { textContent: f.h }), el('td', { textContent: RELATION[f.r] ?? f.r }),
-    el('td', { textContent: value(f.t) }), el('td', {}, f.url ? link({ url: f.url }, f.path) : f.path ?? '확인한 값')))
+    el('td', { textContent: value(f.t) + (f.exact?.length ? ` (${f.exact.join(', ')})` : '') }), el('td', {}, f.url ? link({ url: f.url }, f.path) : f.path ?? '확인한 값')))
   const head = el('tr', {}, ...['프로젝트', '관계', '값', '출처'].map((t) => el('th', { textContent: t })))
   return [el('h3', { textContent: title }), el('table', { className: 'facts' }, el('thead', {}, head), el('tbody', {}, ...rows))]
 }

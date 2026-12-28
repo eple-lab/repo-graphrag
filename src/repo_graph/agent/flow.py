@@ -13,6 +13,7 @@
 2026-12-28  eple  처음 작성 — 에이전트
 2026-12-28  eple  평가를 위해 검사 전의 모델 답을 남김
 2026-12-28  eple  모델이 바르게 거절한 답을 조회 결과로 바꾸던 버그 고침
+2026-12-29  eple  정확한 AI 모델 이름도 근거로 봄
 """
 
 from __future__ import annotations
@@ -55,7 +56,8 @@ def _add(state: State, usage: dict) -> dict:
 
 def _evidence_names(found: dict) -> set[str]:
     facts = found["facts"] + found["rejected"]
-    return {fold(str(f[side])) for f in facts for side in ("h", "t")} | {fold(n) for n in found["names"] + found["unknown"]}
+    exact = {fold(name) for f in facts for name in f.get("exact", [])}
+    return exact | {fold(str(f[side])) for f in facts for side in ("h", "t")} | {fold(n) for n in found["names"] + found["unknown"]}
 
 
 def _plain(found: dict) -> str:

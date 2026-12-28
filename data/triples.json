@@ -2548,7 +2548,8 @@
         "absent": [
           "Service",
           "Metric",
-          "Database"
+          "Database",
+          "Model"
         ]
       },
       {
@@ -2615,7 +2616,8 @@
         "absent": [
           "Service",
           "Metric",
-          "Database"
+          "Database",
+          "Model"
         ]
       },
       {
@@ -2652,7 +2654,8 @@
         "uses_3d": true,
         "team": false,
         "absent": [
-          "Metric"
+          "Metric",
+          "Model"
         ]
       },
       {
@@ -2684,7 +2687,8 @@
         "absent": [
           "Service",
           "Metric",
-          "Database"
+          "Database",
+          "Model"
         ]
       },
       {
@@ -2718,7 +2722,8 @@
         "absent": [
           "Service",
           "Metric",
-          "Database"
+          "Database",
+          "Model"
         ]
       },
       {
@@ -2769,7 +2774,8 @@
         "absent": [
           "Service",
           "Metric",
-          "Database"
+          "Database",
+          "Model"
         ]
       },
       {
@@ -2786,7 +2792,8 @@
         "absent": [
           "Service",
           "Metric",
-          "Database"
+          "Database",
+          "Model"
         ]
       },
       {
@@ -2820,7 +2827,8 @@
         "uses_3d": false,
         "team": false,
         "absent": [
-          "Metric"
+          "Metric",
+          "Model"
         ]
       },
       {
@@ -3309,6 +3317,99 @@
         ]
       },
       {
+        "type": "Model",
+        "name": "Claude",
+        "aliases": [
+          "클로드"
+        ],
+        "kind": "Anthropic"
+      },
+      {
+        "type": "Model",
+        "name": "DWPose",
+        "aliases": [],
+        "kind": "IDEA-Research"
+      },
+      {
+        "type": "Model",
+        "name": "FLUX",
+        "aliases": [
+          "FLUX.2",
+          "플럭스"
+        ],
+        "kind": "Black Forest Labs"
+      },
+      {
+        "type": "Model",
+        "name": "GPT",
+        "aliases": [
+          "지피티"
+        ],
+        "kind": "OpenAI"
+      },
+      {
+        "type": "Model",
+        "name": "Gemini",
+        "aliases": [
+          "제미나이"
+        ],
+        "kind": "Google"
+      },
+      {
+        "type": "Model",
+        "name": "Gemma",
+        "aliases": [
+          "젬마"
+        ],
+        "kind": "Google"
+      },
+      {
+        "type": "Model",
+        "name": "Llama",
+        "aliases": [
+          "라마"
+        ],
+        "kind": "Meta"
+      },
+      {
+        "type": "Model",
+        "name": "MapAnything",
+        "aliases": [],
+        "kind": "Meta"
+      },
+      {
+        "type": "Model",
+        "name": "PP-OCR",
+        "aliases": [
+          "PP-OCRv5"
+        ],
+        "kind": "Baidu"
+      },
+      {
+        "type": "Model",
+        "name": "Qwen",
+        "aliases": [
+          "큐웬"
+        ],
+        "kind": "Alibaba"
+      },
+      {
+        "type": "Model",
+        "name": "Whisper",
+        "aliases": [
+          "위스퍼"
+        ],
+        "kind": "OpenAI"
+      },
+      {
+        "type": "Model",
+        "name": "YOLO",
+        "aliases": [
+          "욜로"
+        ],
+        "kind": "Ultralytics"
+      },
+      {
         "type": "Repo",
         "name": "3d-viewer",
         "aliases": [
@@ -3561,8 +3662,7 @@
         "name": "Anthropic SDK",
         "aliases": [
           "Claude API",
-          "anthropic",
-          "클로드"
+          "anthropic"
         ]
       },
       {
@@ -3579,20 +3679,10 @@
       },
       {
         "type": "Tech",
-        "name": "DWPose",
-        "aliases": []
-      },
-      {
-        "type": "Tech",
         "name": "Express",
         "aliases": [
           "express"
         ]
-      },
-      {
-        "type": "Tech",
-        "name": "FLUX.2-klein",
-        "aliases": []
       },
       {
         "type": "Tech",
@@ -3607,8 +3697,7 @@
         "name": "Google GenAI SDK",
         "aliases": [
           "Gemini API",
-          "google-genai",
-          "제미나이"
+          "google-genai"
         ]
       },
       {
@@ -4101,6 +4190,22 @@
         "packages": []
       },
       {
+        "h": "3d-viewer",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "MapAnything",
+        "t_type": "Model",
+        "source": {
+          "repo": "3d-viewer",
+          "path": "notebook/room3d.ipynb",
+          "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
+        },
+        "method": "proposed",
+        "packages": [
+          "facebook/map-anything-apache"
+        ]
+      },
+      {
         "h": "book-paper-library",
         "h_type": "Repo",
         "r": "USES_TECH",
@@ -4449,6 +4554,54 @@
         "method": "confirmed"
       },
       {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Gemini",
+        "t_type": "Model",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "src/engines/gemini.ts",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "proposed",
+        "packages": [
+          "gemini-3.5-flash-lite"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Qwen",
+        "t_type": "Model",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "src/engines/ollama.ts",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "proposed",
+        "packages": [
+          "qwen3.5:2b"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Gemma",
+        "t_type": "Model",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "scripts/build-vectorstore.mjs",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "proposed",
+        "packages": [
+          "onnx-community/embeddinggemma-300m-ONNX"
+        ]
+      },
+      {
         "h": "context-lab",
         "h_type": "Repo",
         "r": "USES_LANGUAGE",
@@ -4640,6 +4793,22 @@
           "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
         },
         "method": "confirmed"
+      },
+      {
+        "h": "context-lab",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Claude",
+        "t_type": "Model",
+        "source": {
+          "repo": "context-lab",
+          "path": "lab/server.mjs",
+          "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+        },
+        "method": "proposed",
+        "packages": [
+          "claude-haiku-5-5"
+        ]
       },
       {
         "h": "cs-router-agent",
@@ -4979,6 +5148,24 @@
           "sha": "ca3419798b887384ac6cea4252375e6891465c67"
         },
         "method": "confirmed"
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "GPT",
+        "t_type": "Model",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/03-architecture.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "proposed",
+        "packages": [
+          "gpt-6-luna",
+          "gpt-5.6-luna",
+          "gpt-5.6-terra"
+        ]
       },
       {
         "h": "cue-route",
@@ -5546,6 +5733,39 @@
         "method": "confirmed"
       },
       {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "GPT",
+        "t_type": "Model",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/09-models.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "proposed",
+        "packages": [
+          "gpt-6-luna",
+          "gpt-6.2-sol"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Claude",
+        "t_type": "Model",
+        "source": {
+          "repo": "cue-route",
+          "path": "src/cue_route/llm/__init__.py",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "proposed",
+        "packages": [
+          "claude-sonnet-5-6"
+        ]
+      },
+      {
         "h": "dalbit-lake",
         "h_type": "Repo",
         "r": "USES_LANGUAGE",
@@ -6057,6 +6277,39 @@
         "method": "confirmed"
       },
       {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Claude",
+        "t_type": "Model",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "src/newsletter/llm/factory.py",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "proposed",
+        "packages": [
+          "claude-sonnet-5-5",
+          "sonnet"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "GPT",
+        "t_type": "Model",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/07-runbook.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "proposed",
+        "packages": [
+          "gpt-6.2-sol"
+        ]
+      },
+      {
         "h": "docu-revive-ocr",
         "h_type": "Repo",
         "r": "USES_LANGUAGE",
@@ -6279,6 +6532,23 @@
         },
         "method": "confirmed",
         "packages": []
+      },
+      {
+        "h": "docu-revive-ocr",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "PP-OCR",
+        "t_type": "Model",
+        "source": {
+          "repo": "docu-revive-ocr",
+          "path": "pipeline/ocr_table.py",
+          "sha": "02fbcd757289a7928d11333fa067b458ee377781"
+        },
+        "method": "proposed",
+        "packages": [
+          "PP-OCRv5_server_det",
+          "en_PP-OCRv5_mobile_rec"
+        ]
       },
       {
         "h": "drama-newsletter",
@@ -6750,6 +7020,39 @@
         "method": "confirmed"
       },
       {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Claude",
+        "t_type": "Model",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "src/newsletter/llm/factory.py",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "proposed",
+        "packages": [
+          "claude-sonnet-5-5",
+          "sonnet"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "GPT",
+        "t_type": "Model",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/07-runbook.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "proposed",
+        "packages": [
+          "gpt-6.2-sol"
+        ]
+      },
+      {
         "h": "eple-lab.github.io",
         "h_type": "Repo",
         "r": "USES_TECH",
@@ -7036,34 +7339,6 @@
         "h": "flux-pose-controller",
         "h_type": "Repo",
         "r": "USES_TECH",
-        "t": "FLUX.2-klein",
-        "t_type": "Tech",
-        "source": {
-          "repo": "flux-pose-controller",
-          "path": "pose_tool.ipynb",
-          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
-        },
-        "method": "confirmed",
-        "packages": []
-      },
-      {
-        "h": "flux-pose-controller",
-        "h_type": "Repo",
-        "r": "USES_TECH",
-        "t": "DWPose",
-        "t_type": "Tech",
-        "source": {
-          "repo": "flux-pose-controller",
-          "path": "pose_tool.ipynb",
-          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
-        },
-        "method": "confirmed",
-        "packages": []
-      },
-      {
-        "h": "flux-pose-controller",
-        "h_type": "Repo",
-        "r": "USES_TECH",
         "t": "PyTorch",
         "t_type": "Tech",
         "source": {
@@ -7073,6 +7348,54 @@
         },
         "method": "confirmed",
         "packages": []
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "FLUX",
+        "t_type": "Model",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "pose_tool.ipynb",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "proposed",
+        "packages": [
+          "flux-2-klein-4b-Q4_K_M.gguf"
+        ]
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Qwen",
+        "t_type": "Model",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "pose_tool.ipynb",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "proposed",
+        "packages": [
+          "Qwen3-4B-Q4_K_M.gguf"
+        ]
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "DWPose",
+        "t_type": "Model",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "pose_tool.ipynb",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "proposed",
+        "packages": [
+          "dw-ll_ucoco_384_bs5.torchscript.pt"
+        ]
       },
       {
         "h": "healing-forest-trip",
@@ -8009,6 +8332,38 @@
         "method": "confirmed"
       },
       {
+        "h": "honey-voice-log",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Whisper",
+        "t_type": "Model",
+        "source": {
+          "repo": "honey-voice-log",
+          "path": "app/config.py",
+          "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+        },
+        "method": "proposed",
+        "packages": [
+          "faster-whisper small"
+        ]
+      },
+      {
+        "h": "honey-voice-log",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Llama",
+        "t_type": "Model",
+        "source": {
+          "repo": "honey-voice-log",
+          "path": "app/config.py",
+          "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+        },
+        "method": "proposed",
+        "packages": [
+          "llama3.2"
+        ]
+      },
+      {
         "h": "json-viewer",
         "h_type": "Repo",
         "r": "USES_LANGUAGE",
@@ -8346,6 +8701,22 @@
           "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
         },
         "method": "confirmed"
+      },
+      {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Qwen",
+        "t_type": "Model",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": "config.py",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "proposed",
+        "packages": [
+          "cyankiwi/Qwen3.5-4B-AWQ-4bit"
+        ]
       },
       {
         "h": "mockup-dessert",
@@ -9126,6 +9497,38 @@
         "method": "confirmed"
       },
       {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Gemini",
+        "t_type": "Model",
+        "source": {
+          "repo": "pack-flow",
+          "path": "README.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "proposed",
+        "packages": [
+          "gemini-3.5-flash-lite"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Qwen",
+        "t_type": "Model",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/records/ai-limits.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "proposed",
+        "packages": [
+          "qwen3.5:0.8b"
+        ]
+      },
+      {
         "h": "pair-programming",
         "h_type": "Repo",
         "r": "USES_LANGUAGE",
@@ -9789,6 +10192,38 @@
         "method": "confirmed"
       },
       {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Llama",
+        "t_type": "Model",
+        "source": {
+          "repo": "task-hive",
+          "path": "README.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "proposed",
+        "packages": [
+          "llama3.2"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Qwen",
+        "t_type": "Model",
+        "source": {
+          "repo": "task-hive",
+          "path": "colab/task_hive_server.ipynb",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "proposed",
+        "packages": [
+          "cyankiwi/Qwen3.5-4B-AWQ-4bit"
+        ]
+      },
+      {
         "h": "todo",
         "h_type": "Repo",
         "r": "USES_TECH",
@@ -10311,6 +10746,22 @@
           "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
         },
         "method": "confirmed"
+      },
+      {
+        "h": "yolo-beat",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "YOLO",
+        "t_type": "Model",
+        "source": {
+          "repo": "yolo-beat",
+          "path": "src/yolo_beat/pose_preview.py",
+          "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
+        },
+        "method": "proposed",
+        "packages": [
+          "yolo11n-pose.pt"
+        ]
       }
     ],
     "detail": {

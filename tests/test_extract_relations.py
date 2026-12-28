@@ -9,7 +9,7 @@
 2026-12-28  eple  구현 사례 상세 층 테스트 추가
 2026-12-28  eple  언어와 보조 도구 테스트 추가
 2026-12-28  eple  문서 종류와 생성일 테스트 추가
-2026-12-29  eple  설정 파일로 알아보는 기술 테스트 추가
+2026-12-29  eple  설정 파일로 알아보는 기술, AI 모델 테스트 추가
 """
 
 import copy
@@ -249,3 +249,23 @@ def test_tools_known_by_a_config_file(inputs):
     edge = next(t for t in graph["v1"]["triples"] if t["t"] == "Hugo")
     assert (edge["h"], edge["source"]["path"], edge["method"]) == ("json-viewer", "hugo.toml", "code")
     assert tails(graph["v1"], "cue-route", "USES_TECH") & {"Hugo"} == set() and "Hugo" not in str(graph["v0"]["triples"])
+
+
+def test_models_keep_exact_names(inputs):
+    inputs[2]["model_makers"] = {"GPT": "OpenAI"}
+    inputs[2]["repos"]["cue-route"]["model"] = {"GPT": {"path": "README.md", "names": ["gpt-6-luna"]}}
+    inputs[2]["repos"]["json-viewer"]["model"] = {}
+    graph, _, notes = e.extract(*inputs)
+    edge = next(t for t in graph["v1"]["triples"] if t["r"] == "USES_MODEL")
+    assert (edge["t"], edge["packages"], edge["method"]) == ("GPT", ["gpt-6-luna"], "proposed")
+    absent = {r["name"]: "Model" in r["absent"] for r in graph["v1"]["repos"]}
+    assert absent["json-viewer"] and not absent["discord-newsletter"]
+    assert any("discord-newsletter: model" in n for n in notes) and any("model" in n for n in notes if n.startswith("아직"))
+
+
+@pytest.mark.parametrize("item", [{"path": "no/file", "names": ["x"]}, {"path": "README.md", "names": []}])
+def test_bad_model_is_an_error(inputs, item):
+    inputs[2]["model_makers"] = {"GPT": "OpenAI"}
+    inputs[2]["repos"]["cue-route"]["model"] = {"GPT": item}
+    with pytest.raises(e.ExtractError):
+        e.extract(*inputs)

@@ -18,9 +18,9 @@
     "qrcode-generator": ["QR 코드 생성기"]
   },
   "Tech": {
-    "Anthropic SDK": ["Claude API", "클로드"],
+    "Anthropic SDK": ["Claude API"],
     "FastAPI": ["패스트API"],
-    "Google GenAI SDK": ["Gemini API", "제미나이"],
+    "Google GenAI SDK": ["Gemini API"],
     "Hugo": ["휴고"],
     "LangGraph": ["랭그래프"],
     "Next.js": ["넥스트"],
@@ -74,6 +74,18 @@
     "JavaScript": ["자바스크립트", "JS"],
     "Python": ["파이썬"],
     "TypeScript": ["타입스크립트", "TS"]
+  },
+  "Model": {
+    "Claude": ["클로드"],
+    "FLUX": ["FLUX.2", "플럭스"],
+    "GPT": ["지피티"],
+    "Gemini": ["제미나이"],
+    "Gemma": ["젬마"],
+    "Llama": ["라마"],
+    "PP-OCR": ["PP-OCRv5"],
+    "Qwen": ["큐웬"],
+    "Whisper": ["위스퍼"],
+    "YOLO": ["욜로"]
   },
   "DocKind": {
     "PoC": ["피오씨", "사전 실험"],

@@ -69,7 +69,22 @@
       "database": {},
       "uses_agent": true,
       "uses_3d": false,
-      "light_agent": false
+      "light_agent": false,
+      "model": {
+        "Claude": {
+          "path": "src/newsletter/llm/factory.py",
+          "names": [
+            "claude-sonnet-5-5",
+            "sonnet"
+          ]
+        },
+        "GPT": {
+          "path": "docs/07-runbook.md",
+          "names": [
+            "gpt-6.2-sol"
+          ]
+        }
+      }
     },
     "cue-route": {
       "architecture": {
@@ -92,7 +107,22 @@
       "database": {},
       "uses_agent": true,
       "uses_3d": false,
-      "light_agent": false
+      "light_agent": false,
+      "model": {
+        "GPT": {
+          "path": "docs/09-models.md",
+          "names": [
+            "gpt-6-luna",
+            "gpt-6.2-sol"
+          ]
+        },
+        "Claude": {
+          "path": "src/cue_route/llm/__init__.py",
+          "names": [
+            "claude-sonnet-5-6"
+          ]
+        }
+      }
     },
     "healing-forest-trip": {
       "architecture": {
@@ -115,7 +145,8 @@
       },
       "uses_agent": false,
       "uses_3d": true,
-      "light_agent": false
+      "light_agent": false,
+      "model": {}
     },
     "json-viewer": {
       "architecture": {
@@ -132,7 +163,8 @@
       "database": {},
       "uses_agent": false,
       "uses_3d": false,
-      "light_agent": false
+      "light_agent": false,
+      "model": {}
     },
     "3d-viewer": {
       "architecture": {
@@ -160,6 +192,14 @@
         "Spark": "index.html",
         "PyTorch": "notebook/room3d.ipynb",
         "Open3D": "notebook/room3d.ipynb"
+      },
+      "model": {
+        "MapAnything": {
+          "path": "notebook/room3d.ipynb",
+          "names": [
+            "facebook/map-anything-apache"
+          ]
+        }
       }
     },
     "book-paper-library": {
@@ -183,7 +223,27 @@
       "database": {},
       "uses_agent": false,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {
+        "Gemini": {
+          "path": "src/engines/gemini.ts",
+          "names": [
+            "gemini-3.5-flash-lite"
+          ]
+        },
+        "Qwen": {
+          "path": "src/engines/ollama.ts",
+          "names": [
+            "qwen3.5:2b"
+          ]
+        },
+        "Gemma": {
+          "path": "scripts/build-vectorstore.mjs",
+          "names": [
+            "onnx-community/embeddinggemma-300m-ONNX"
+          ]
+        }
+      }
     },
     "context-lab": {
       "architecture": {},
@@ -200,7 +260,15 @@
       "database": {},
       "uses_agent": true,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {
+        "Claude": {
+          "path": "lab/server.mjs",
+          "names": [
+            "claude-haiku-5-5"
+          ]
+        }
+      }
     },
     "cs-router-agent": {
       "architecture": {
@@ -218,7 +286,17 @@
       "database": {},
       "uses_agent": true,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {
+        "GPT": {
+          "path": "docs/03-architecture.md",
+          "names": [
+            "gpt-6-luna",
+            "gpt-5.6-luna",
+            "gpt-5.6-terra"
+          ]
+        }
+      }
     },
     "dalbit-lake": {
       "architecture": {
@@ -238,7 +316,8 @@
       "uses_3d": true,
       "tech": {
         "Three.js": "fireflies/index.html"
-      }
+      },
+      "model": {}
     },
     "docu-revive-ocr": {
       "architecture": {
@@ -262,6 +341,15 @@
       "tech": {
         "PaddleOCR": "notebooks/ocr_table_colab.ipynb",
         "pandas": "notebooks/ocr_table_colab.ipynb"
+      },
+      "model": {
+        "PP-OCR": {
+          "path": "pipeline/ocr_table.py",
+          "names": [
+            "PP-OCRv5_server_det",
+            "en_PP-OCRv5_mobile_rec"
+          ]
+        }
       }
     },
     "drama-newsletter": {
@@ -286,7 +374,22 @@
       "database": {},
       "uses_agent": true,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {
+        "Claude": {
+          "path": "src/newsletter/llm/factory.py",
+          "names": [
+            "claude-sonnet-5-5",
+            "sonnet"
+          ]
+        },
+        "GPT": {
+          "path": "docs/07-runbook.md",
+          "names": [
+            "gpt-6.2-sol"
+          ]
+        }
+      }
     },
     "eple-lab.github.io": {
       "architecture": {
@@ -303,7 +406,8 @@
       "database": {},
       "uses_agent": false,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {}
     },
     "flux-pose-controller": {
       "architecture": {
@@ -325,9 +429,27 @@
       "uses_3d": false,
       "tech": {
         "ComfyUI": "pose_tool.ipynb",
-        "FLUX.2-klein": "pose_tool.ipynb",
-        "DWPose": "pose_tool.ipynb",
         "PyTorch": "pose_tool.ipynb"
+      },
+      "model": {
+        "FLUX": {
+          "path": "pose_tool.ipynb",
+          "names": [
+            "flux-2-klein-4b-Q4_K_M.gguf"
+          ]
+        },
+        "Qwen": {
+          "path": "pose_tool.ipynb",
+          "names": [
+            "Qwen3-4B-Q4_K_M.gguf"
+          ]
+        },
+        "DWPose": {
+          "path": "pose_tool.ipynb",
+          "names": [
+            "dw-ll_ucoco_384_bs5.torchscript.pt"
+          ]
+        }
       }
     },
     "honey-voice-log": {
@@ -351,7 +473,21 @@
       },
       "uses_agent": false,
       "light_agent": true,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {
+        "Whisper": {
+          "path": "app/config.py",
+          "names": [
+            "faster-whisper small"
+          ]
+        },
+        "Llama": {
+          "path": "app/config.py",
+          "names": [
+            "llama3.2"
+          ]
+        }
+      }
     },
     "llm-chatbot": {
       "architecture": {
@@ -371,7 +507,15 @@
       "database": {},
       "uses_agent": false,
       "light_agent": true,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {
+        "Qwen": {
+          "path": "config.py",
+          "names": [
+            "cyankiwi/Qwen3.5-4B-AWQ-4bit"
+          ]
+        }
+      }
     },
     "mockup-dessert": {
       "architecture": {
@@ -388,7 +532,8 @@
       "database": {},
       "uses_agent": false,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {}
     },
     "news-pick": {
       "domain": {
@@ -424,7 +569,21 @@
       "uses_agent": false,
       "light_agent": true,
       "uses_3d": false,
-      "team": true
+      "team": true,
+      "model": {
+        "Gemini": {
+          "path": "README.md",
+          "names": [
+            "gemini-3.5-flash-lite"
+          ]
+        },
+        "Qwen": {
+          "path": "docs/records/ai-limits.md",
+          "names": [
+            "qwen3.5:0.8b"
+          ]
+        }
+      }
     },
     "pair-programming": {
       "architecture": {
@@ -441,7 +600,8 @@
       "database": {},
       "uses_agent": false,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {}
     },
     "qrcode-generator": {
       "architecture": {
@@ -458,7 +618,8 @@
       "database": {},
       "uses_agent": false,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {}
     },
     "task-hive": {
       "architecture": {
@@ -484,7 +645,21 @@
       "database": {},
       "uses_agent": false,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {
+        "Llama": {
+          "path": "README.md",
+          "names": [
+            "llama3.2"
+          ]
+        },
+        "Qwen": {
+          "path": "colab/task_hive_server.ipynb",
+          "names": [
+            "cyankiwi/Qwen3.5-4B-AWQ-4bit"
+          ]
+        }
+      }
     },
     "todo": {
       "architecture": {
@@ -507,7 +682,8 @@
       },
       "uses_agent": false,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {}
     },
     "yolo-beat": {
       "architecture": {},
@@ -522,7 +698,29 @@
       "database": {},
       "uses_agent": false,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {
+        "YOLO": {
+          "path": "src/yolo_beat/pose_preview.py",
+          "names": [
+            "yolo11n-pose.pt"
+          ]
+        }
+      }
     }
+  },
+  "model_makers": {
+    "Claude": "Anthropic",
+    "DWPose": "IDEA-Research",
+    "FLUX": "Black Forest Labs",
+    "GPT": "OpenAI",
+    "Gemini": "Google",
+    "Gemma": "Google",
+    "Llama": "Meta",
+    "MapAnything": "Meta",
+    "PP-OCR": "Baidu",
+    "Qwen": "Alibaba",
+    "Whisper": "OpenAI",
+    "YOLO": "Ultralytics"
   }
 }

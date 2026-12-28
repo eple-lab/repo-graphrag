@@ -13,6 +13,7 @@
 2026-12-28  eple  관계를 고르지 않고 이을 때 언어와 보조 도구는 빼기
 2026-12-28  eple  저장소가 늘어 길을 12개까지 보고, 조건으로 고른 이유도 남김
 2026-12-28  eple  문서 종류도 모두 읽은 것으로 봄
+2026-12-29  eple  AI 모델의 정확한 이름을 사실에 함께 남김
 """
 
 from __future__ import annotations
@@ -69,7 +70,9 @@ def link(graph: nx.MultiDiGraph, text: str, kinds: set[str]) -> Key:
 
 
 def _edge(graph: nx.MultiDiGraph, head: Key, tail: Key, rel: str) -> dict:
-    return {"h": head[1], "r": rel, "t": tail[1], "t_type": tail[0], "source": graph.edges[head, tail, rel]["source"]}
+    edge = graph.edges[head, tail, rel]
+    exact = {"exact": edge["packages"]} if rel == "USES_MODEL" else {}  # 노드는 계열이라 정확한 이름이 따로 필요하다
+    return {"h": head[1], "r": rel, "t": tail[1], "t_type": tail[0], "source": edge["source"], **exact}
 
 
 def _flag(graph: nx.MultiDiGraph, repo: Key, name: str) -> dict:

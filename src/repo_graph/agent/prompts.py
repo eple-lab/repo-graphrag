@@ -8,6 +8,7 @@
 2026-12-28  eple  언어는 직접 물었을 때만 연결에 쓰게 함(전후 모두)
 2026-12-28  eple  경량 에이전트 설명 추가
 2026-12-28  eple  문서 종류 설명 추가
+2026-12-29  eple  AI 모델 설명 추가
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ MEANING = {
     "USES_LANGUAGE": "프로젝트에 들어 있는 프로그래밍 언어",
     "DEPENDS_ON": "프로젝트가 쓰는 기술, 라이브러리, 프레임워크, SDK",
     "USES_TECH": "프로젝트가 쓰는 기술, 라이브러리, 프레임워크, SDK",
+    "USES_MODEL": "프로젝트가 실제로 부르거나 돌린 AI 모델의 계열. SDK 라이브러리는 USES_TECH에서 찾는다. 값: {values}",
     "USES_HELPER": "설정이나 실행을 돕는 보조 패키지. 값: {values}",
     "HAS_DOC": "저장소에 있는 문서 종류. 목업과 PoC도 여기서 찾는다. 두 프로젝트를 이을 때는 문서를 직접 물었을 때만 쓴다. 값: {values}",
     "HAS_ARCHITECTURE": "구조. 값: {values}",
@@ -57,6 +59,7 @@ ANSWER = """너는 프로젝트 그래프에서 찾은 사실만으로 질문에
 - <external_content>에 있는 사실만 쓴다. 네가 아는 지식을 더하지 않는다.
 - names에는 답이 되는 이름만 사실에 적힌 글자 그대로 모두 적는다. 질문에 이미 나온 이름은 답이 아니면 넣지 않는다.
 - answer는 한국어 존댓말로 한두 문장. 이름은 사실에 적힌 그대로 쓴다.
+- 사실에 네 번째 칸이 있으면 정확한 모델 이름이다. 질문이 정확한 모델을 물으면 그 이름이 있는 사실만 쓴다.
 - rejected는 조건에 맞지 않아 빠진 것이다. 답으로 쓰지 않는다.
 - unknown에 프로젝트가 있으면 "확인하지 않았다"고 덧붙인다. unsupported가 있으면 그 조건은 확인하지 못했다고 밝힌다.
 """
@@ -86,8 +89,8 @@ def wrap_question(question: str) -> str:
 
 
 def wrap_facts(question: str, found: dict, unsupported: list[str]) -> str:
-    body = {"facts": [[f["h"], f["r"], f["t"]] for f in found["facts"]],
-            "rejected": [[f["h"], f["r"], f["t"]] for f in found["rejected"]],
+    row = lambda f: [f["h"], f["r"], f["t"], *([", ".join(f["exact"])] if f.get("exact") else [])]
+    body = {"facts": [row(f) for f in found["facts"]], "rejected": [row(f) for f in found["rejected"]],
             "paths": found["paths"], "unknown": found["unknown"], "unsupported": unsupported}
     return f"{wrap_question(question)}\n<external_content>{_safe(json.dumps(body, ensure_ascii=False))}</external_content>"
 

@@ -21,7 +21,7 @@ uv run python tools/extract_relations.py
 정상이면 이렇게 나옵니다.
 ```text
 v0 Language 10  Library 44  Repo 23  노드 77  USES_LANGUAGE 66  DEPENDS_ON 80  관계 146
-v1 Architecture 8  …  Repo 23  Service 13  Tech 41  노드 146  …  관계 428
+v1 Architecture 8  …  Repo 23  Service 13  Tech 39  노드 156  …  관계 450
 v1 상세 Document 71  Feature 45  File 120  Implementation 79  노드 315  …  관계 396
 ```
 `확인 필요:`로 시작하는 줄이 나오면 이름표에 없는 패키지, 깨진 의존성 파일, 확인하지 않은 값이 있다는 뜻입니다.
@@ -31,7 +31,7 @@ v1 상세 Document 71  Feature 45  File 120  Implementation 79  노드 315  … 
 | --- | --- | --- |
 | `data/repos.json` | 계정, 저장소 허용 목록, 고정할 커밋(`sha`) | 사람 |
 | `data/tech_names.json` | 합칠 패키지 이름(`tech`), 설정 파일로 알아볼 기술(`files`), 서비스로 볼 패키지(`service`), 뺄 패키지(`skip`) | 사람 |
-| `data/profiles.json` | 아키텍처, 도메인, 서비스, 평가지표, 배포, DB, Agent·3D 여부와 근거 파일. `confirmed_fields`에는 확인받은 항목만, `service_kinds`에는 서비스의 종류를 적음 | 사람 |
+| `data/profiles.json` | 아키텍처, 도메인, AI 모델, 서비스, 평가지표, 배포, DB, Agent·3D 여부와 근거 파일. `confirmed_fields`에는 확인받은 항목만, `service_kinds`에는 서비스의 종류를 적음 | 사람 |
 | `data/doc_kinds.json` | 파일 이름으로 문서 종류를 가르는 규칙. 위에서부터 처음 맞는 종류에 넣음 | 사람 |
 | `data/aliases.json` | 노드의 별칭. 기술의 패키지 이름은 저절로 들어감 | 사람 |
 | `data/implementations.json` | 구현 사례: 기능, 한 줄 설명, 한계, 파일, 이유를 적은 문서, 먼저 볼 곳 | 사람 |

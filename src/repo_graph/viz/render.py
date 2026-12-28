@@ -15,6 +15,7 @@
 2026-12-28  eple  pyvis 화면을 걷어 내고, 사이트와 HTML이 같은 스크립트와 데이터를 쓰게 함
 2026-12-28  eple  문서 종류, 생성일, 안내 칸의 프로젝트 태그 추가
 2026-12-29  eple  선을 눌렀을 때 보일 근거 추가
+2026-12-29  eple  AI 모델 추가
 """
 
 from __future__ import annotations
@@ -38,13 +39,13 @@ COLORS = {
     "Architecture": "#e07b39", "Domain": "#5b9a68", "Service": "#9467bd", "Metric": "#c44e52",
     "Deployment": "#d4a72c", "Database": "#2a9d8f", "Implementation": "#e07b39",
     "Feature": "#5b9a68", "File": "#b0b7bf", "Document": "#d4a72c", "Helper": "#b0b7bf",
-    "DocKind": "#a1785c",
+    "DocKind": "#a1785c", "Model": "#d65f9e",
 }
 LABELS = {
     "Repo": "프로젝트", "Language": "언어", "Library": "라이브러리", "Tech": "기술", "Architecture": "아키텍처",
     "Domain": "도메인", "Service": "외부 서비스", "Metric": "평가지표", "Deployment": "배포", "Database": "DB",
     "Implementation": "구현 사례", "Feature": "기능", "File": "파일", "Document": "이유 문서", "Helper": "보조 도구",
-    "DocKind": "문서·목업·PoC",
+    "DocKind": "문서·목업·PoC", "Model": "AI 모델",
 }
 # 관계 이름은 static/ask.js의 RELATION과 같게 둔다. 거기에 없는 라이브러리 관계는 여기서 정한다
 RELATION = {
@@ -52,9 +53,10 @@ RELATION = {
     "MEASURED_BY": "평가지표", "DEPLOYED_ON": "배포", "USES_DATABASE": "DB", "HAS_IMPLEMENTATION": "구현 사례",
     "IMPLEMENTS": "기능", "LOCATED_IN": "파일", "EXPLAINED_BY": "이유 문서", "uses_agent": "에이전트", "uses_3d": "3D",
     "main_language": "주요 언어", "USES_LANGUAGE": "언어", "USES_HELPER": "보조 도구", "DEPENDS_ON": "쓰는 라이브러리",
-    "HAS_DOC": "있는 문서",
+    "HAS_DOC": "있는 문서", "USES_MODEL": "쓰는 AI 모델",
 }
-NEW_RELATIONS = {"HAS_ARCHITECTURE", "IN_DOMAIN", "INTEGRATES_WITH", "MEASURED_BY", "DEPLOYED_ON", "USES_DATABASE"}
+NEW_RELATIONS = {"HAS_ARCHITECTURE", "IN_DOMAIN", "INTEGRATES_WITH", "MEASURED_BY", "DEPLOYED_ON", "USES_DATABASE",
+                 "USES_MODEL"}
 
 
 def short(kind: str, name: str) -> str:
@@ -97,6 +99,9 @@ def cards(graph: nx.MultiDiGraph, href: Callable[[str, str], str | None] = lambd
         if not repos:
             continue
         lines = [f"{'있는' if kind == 'DocKind' else '쓰는'} 프로젝트 {len(repos)}곳"]
+        if kind == "Model":
+            names = sorted({n for *_, exact in used for n in exact or []})
+            lines = [f"만든 곳: {info['kind']}", f"정확한 이름: {', '.join(names)}", *lines]
         if kind == "Tech":
             packages = sorted({p for *_, names in used for p in names or []})
             if packages:

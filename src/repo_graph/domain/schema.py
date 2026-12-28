@@ -11,6 +11,7 @@
 2026-12-28  eple  처음 작성 — 스키마 정의와 검사
 2026-12-28  eple  v1에 언어와 보조 도구, 약한 연결 표시 추가
 2026-12-28  eple  v1에 문서 종류 추가
+2026-12-29  eple  v1에 AI 모델 추가
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ V0 = {
 }
 V1 = {
     "USES_TECH": ("Repo", "Tech"),
+    "USES_MODEL": ("Repo", "Model"),
     "HAS_ARCHITECTURE": ("Repo", "Architecture"),
     "IN_DOMAIN": ("Repo", "Domain"),
     "INTEGRATES_WITH": ("Repo", "Service"),

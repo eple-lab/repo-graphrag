@@ -8,7 +8,8 @@
 5. 노드마다 별칭을 붙인다. 별칭 하나가 두 노드를 가리키면 오류를 낸다.
 6. 구현 사례(implementations.json)를 저장소 → 구현 → 파일·문서로 잇는 상세 층을 만든다. 없는 파일을 적으면 오류를 낸다.
 7. 파일 이름을 문서 종류 사전(doc_kinds.json)에 대어, 저장소마다 어떤 문서·목업·PoC가 있는지 잇는다. 파일 하나는 한 종류에만 넣는다.
-8. 이름표에 없는 패키지, 적은 값과 후보의 차이는 숨기지 않고 알린다. 네트워크와 LLM을 쓰지 않는다.
+8. AI 모델은 계열(Claude, GPT 등)을 노드로 두고, 정확한 이름은 관계의 packages에 남긴다.
+9. 이름표에 없는 패키지, 적은 값과 후보의 차이는 숨기지 않고 알린다. 네트워크와 LLM을 쓰지 않는다.
 
 근거: docs/03-graph-schema.md, docs/decisions/0005-code-first-extraction.md, 0007, 0009, 0010, 0012, 0015
 
@@ -21,6 +22,7 @@
 2026-12-28  eple  경량 에이전트, 팀 프로젝트, 원문에서 확인한 기술 추가
 2026-12-28  eple  문서 종류(목업, PoC 포함)와 저장소 생성일 추가
 2026-12-29  eple  설정 파일로 알아보는 기술(Hugo)과, 종류를 가르지 못한 문서 목록 추가
+2026-12-29  eple  AI 모델 계열과 정확한 모델 이름 추가
 """
 
 from __future__ import annotations
@@ -124,7 +126,7 @@ def alias_index(nodes: list[dict]) -> dict[str, tuple[str, str]]:
 
 
 def node_list(graph_repos: list[dict], triples: list[dict], aliases: dict, table: dict[str, str],
-              service_kinds: dict[str, str]) -> list[dict]:
+              service_kinds: dict[str, str], model_makers: dict[str, str] | None = None) -> list[dict]:
     """그래프의 노드와 별칭 목록. 기술에는 합치기 전 패키지 이름도 별칭으로 넣는다."""
     keys = {("Repo", r["name"]) for r in graph_repos} | {(t["t_type"], t["t"]) for t in triples}
     nodes = []
@@ -137,6 +139,10 @@ def node_list(graph_repos: list[dict], triples: list[dict], aliases: dict, table
             if name not in service_kinds:
                 raise ExtractError(f"서비스 {name}의 종류가 없음")
             node["kind"] = service_kinds[name]
+        if kind == "Model":
+            if name not in (model_makers or {}):
+                raise ExtractError(f"모델 {name}을(를) 만든 곳이 없음")
+            node["kind"] = model_makers[name]
         nodes.append(node)
     alias_index(nodes)
     return nodes
@@ -291,6 +297,16 @@ def extract(snaps: list[dict], tech_names: dict, profiles: dict, aliases: dict,
                 check_path(snap, path)
                 if name not in techs:
                     v1.append(triple(snap, "USES_TECH", name, "Tech", path, "confirmed" if "tech" in confirmed else "proposed") | {"packages": []})
+            for name, item in profile.get("model", {}).items():
+                check_path(snap, item["path"])
+                if not item["names"]:
+                    raise ExtractError(f"{repo}: {name}의 정확한 모델 이름이 없음")
+                v1.append(triple(snap, "USES_MODEL", name, "Model", item["path"], "confirmed" if "model" in confirmed else "proposed")
+                          | {"packages": item["names"]})
+            if profile.get("model") == {}:
+                node["absent"].append("Model")
+            elif "model" not in profile and "model_makers" in profiles:
+                notes.append(f"{repo}: model 값을 적지 않아 '모름'으로 둠")
             node["light_agent"], node["team"] = profile.get("light_agent"), profile.get("team", False)
             for flag in FLAGS:
                 node[flag] = profile[flag]
@@ -299,13 +315,13 @@ def extract(snaps: list[dict], tech_names: dict, profiles: dict, aliases: dict,
         repos.append(node)
     detail = implementation_layer(snaps, implementations, aliases,
                                   "confirmed" if "implementation" in confirmed else "proposed")
-    waiting = [f for f in (*FIELDS, "implementation") if f not in confirmed]
+    waiting = [f for f in (*FIELDS, "implementation", *(["model"] if "model_makers" in profiles else [])) if f not in confirmed]
     if waiting:
         notes.append(f"아직 확인받지 않은 항목: {', '.join(waiting)}")
     plain = [{"name": r["name"], "url": r["url"], "sha": r["sha"]} for r in repos]
     graph = {
         "v0": {"repos": plain, "nodes": node_list(plain, v0, {"Repo": aliases.get("Repo", {})}, {}, {}), "triples": v0},
-        "v1": {"repos": repos, "nodes": node_list(repos, v1, aliases, table, profiles["service_kinds"]), "triples": v1,
+        "v1": {"repos": repos, "nodes": node_list(repos, v1, aliases, table, profiles["service_kinds"], profiles.get("model_makers")), "triples": v1,
                "detail": detail},
     }
     # 기본 층과 상세 층을 합쳐도 별칭이 한 노드만 가리켜야 한다. 구조와 기능의 이름이 같은 경우는 종류로 구분한다

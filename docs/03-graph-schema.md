@@ -26,6 +26,7 @@ v0은 "어떤 패키지가 설치돼 있나"만 압니다. "무엇을 어떤 구
 | 변경 | 내용 | 만드는 방법 |
 | --- | --- | --- |
 | 정리 | `Library` → `Tech`, `(Repo)-[USES_TECH]->(Tech)` | 코드와 이름표. 같은 기술은 합치고 보조 도구는 따로 둔다. 원래 패키지 이름은 관계의 `packages`에 남긴다 |
+| 추가 | `(Repo)-[USES_MODEL]->(Model)` AI 모델의 계열 | 원문을 읽고 적음. 정확한 이름은 관계의 `packages`에 남김 ([D-0016](decisions/0016-ai-models.md)) |
 | 추가 | `(Repo)-[HAS_ARCHITECTURE]->(Architecture)` | 코드가 근거와 후보를 내고 eple이 확인 |
 | 추가 | `(Repo)-[IN_DOMAIN]->(Domain)` 도메인·주제 | 사람이 정한 8개 목록에서 고름 |
 | 추가 | `(Repo)-[INTEGRATES_WITH]->(Service)` 외부 서비스 | 원문을 읽고 적음. 클라우드 DB, 로그인 같은 **종류**를 함께 붙임. LLM API는 SDK가 기술 노드에 있어 넣지 않음 |
@@ -148,6 +149,7 @@ README의 낱말 수로는 Agent와 3D 여부를 정하지 않습니다. 예를 
 | `aliases.json` | 사람이 부르는 말 → 노드 | 네온 → Neon |
 | `profiles.json`의 `vocabulary` | 고를 수 있는 아키텍처와 도메인 | 풀스택 웹, 뉴스·콘텐츠 |
 | `profiles.json`의 `service_kinds` | 서비스의 종류 | Neon → 클라우드 DB |
+| `profiles.json`의 `model_makers` | 모델 계열을 만든 곳 | Claude → Anthropic |
 | `implementations.json` | 기능 목록과 사례별 설명, 한계, 파일, 문서 | 프롬프트 인젝션 방어 → `injection.py` |
 
 ### 별칭

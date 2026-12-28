@@ -18,6 +18,7 @@
 2026-12-28  eple  결과 확인 화면 붙이기와 끄는 설정 추가
 2026-12-28  eple  그래프 화면, 경량 에이전트와 팀 프로젝트 표시 추가
 2026-12-28  eple  문서 종류와 저장소 생성일 추가
+2026-12-29  eple  AI 모델 추가
 """
 
 from __future__ import annotations
@@ -62,7 +63,7 @@ log = logging.getLogger("repo_graph.web")
 
 # 그래프 화면의 켜고 끄기와 처음 상태. 언어, 보조 도구, 배포, 문서는 여러 곳을 한꺼번에 이어 가리기 쉬워 끈다.
 # 도메인은 끄면 선 없이 떠 있는 프로젝트가 생겨 켠다
-V1_TOGGLES = {"Tech": True, "Architecture": True, "Domain": True, "Service": True, "Metric": False,
+V1_TOGGLES = {"Tech": True, "Model": True, "Architecture": True, "Domain": True, "Service": True, "Metric": False,
               "Deployment": False, "Database": True, "Language": False, "Helper": False, "DocKind": False}
 V0_TOGGLES = {"Language": True, "Library": True}
 DETAIL_LIMIT = 200  # 한 프로젝트의 구현 사례와 파일이 다 들어가는 수
@@ -143,7 +144,7 @@ def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = ma
         "nodes": [{"type": kind, "name": name, **{k: d[k] for k in keep if k in d}}
                   for (kind, name), d in graph.nodes(data=True)],
         "edges": [{"h": list(h), "r": r, "t": list(t), "path": d["source"]["path"],
-                   **({"files": d["files"]} if d["files"] else {})}
+                   **({"files": d["files"]} if d["files"] else {}), **({"names": d["packages"]} if r == "USES_MODEL" else {})}
                   for h, t, r, d in graph.edges(keys=True, data=True)],
         "check": check_screen,
     }
@@ -224,7 +225,8 @@ def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = ma
         def show(fact: dict) -> dict:
             source = fact["source"]
             url = f"{repos[source['repo']]}/blob/{source['sha']}/{source['path']}" if source and "." in source["path"] else None
-            return {"h": fact["h"], "r": fact["r"], "t": fact["t"], "path": source and source["path"], "url": url}
+            return {"h": fact["h"], "r": fact["r"], "t": fact["t"], "path": source and source["path"], "url": url,
+                    "exact": fact.get("exact", [])}
 
         found = state["found"]
         return JSONResponse({

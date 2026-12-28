@@ -18,7 +18,7 @@
  * 2026-12-28  eple  전체 선택·해제, 이름 복사, 모든 노드에 안내 칸, 상세 보기를 단추 모양으로
  * 2026-12-28  eple  이어진 프로젝트를 누를 수 있는 태그로, 단추 간격 정리
  * 2026-12-29  eple  움직이기 단추 추가
- * 2026-12-29  eple  선을 누르면 근거 파일 보기 추가
+ * 2026-12-29  eple  선을 누르면 근거 파일 보기, AI 모델의 정확한 이름 추가
  */
 (async () => {
   const root = document.getElementById("graph");
@@ -315,7 +315,7 @@
     chosen = id;
     if (chooser) chooser.value = "";
     title.textContent = `${byId.get(e.from).label} → ${byId.get(e.to).label}`;
-    const lines = [`관계: ${e.title}`, ...(e.method ? [e.method] : []), ...(e.packages.length ? [`패키지 이름: ${e.packages.join(", ")}`] : []),
+    const lines = [`관계: ${e.title}`, ...(e.method ? [e.method] : []), ...(e.packages.length ? [`${byId.get(e.to).kind === "Model" ? "정확한 이름" : "패키지 이름"}: ${e.packages.join(", ")}`] : []),
       e.sources.length > 1 ? `근거 파일 ${e.sources.length}개` : e.sources.length ? "근거" : "근거 기록 없음"];
     body.replaceChildren(...lines.map((text) => make("p", { textContent: text })),
       make("ul", { className: "sources" }, ...e.sources.map((s) => make("li", {}, s.url?.startsWith("https://github.com/")
