@@ -1,0 +1,29 @@
+# Render Blueprint: 데모 서버 하나를 무료 등급에 올린다.
+# ─────────────────────────────────────────────
+# 1) 이 저장소를 GitHub에 push한다.
+# 2) Render Dashboard → New → Blueprint → 이 저장소를 고른다.
+# 3) 만들어진 주소를 로그아웃한 브라우저에서 열어 본다.
+#
+# LLM 키는 여기에도 Render에도 넣지 않는다. 새 질문은 방문자가 화면에 넣은 키로만 답한다.
+# 무료 등급은 15분 동안 요청이 없으면 꺼지고, 다시 켜지는 데 1분쯤 걸린다.
+# 근거: docs/decisions/0006-deploy-demo.md, 0011-two-screens.md
+services:
+  - type: web
+    name: repo-graphrag
+    runtime: python
+    plan: free                 # 빼면 유료로 만들어질 수 있다
+    region: singapore          # 서울과 가장 가까운 곳. 만든 뒤에는 바꿀 수 없다
+    branch: main
+    autoDeployTrigger: commit  # main에 push하면 다시 배포한다
+    # uv.lock이 있으면 Render가 uv를 준비한다. 잠근 버전 그대로, 테스트 도구는 빼고 깐다
+    buildCommand: uv sync --frozen --no-dev
+    startCommand: uv run --no-sync python app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.15         # pyproject.toml의 requires-python 안에서 로컬과 같은 버전
+      - key: PYTHONUTF8
+        value: "1"
+      # 결과 확인 화면(/check). CPU가 0.1이라 켜지는 시간이 길어질 수 있어 끄고 시작한다
+      - key: CHECK_SCREEN
+        value: "0"

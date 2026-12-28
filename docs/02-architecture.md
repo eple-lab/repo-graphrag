@@ -102,7 +102,7 @@ repo-graphrag/
 ├── tests/
 ├── docs/
 ├── pyproject.toml, uv.lock
-├── requirements.txt          # (배포 때 만듦) uv.lock에서 내보냄
+├── render.yaml               # Render 배포 설정. 비밀값 없음
 ├── .env.example
 ├── README.md
 └── REPORT.md                 # 한 편으로 읽는 보고서
