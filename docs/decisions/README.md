@@ -14,3 +14,4 @@
 | [0008](0008-llm-providers.md) | LLM은 Gemini, Claude, OpenCode를 API 키로 바꿔 쓰고 최소로 부른다 | 확정 (기본값은 확인 대기) |
 | [0009](0009-more-nodes-and-aliases.md) | 도메인·서비스·평가지표·배포·DB 노드와 별칭을 더하고 부정 질문을 받는다 | 확정 |
 | [0010](0010-implementation-layer.md) | 구현 사례를 상세 층으로 더해 기능에서 파일과 이유까지 잇는다 | 확정 |
+| [0011](0011-two-screens.md) | 둘러보기는 HTML, 결과 확인은 Gradio로 나누고 한 서버에 담는다 | 확정 |
