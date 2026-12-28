@@ -7,6 +7,8 @@
 | `collect_repos.py` | 저장소 → `data/snapshot/<저장소>.json` | GitHub 읽기만 |
 | `extract_relations.py` | 스냅샷 → `data/triples.json`, `data/candidates.json` | 안 씀 |
 
+`scan_hidden_text.py`는 저장소의 README와 근거 문서에 사람 눈에 안 보이는 지시문이 숨어 있는지 찾아 `data/security_scan.json`에 남깁니다. 저장소를 더하거나 커밋을 바꾸면 다시 돌립니다.
+
 ## 실행
 저장소 맨 위에서 실행합니다.
 ```powershell

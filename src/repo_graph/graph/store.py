@@ -10,6 +10,7 @@
 이력
 2026-12-28  eple  처음 작성 — 그래프 조립, 주변 자르기, 개수 비교
 2026-12-28  eple  기술 관계의 원래 패키지 이름도 읽음
+2026-12-28  eple  숨김 문자나 지시문이 든 노드 글이 있으면 켜지지 않게 함
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from pathlib import Path
 import networkx as nx
 
 from repo_graph.domain.schema import DETAIL, SCHEMAS, check
+from repo_graph.graph import guard
 
 Key = tuple[str, str]  # (종류, 이름). 종류가 다르면 이름이 같아도 다른 노드다
 
@@ -34,6 +36,7 @@ def load_graph(path: Path, version: str, detail: bool = False) -> nx.MultiDiGrap
         triples += data["detail"]["triples"]
         allowed |= DETAIL
     check(triples, nodes, allowed)
+    guard.check([*nodes, *data["repos"]])
     repos = {r["name"]: r for r in data["repos"]}
     graph = nx.MultiDiGraph(version=version)
     for node in nodes:
