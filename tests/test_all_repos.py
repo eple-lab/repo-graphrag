@@ -57,3 +57,30 @@ def test_words_people_use():
     for word, name in {"드라마 뉴스레터": "drama-newsletter", "수파베이스": "Supabase", "쇼핑몰": "쇼핑·커머스", "블로그": "eple-lab.github.io",
                        "분류 성능 평가": "LLM 성능 평가", "구글 시트": "Google Sheets"}.items():
         assert search(V1, word)[0]["name"] == name, word
+
+
+def test_check_questions_have_reachable_answers():
+    """원본에서 따로 계산한 정답을 조회 코드가 찾는지 본다."""
+    cond = lambda r, v=None, x=False: {"relation": r, "value": v, "exclude": x}
+    flag = lambda f, v: {"field": f, "value": v}
+    plans = {
+        "C-01": Plan(goal="repos", conditions=[cond("USES_TECH", "LangGraph")]),
+        "C-02": Plan(goal="values", repos=["cue-route", "healing-forest-trip"], relations=["USES_TECH"], shared=True),
+        "C-03": Plan(goal="values", repos=["json-viewer", "discord-newsletter"], relations=["USES_TECH"], shared=True),
+        "C-04": Plan(goal="connect", repos=["discord-newsletter", "healing-forest-trip"], relations=["USES_TECH"]),
+        "C-05": Plan(goal="repos", conditions=[cond("HAS_ARCHITECTURE", "에이전트 워크플로"), cond("HAS_ARCHITECTURE", "풀스택 웹")]),
+        "C-06": Plan(goal="values", repos=["discord-newsletter"], relations=["HAS_ARCHITECTURE"]),
+        "C-07": Plan(goal="repos", conditions=[cond("USES_TECH", "React")], flags=[flag("uses_3d", "true")]),
+        "C-08": Plan(goal="values", relations=["USES_TECH"], conditions=[cond("HAS_ARCHITECTURE", "에이전트 워크플로")], shared=True),
+        "C-09": Plan(goal="repos", conditions=[cond("USES_LANGUAGE", "JavaScript")]),
+        "C-10": Plan(goal="repos", conditions=[cond("USES_TECH", "React")], flags=[flag("uses_3d", "false")]),
+        "C-11": Plan(goal="repos", conditions=[cond("MEASURED_BY", None, True)], flags=[flag("uses_agent", "true")]),
+        "C-12": Plan(goal="feature", feature="로그인"),
+    }
+    for check in json.loads((DATA / "checks.json").read_text("utf-8")):
+        if check["id"] in plans:
+            found = run_plan(V1, plans[check["id"]])
+            names = {n for n in found.names if check["id"] != "C-04" or n in REPOS}
+            assert names == set(check["expected_names"]), check["id"]
+            got = {(f["h"], f["r"], f["t"]) for f in found.facts + found.rejected}
+            assert {tuple(g) for g in check["gold_facts"]} <= got, check["id"]

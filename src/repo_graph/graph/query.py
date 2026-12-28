@@ -11,6 +11,7 @@
 2026-12-28  eple  처음 작성 — 계획 실행
 2026-12-28  eple  뺀 프로젝트가 왜 후보였는지도 남김
 2026-12-28  eple  관계를 고르지 않고 이을 때 언어와 보조 도구는 빼기
+2026-12-28  eple  저장소가 늘어 길을 12개까지 보고, 조건으로 고른 이유도 남김
 """
 
 from __future__ import annotations
@@ -27,7 +28,7 @@ Key = tuple[str, str]
 # 의존성 파일과 언어 API에서 모두 읽으므로, 관계가 없으면 없는 것으로 본다
 COMPLETE = {"USES_LANGUAGE", "DEPENDS_ON", "USES_TECH", "USES_HELPER"}
 MAX_STEPS = 6
-MAX_PATHS = 5
+MAX_PATHS = 12
 
 
 class LinkError(LookupError):
@@ -136,7 +137,7 @@ def list_values(graph: nx.MultiDiGraph, plan) -> Found:
     else:
         picked = select_repos(graph, plan)
         repos = [("Repo", n) for n in picked.names]
-        found = Found(facts=[f for f in picked.facts if f["t_type"] == "속성"], unknown=picked.unknown)
+        found = Found(facts=picked.facts, unknown=picked.unknown)
     if not repos or not plan.relations:
         return Found(unknown=found.unknown)
     per_repo = [{(t, rel) for rel in plan.relations for t in _tails(graph, repo, rel)} for repo in repos]
