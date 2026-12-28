@@ -8,7 +8,7 @@
 | 비즈니스 | 저장소를 처음 보는 사람이 어떤 기술과 구조로 만들었는지, 프로젝트가 어떻게 이어지는지 찾는다 |
 | 애플리케이션 | 수집 → 추출 → 그래프 → 에이전트 → 화면 |
 | 데이터 | 저장소 스냅샷, 확인한 저장소별 값, 삼중항 JSON(v0, v1), 확인 문항 CSV |
-| 기술 | Python 3.12, uv, `networkx`, LangGraph, `pyvis`, Streamlit(확인 대기). LLM은 [Q-03](07-open-questions.md) |
+| 기술 | Python 3.12, uv, `networkx`, LangGraph, `pyvis`, 배포는 Render([D-0006](decisions/0006-deploy-demo.md)). LLM은 [D-0008](decisions/0008-llm-providers.md) |
 
 ## 데이터 흐름
 ```mermaid
@@ -17,7 +17,7 @@ flowchart TB
     C --> S["data/snapshot"]
     S --> E["tools/extract_relations.py<br/>LLM 없음"]
     E --> T["data/triples.json<br/>출처 포함"]
-    E --> H["아키텍처·Agent·3D 후보"]
+    E --> H["아키텍처·배포·DB·Agent·3D 후보"]
     H -->|"eple 확인"| F["data/profiles.json"]
     F --> V1
     T --> V0["그래프 v0"]
@@ -35,7 +35,7 @@ flowchart TB
 ```mermaid
 flowchart TB
     Q["질문"] --> I["parse<br/>LLM이 관계, 대상, 속성 조건 고르기"]
-    I --> L["link<br/>코드가 시작 노드 찾기"]
+    I --> L["link<br/>코드가 이름과 별칭으로 시작 노드 찾기"]
     L -->|"못 찾음"| N["no_evidence<br/>LLM 없이 근거 없음"]
     L -->|"찾음"| R["retrieve<br/>코드가 그래프 조회"]
     R -->|"결과 없음"| N
@@ -49,7 +49,8 @@ flowchart TB
 | --- | --- |
 | `question` | 사용자 질문 |
 | `graph_version` | `v0` 또는 `v1` |
-| `plan` | 고른 관계, 대상 이름, 속성 조건(Agent, 3D, 주요 언어) |
+| `plan` | 고른 관계, 대상 이름, 속성 조건(Agent, 3D, 주요 언어), **제외 조건** |
+| `unknown_repos` | 제외 조건을 확인하지 못한 저장소. 답에 섞지 않고 따로 알림 |
 | `start_nodes` | 그래프에서 찾은 시작 노드 |
 | `triples`, `attributes`, `paths` | 조회한 삼중항, 속성(모두 출처 포함), 경로 |
 | `answer` | 답 |
@@ -60,9 +61,10 @@ flowchart TB
 ## 화면
 | 화면 | 하는 일 | LLM |
 | --- | --- | --- |
-| 그래프 보기 | v0·v1을 바꿔 가며 보기, 관계 종류와 Agent·3D·주요 언어로 거르기, 개수 비교 | 안 씀 |
-| 검색 | 저장소, 기술, 아키텍처를 이름과 별칭으로 찾고 이어진 관계와 원문 링크 보기 | 안 씀 |
-| 질문하기 | 에이전트의 답, 조회한 삼중항, 부분 그래프 보기 | 질문마다 최대 2번 |
+| 그래프 보기 | 저장소나 기능을 누르면 구현 사례 층 펼치기, v0·v1을 바꿔 가며 보기, 관계 종류와 Agent·3D·주요 언어로 거르기(포함과 제외), 개수 비교 | 안 씀 |
+| 검색 | 모든 노드를 이름과 별칭으로 찾고 이어진 관계와 원문 링크 보기. 기능을 찾으면 저장소, 파일, 이유, 한계를 함께 보여 줌 | 안 씀 |
+| 질문하기: 준비된 질문 | 저장된 답, 조회한 삼중항, 부분 그래프 보기 | 안 씀. 키 없이 봄 |
+| 질문하기: 새 질문 | 에이전트가 그 자리에서 답함 | 방문자가 넣은 키로 질문마다 최대 2번 |
 
 로컬에서 먼저 완성하고 같은 코드를 배포합니다.
 
@@ -87,9 +89,11 @@ repo-graphrag/
 │   └── viz/                  # pyvis 그리기
 ├── data/
 │   ├── repos.json            # 허용 목록과 고정 SHA
-│   ├── snapshot/             # 언어와 의존성. 문서 원문은 넣지 않음
+│   ├── snapshot/             # 언어, 의존성, 파일 경로. 문서 원문은 넣지 않음
 │   ├── tech_names.json       # 기술 이름 합치기와 빼기 규칙
-│   ├── profiles.json         # eple이 확인한 아키텍처와 속성, 근거
+│   ├── aliases.json          # 노드의 별칭
+│   ├── implementations.json  # 구현 사례의 설명, 한계, 파일, 문서
+│   ├── profiles.json         # 사람이 정한 값, 근거, 확인 여부
 │   ├── triples.json
 │   ├── gold_triples.json     # 원문을 보고 만든 정답표
 │   └── checks.csv            # 확인 문항

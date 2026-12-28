@@ -1,6 +1,6 @@
 # 그래프 스키마
 
-방향은 확정, 아키텍처 목록과 저장소별 값은 확인 대기입니다 ([D-0007](decisions/0007-portfolio-schema.md)).
+노드와 관계의 종류, 저장소별 값, 구현 사례 모두 확정입니다 ([D-0007](decisions/0007-portfolio-schema.md), [D-0009](decisions/0009-more-nodes-and-aliases.md), [D-0010](decisions/0010-implementation-layer.md)).
 
 ## 그래프에 던질 질문
 | 질문 | 따라갈 관계와 속성 | v0으로 답할 수 있나 |
@@ -10,6 +10,9 @@
 | 에이전트이면서 화면까지 갖춘 프로젝트는? | `HAS_ARCHITECTURE` 두 번 | 아니요 |
 | 3D와 React를 함께 쓰는 프로젝트는? | `uses_3d`, `USES_TECH` | 표시가 없어 짐작만 |
 | 에이전트 프로젝트들이 함께 쓰는 기술은? | `uses_agent`, `USES_TECH` | 아니요 |
+| 평가지표를 쓰지 않는 에이전트 프로젝트는? | `uses_agent`, `MEASURED_BY` 없음 | 아니요 |
+| GitHub Pages로 배포한 프로젝트는? | `DEPLOYED_ON` | 아니요 |
+| 프롬프트 인젝션 방어는 어느 파일에 있고 이유는 어디에 있나? | 구현 사례 층 | 아니요 |
 
 v0은 "어떤 패키지가 설치돼 있나"만 압니다. "무엇을 어떤 구조로 만들었나"에 답하려면 아키텍처와 속성이 필요합니다. 이것이 스키마를 바꾸는 이유입니다.
 
@@ -24,7 +27,13 @@ v0은 "어떤 패키지가 설치돼 있나"만 압니다. "무엇을 어떤 구
 | --- | --- | --- |
 | 정리 | `Library` → `Tech`, `(Repo)-[USES_TECH]->(Tech)` | 코드와 이름표. 같은 기술은 합치고 보조 도구는 뺀다 |
 | 추가 | `(Repo)-[HAS_ARCHITECTURE]->(Architecture)` | 코드가 근거와 후보를 내고 eple이 확인 |
-| 추가 | `Repo.uses_agent`, `Repo.uses_3d` 속성 | 위와 같음 |
+| 추가 | `(Repo)-[IN_DOMAIN]->(Domain)` 도메인·주제 | 사람이 정한 8개 목록에서 고름 |
+| 추가 | `(Repo)-[INTEGRATES_WITH]->(Service)` 외부 서비스 | 원문을 읽고 적음. 클라우드 DB, 로그인 같은 **종류**를 함께 붙임. LLM API는 SDK가 기술 노드에 있어 넣지 않음 |
+| 추가 | `(Repo)-[MEASURED_BY]->(Metric)` 평가지표 | 원문을 읽고 적음. 하나라도 있으면 평가지표를 쓰는 저장소 |
+| 추가 | `(Repo)-[DEPLOYED_ON]->(Deployment)` 배포한 곳 | 설정 파일과 Pages 사용 여부로 후보를 냄 |
+| 추가 | `(Repo)-[USES_DATABASE]->(Database)` | 의존성으로 후보를 냄 |
+| 추가 | 노드의 `aliases`(별칭), 저장소의 `absent`(없음을 확인한 항목) | 별칭 표, 빈 값 |
+| 추가 | `Repo.uses_agent`, `Repo.uses_3d` 속성 | 코드가 근거와 후보를 내고 eple이 확인 |
 | 뺌 | `Language` 노드 | 가장 많이 쓴 언어 하나만 `Repo.main_language` 속성으로 옮김 |
 
 ```mermaid
@@ -38,7 +47,41 @@ flowchart TB
     CU -->|HAS_ARCHITECTURE| FS["Architecture<br/>풀스택 웹"]
     HE -->|HAS_ARCHITECTURE| FS
     JS["Repo<br/>json-viewer"] -->|HAS_ARCHITECTURE| BR["Architecture<br/>브라우저 전용 웹"]
+    JS -->|DEPLOYED_ON| PG["Deployment<br/>GitHub Pages"]
+    CU -->|DEPLOYED_ON| PG
+    CU -->|MEASURED_BY| F1["Metric<br/>Macro F1"]
+    HE -->|USES_DATABASE| DB["Database<br/>PostgreSQL"]
 ```
+
+### 구현 사례 층
+기본 층이 저장소를 **넓게** 잇는다면, 상세 층은 저장소 **안으로** 들어갑니다 ([D-0010](decisions/0010-implementation-layer.md)).
+
+| 관계 | 뜻 |
+| --- | --- |
+| `(Repo)-[HAS_IMPLEMENTATION]->(Implementation)` | 이 저장소가 만든 사례 |
+| `(Implementation)-[IMPLEMENTS]->(Feature)` | 어떤 기능인가. 같은 기능을 만든 저장소가 여기서 만남 |
+| `(Implementation)-[LOCATED_IN]->(File)` | 코드가 있는 파일 |
+| `(Implementation)-[EXPLAINED_BY]->(Document)` | 이유를 적은 문서 |
+
+```mermaid
+flowchart TB
+    F["Feature<br/>프롬프트 인젝션 방어"]
+    A["Implementation<br/>discord-newsletter"] -->|IMPLEMENTS| F
+    B["Implementation<br/>cue-route"] -->|IMPLEMENTS| F
+    A -->|LOCATED_IN| A1["File<br/>security/patterns.py"]
+    A -->|EXPLAINED_BY| A2["Document<br/>decisions/0006"]
+    B -->|LOCATED_IN| B1["File<br/>injection.py"]
+    B -->|EXPLAINED_BY| B2["Document<br/>05-security.md"]
+```
+
+사례마다 한 줄 설명(`summary`), 알려진 한계(`limit`), 먼저 볼 곳인지(`first_choice`)를 함께 둡니다. 화면에서는 저장소나 기능을 눌렀을 때만 펼칩니다.
+
+| 저장소 | 사례 |
+| --- | --- |
+| discord-newsletter | 프롬프트 인젝션 방어, LLM 제공자 바꾸기, LLM 결과 검수, 카드 이미지 만들기, 예약 실행 |
+| cue-route | 프롬프트 인젝션 방어, LLM 제공자 바꾸기, 문장 분류 라우터, 분류 성능 평가, 저장된 결과로 공개 데모 |
+| healing-forest-trip | 실시간 멀티플레이, 로그인, 클라우드 DB 연결, 입력 정화와 요청 제한, 3D 공간 걷기 |
+| json-viewer | 큰 데이터 트리 보기, 화면 안 검색, JSON 읽기와 오류 위치 |
 
 ### 기술 이름 정리
 | 규칙 | 시작 저장소의 예 |
@@ -49,7 +92,7 @@ flowchart TB
 
 이름표에 없는 패키지는 버리지 않고 원래 이름으로 넣은 뒤 목록으로 알립니다.
 
-### 아키텍처 목록 (제안)
+### 아키텍처 목록
 한 저장소에 여러 개를 붙일 수 있습니다. 이름이 늘어나지 않도록 이 목록 안에서만 고릅니다.
 
 | 이름 | 붙이는 조건 |
@@ -63,7 +106,7 @@ flowchart TB
 | 계층 분리 | 규칙, 외부 연결, 조립을 폴더로 나눴다 |
 | 노트북 파이프라인 | 주된 실행이 Jupyter 노트북이다 |
 
-### 저장소별 값 (제안)
+### 저장소별 값
 | 저장소 | 아키텍처 | Agent | 3D | 주요 언어 | 근거 |
 | --- | --- | --- | --- | --- | --- |
 | discord-newsletter | 에이전트 워크플로, 계층 분리, 예약 실행 | 예 | 아니요 | Python | README의 구조도와 특징, `src/newsletter/`의 폴더, `daily.yml` |
@@ -71,20 +114,60 @@ flowchart TB
 | healing-forest-trip | 풀스택 웹, 실시간 통신 | 아니요 | 예 | TypeScript | `docs/04-architecture.md`, `three`와 `socket.io` 의존성 |
 | json-viewer | 브라우저 전용 웹 | 아니요 | 아니요 | JavaScript | README의 "브라우저에서만 동작" |
 
+도메인, 서비스, 평가지표, 배포, DB 값입니다. "없음"은 원문에서 쓰지 않는 것으로 본 항목입니다.
+
+| 저장소 | 도메인 | 외부 서비스 | 평가지표 | 배포 | DB |
+| --- | --- | --- | --- | --- | --- |
+| discord-newsletter | 뉴스·콘텐츠 | Discord (메신저), Hugging Face Daily Papers (데이터 출처) | 없음 | GitHub Actions | 없음 |
+| cue-route | 교육·학습 | YouTube (영상) | Macro F1, 정확도 | GitHub Pages (저장된 결과 데모) | 없음 |
+| healing-forest-trip | 힐링·게임 | Google 로그인 (로그인), Neon (클라우드 DB) | 없음 | Render | PostgreSQL |
+| json-viewer | 개발 도구 | 없음 | 없음 | GitHub Pages | 없음 |
+
+근거 파일은 `data/profiles.json`에 있습니다. 배포와 DB는 코드가 낸 후보와 모두 같았습니다. 도메인 목록은 뉴스·콘텐츠, 교육·학습, 힐링·게임, 개발 도구, 업무 관리, 고객 응대, 문서·지식, 이미지·영상입니다.
+
 README의 낱말 수로는 Agent와 3D 여부를 정하지 않습니다. 예를 들어 `pack-flow` README에는 agent가 8번 나오지만, 그것만으로 에이전트 프로젝트인지 알 수 없습니다.
 
+### 서비스와 DB의 구분
+- **DB 노드**는 데이터베이스의 종류(PostgreSQL), **서비스 노드**는 그것을 빌려 쓰는 곳(Neon, Supabase)입니다. healing-forest-trip은 둘 다 이어집니다.
+- Supabase는 패키지(`@supabase/*`)로 알 수 있어 코드가 서비스 후보로 냅니다. 기술 노드로 또 만들지 않습니다. 쓰는 저장소는 확장할 때 들어오는 pack-flow와 todo입니다.
+- 종류를 적지 않은 서비스가 있으면 도구가 오류를 냅니다.
+
+### 메타데이터 사전
+이름과 값을 정하는 규칙은 코드가 아니라 `data/`의 사전에 둡니다. 저장소를 늘릴 때 코드를 고치지 않기 위해서입니다.
+
+| 사전 | 정하는 것 | 예 |
+| --- | --- | --- |
+| `tech_names.json`의 `tech` | 패키지 이름 → 기술 | `react-dom` → React |
+| `tech_names.json`의 `service` | 패키지 이름 → 서비스 | `@supabase/ssr` → Supabase |
+| `tech_names.json`의 `skip` | 그래프에 넣지 않을 패키지 | `python-dotenv` |
+| `aliases.json` | 사람이 부르는 말 → 노드 | 네온 → Neon |
+| `profiles.json`의 `vocabulary` | 고를 수 있는 아키텍처와 도메인 | 풀스택 웹, 뉴스·콘텐츠 |
+| `profiles.json`의 `service_kinds` | 서비스의 종류 | Neon → 클라우드 DB |
+| `implementations.json` | 기능 목록과 사례별 설명, 한계, 파일, 문서 | 프롬프트 인젝션 방어 → `injection.py` |
+
+### 별칭
+같은 것을 다르게 부르는 말을 노드에 붙입니다. 예: LangGraph ← `langgraph`, 랭그래프 / React ← `react`, `react-dom`, 리액트 / healing-forest-trip ← 숲속여행
+- 대소문자는 구분하지 않습니다.
+- 별칭 하나가 두 노드를 가리키면 도구가 오류를 냅니다. 엉뚱한 노드에서 조회를 시작하는 것을 막기 위해서입니다.
+- 저장소 별칭은 스키마 변경이 아니므로 v0에도 똑같이 넣습니다.
+
+### 없음과 모름
+부정 질문에는 "없음을 확인한" 저장소만 답으로 씁니다. 값을 적지 않은 저장소는 "확인하지 않음"으로 따로 알립니다.
+
 ## 부가 관계: 계보
-`(Repo)-[DERIVED_FROM]->(Repo)`는 README에 출발한 저장소가 적힌 곳에만 붙입니다. 25개 가운데 결정 문서가 있는 저장소는 6개뿐이라 결정은 노드로 만들지 않습니다. 시작 저장소에는 해당하는 관계가 없고, 확장할 때 `drama-newsletter → discord-newsletter`가 들어옵니다. 메인 그래프의 개수와 지표에는 넣지 않습니다.
+`(Repo)-[DERIVED_FROM]->(Repo)`는 README에 출발한 저장소가 적힌 곳에만 붙입니다. 결정 문서는 25개 가운데 12개 저장소에만 있고 형식도 두 가지라, 결정은 노드로 만들지 않습니다. 시작 저장소에는 해당하는 관계가 없고, 확장할 때 `drama-newsletter → discord-newsletter`가 들어옵니다. 메인 그래프의 개수와 지표에는 넣지 않습니다.
 
 ## 뺀 것의 대가
 언어 노드는 뜻이 약한 연결을 만듭니다. v0에서는 `json-viewer`와 `discord-newsletter`가 `CSS → cue-route → LangGraph`를 거쳐 이어진 것처럼 보입니다. 둘 다 CSS나 LangGraph를 같이 쓰는 사이가 아닙니다.
 
 대가는 **주요 언어가 아닌 언어를 잃는 것**입니다. JavaScript가 들어 있는 시작 저장소는 3개지만, v1에서는 주요 언어가 JavaScript인 `json-viewer`만 찾습니다. C-09로 실제 영향을 확인합니다.
 
-이름을 합치면서 `react-dom` 같은 정확한 패키지 이름으로도 찾을 수 없게 됩니다. 검색 화면에서는 합치기 전 이름을 별칭으로 받아 이 문제를 줄입니다.
+두 번째 대가는 **설계가 바뀌어 온 과정을 볼 수 없는 것**입니다. 결정 기록을 노드에서 뺐기 때문에 "왜 이 방식으로 바꿨나", "어떤 결정이 무엇으로 대체됐나"에 답하지 못합니다. 구현 사례 층이 이유를 적은 문서까지는 데려다주지만, `결정 → 대체된 결정`처럼 시간에 따라 바뀐 흐름은 따라갈 수 없습니다. 결정 문서가 25개 가운데 12개 저장소에만 있어 이렇게 정했습니다([D-0007](decisions/0007-portfolio-schema.md)). 프로젝트의 출발 관계 하나는 부가 관계로 남깁니다.
+
+이름을 합치면서 `react-dom` 같은 정확한 패키지 이름으로도 찾을 수 없게 됩니다. 합치기 전 이름을 별칭으로 넣어 이 문제를 줄입니다.
 
 ## 기대 개수
-공개 저장소의 의존성 파일과 언어 API로 계산한 값입니다. 아키텍처는 위의 제안 값을 그대로 썼습니다.
+공개 저장소의 의존성 파일과 언어 API로 계산한 값입니다. 나머지는 위 표의 값을 썼습니다. 2026-12-28에 추출 도구를 실제로 돌린 결과도 이 표와 모두 같았습니다.
 
 | | v0 | v1 | 변화 |
 | --- | ---: | ---: | ---: |
@@ -92,17 +175,38 @@ README의 낱말 수로는 Agent와 3D 여부를 정하지 않습니다. 예를 
 | Language | 7 | 0 | -7 |
 | Library → Tech | 22 | 17 | -5 |
 | Architecture | 0 | 6 | +6 |
-| **노드 합계** | **33** | **27** | **-6** |
+| Domain | 0 | 4 | +4 |
+| Service | 0 | 5 | +5 |
+| Metric | 0 | 2 | +2 |
+| Deployment | 0 | 3 | +3 |
+| Database | 0 | 1 | +1 |
+| **노드 합계** | **33** | **42** | **+9** |
 | USES_LANGUAGE | 14 | 0 | -14 |
 | DEPENDS_ON → USES_TECH | 29 | 22 | -7 |
 | HAS_ARCHITECTURE | 0 | 8 | +8 |
-| **관계 합계** | **43** | **30** | **-13** |
+| IN_DOMAIN | 0 | 4 | +4 |
+| INTEGRATES_WITH | 0 | 5 | +5 |
+| MEASURED_BY | 0 | 2 | +2 |
+| DEPLOYED_ON | 0 | 4 | +4 |
+| USES_DATABASE | 0 | 1 | +1 |
+| **관계 합계** | **43** | **46** | **+3** |
 
-그래프는 작아지지만 답할 수 있는 질문은 늘어납니다. 개수가 많다고 좋은 그래프는 아닙니다.
+관계 수는 비슷하지만 뜻이 다릅니다. 언어와 보조 패키지처럼 약한 연결 21개가 빠지고, 구조·도메인·배포처럼 프로젝트를 설명하는 연결 24개가 들어옵니다. 시작 저장소에서는 도메인이 모두 달라 서로 잇지 못하고, 뉴스 프로젝트가 여럿인 확장 단계부터 효과가 납니다.
+
+상세 층은 v1에만 있고 따로 셉니다.
+
+| 노드 | 개수 | 관계 | 개수 |
+| --- | ---: | --- | ---: |
+| Implementation | 18 | HAS_IMPLEMENTATION | 18 |
+| Feature | 16 | IMPLEMENTS | 18 |
+| File | 31 | LOCATED_IN | 32 |
+| Document | 16 | EXPLAINED_BY | 19 |
+| **합계** | **81** | **합계** | **87** |
 
 ## 시각화 비교 조건
 | 조건 | 값 |
 | --- | --- |
+| 층 | 기본 층끼리 비교한다. 상세 층은 따로 그린다 |
 | 시작 노드 | `cue-route` |
 | 반경 | 2 (방향 무시) |
 | 노드 상한 | 60. 두 그래프 모두 전체가 60개보다 적어 잘리지 않는다 |
@@ -119,4 +223,4 @@ README의 낱말 수로는 Agent와 3D 여부를 정하지 않습니다. 예를 
   "method": "code"
 }
 ```
-`method`는 `code`(코드로 뽑음)와 `confirmed`(후보를 사람이 확인함) 가운데 하나입니다. 속성에도 같은 `source`와 `method`를 붙입니다.
+`method`는 `code`(코드로 뽑음), `confirmed`(eple이 확인함), `proposed`(확인 대기) 가운데 하나입니다. 속성에도 같은 `source`와 `method`를 붙입니다.

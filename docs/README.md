@@ -2,7 +2,7 @@
 
 GitHub 공개 저장소의 기술과 아키텍처를 지식 그래프로 만들고, 그래프를 조회해 근거와 함께 답하는 에이전트의 설계 문서입니다.
 
-상태: 2026-12-28 초안. 아직 코드는 없습니다.
+상태: 2026-12-28. 수집·추출 [도구](../tools/README.md)까지 만들었고, 그래프 화면과 에이전트는 아직 없습니다.
 
 | 문서 | 내용 | 이럴 때 읽기 |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ GitHub 공개 저장소의 기술과 아키텍처를 지식 그래프로 만들�
 | [02-architecture](02-architecture.md) | 4층 구조, 에이전트 흐름, 폴더 구조 | 코드를 짜기 전 |
 | [03-graph-schema](03-graph-schema.md) | 바꾸기 전과 후의 스키마, 이유와 대가 | 그래프를 만들 때 |
 | [04-cost-plan](04-cost-plan.md) | 시작 규모와 토큰 비용 | 저장소를 늘릴 때 |
-| [05-check-questions](05-check-questions.md) | 확인 문항 9건, 확장 문항, 판정 방법 | 에이전트를 점검할 때 |
+| [05-check-questions](05-check-questions.md) | 확인 문항 12건, 확장 문항, 판정 방법 | 에이전트를 점검할 때 |
 | [06-goals](06-goals.md) | 목표 체크리스트 | 끝났는지 볼 때 |
 | [07-open-questions](07-open-questions.md) | 아직 정하지 않은 것 | 다음 결정을 할 때 |
 | [08-evaluation](08-evaluation.md) | GraphRAG 평가 지표: 그래프, 검색, 생성, 비교 | 성능을 잴 때 |
