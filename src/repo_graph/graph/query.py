@@ -9,6 +9,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 계획 실행
+2026-12-28  eple  뺀 프로젝트가 왜 후보였는지도 남김
 """
 
 from __future__ import annotations
@@ -119,9 +120,9 @@ def select_repos(graph: nx.MultiDiGraph, plan) -> Found:
             found.names.append(repo[1])
             found.facts += facts
         elif any(ok is False for ok, *_ in verdicts):
-            # 긍정 조건에 맞았던 프로젝트만 왜 빠졌는지 남긴다. '3D를 안 쓴다'에만 맞은 곳은 거의 모두라 뜻이 없다
+            # 긍정 조건에 맞았던 프로젝트만, 왜 후보였고 왜 빠졌는지 함께 남긴다. '3D를 안 쓴다'에만 맞은 곳은 거의 모두라 뜻이 없다
             if any(ok and not exclude for ok, _, exclude in verdicts):
-                found.rejected += next(e for ok, e, _ in verdicts if ok is False)
+                found.rejected += facts
         else:
             found.unknown.append(repo[1])
     return found

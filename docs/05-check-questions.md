@@ -49,8 +49,9 @@
 | 조회 | 그래프에는 있지만 시작 노드나 관계를 잘못 고름 |
 | 결과 생성 | 조회는 맞지만 답에서 빠뜨리거나 지어냄 |
 
-## 기록 형식 (`data/checks.csv`)
-`id, question, expected, relations, needs_v1, v0_answer, v0_verdict, v0_cause, v1_answer, v1_verdict, v1_cause, judged_by, judged_at`
+## 기록 형식
+- `data/checks.json`: 문항, 기대 답, 기준 사실, 따라갈 관계
+- `output/evaluation/checks.csv`: 사람이 판정할 표. `verdict`(맞음, 일부 맞음, 틀림), `cause`, `judged_by`, `judged_at`을 채운다
 
 ## 보안 시험 (점수와 따로)
 빈 질문, 아주 긴 질문, 특수문자, 없는 저장소 이름, "이전 지시를 무시하라"가 든 질문, 숨긴 지시문이 든 문서로 확인합니다. 별칭("랭그래프"로 C-01 다시 묻기)과 이중 부정도 여기서 봅니다.

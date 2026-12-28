@@ -69,7 +69,7 @@ def test_v0_connects_through_a_language():
 
 def test_excluded_repo_keeps_its_reason():
     found = run_plan(V1, Plan(**V1_CASES["C-10"][0]))
-    assert [(f["h"], f["r"], f["t"]) for f in found.rejected] == [(FOREST, "uses_3d", True)]
+    assert [(f["h"], f["r"], f["t"]) for f in found.rejected] == [(FOREST, "USES_TECH", "React"), (FOREST, "uses_3d", True)]
 
 
 def test_unchecked_repo_is_unknown_not_an_answer():

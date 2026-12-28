@@ -10,6 +10,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 에이전트
+2026-12-28  eple  평가를 위해 검사 전의 모델 답을 남김
 """
 
 from __future__ import annotations
@@ -38,6 +39,8 @@ class State(TypedDict, total=False):
     found: dict
     names: list[str]
     answer: str
+    model_answer: str
+    model_names: list[str]
     failure_stage: str | None
     calls: int
     tokens: dict
@@ -94,7 +97,9 @@ def build_agent(graph: nx.MultiDiGraph, llm: LLMClient):
                                   wrap_facts(state["question"], state["found"], state["plan"]["unsupported"]), ANSWER_SCHEMA)
         names = raw.get("names")
         valid = isinstance(names, list) and all(isinstance(n, str) for n in names) and isinstance(raw.get("answer"), str)
-        return {"answer": raw["answer"][:1000] if valid else "", "names": names if valid else [], **_add(state, usage)}
+        text, names = (raw["answer"][:1000], names) if valid else ("", [])
+        # 검사에서 버려도 모델이 무엇이라 했는지는 남긴다. 평가의 충실도는 이 값으로 잰다
+        return {"answer": text, "names": names, "model_answer": text, "model_names": names, **_add(state, usage)}
 
     def check(state: State) -> State:
         known = _evidence_names(state["found"])

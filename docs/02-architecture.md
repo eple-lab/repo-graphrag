@@ -7,7 +7,7 @@
 | --- | --- |
 | 비즈니스 | 저장소를 처음 보는 사람이 어떤 기술과 구조로 만들었는지, 프로젝트가 어떻게 이어지는지 찾는다 |
 | 애플리케이션 | 수집 → 추출 → 그래프 → 에이전트 → 화면 |
-| 데이터 | 저장소 스냅샷, 확인한 저장소별 값, 삼중항 JSON(v0, v1), 확인 문항 CSV |
+| 데이터 | 저장소 스냅샷, 확인한 저장소별 값, 삼중항 JSON(v0, v1), 확인 문항 JSON |
 | 기술 | Python 3.12, uv, `networkx`, LangGraph, `pyvis`, 배포는 Render([D-0006](decisions/0006-deploy-demo.md)). LLM은 [D-0008](decisions/0008-llm-providers.md) |
 
 ## 데이터 흐름
@@ -97,9 +97,8 @@ repo-graphrag/
 │   ├── implementations.json  # 구현 사례의 설명, 한계, 파일, 문서
 │   ├── profiles.json         # 사람이 정한 값, 근거, 확인 여부
 │   ├── triples.json
-│   ├── gold_triples.json     # 원문을 보고 만든 정답표
-│   └── checks.csv            # 확인 문항
-├── output/                   # 전후 HTML, 화면 캡처, 문항 결과
+│   └── checks.json           # 확인 문항과 정답
+├── output/                   # 전후 HTML, 화면 캡처, evaluation/의 평가 결과
 ├── tests/
 ├── docs/
 ├── pyproject.toml, uv.lock
