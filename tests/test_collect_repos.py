@@ -4,7 +4,7 @@
 2026-12-28  eple  처음 작성 — 저장소 수집 테스트
 2026-12-28  eple  배포 단서 테스트 추가
 2026-12-28  eple  경로 목록 테스트 추가
-2026-12-28  eple  생성일과 저장하지 않을 경로 테스트 추가
+2026-12-28  eple  생성일 테스트 추가
 """
 
 import json
@@ -86,10 +86,9 @@ def test_paths_skip_binary_files():
     assert got["paths"] == ["a.py"]
 
 
-def test_created_date_and_hidden_paths():
-    files = {"docs/review-someone.md": "", "docs/review.md": ""}
-    got = c.collect_one("me", "demo", SHA, fake(files=files), r"^docs/review-[^/]+\.md$")
-    assert got["paths"] == ["docs/review.md"] and got["created_at"] == "2026-11-01T16:00:00Z"
+def test_created_date():
+    got = c.collect_one("me", "demo", SHA, fake())
+    assert got["created_at"] == "2026-11-01T16:00:00Z"
 
 
 def test_strange_package_names_are_dropped():
@@ -103,8 +102,6 @@ def test_strange_package_names_are_dropped():
     {"owner": "me", "repos": [{"name": "../secret"}]},
     {"owner": "me", "repos": [{"name": "a"}, {"name": "a"}]},
     {"owner": "me", "repos": [{"name": "a", "sha": "main"}]},
-    {"owner": "me", "repos": [{"name": "a", "hide": "("}]},
-    {"owner": "me", "repos": [{"name": "a", "hide": ["x"]}]},
 ])
 def test_bad_allowlist(tmp_path, data):
     path = tmp_path / "repos.json"

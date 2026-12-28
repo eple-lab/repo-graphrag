@@ -12,6 +12,7 @@
 이력
 2026-12-28  eple  처음 작성 — Gradio 결과 확인 화면
 2026-12-28  eple  새 그래프 그리기에 맞춤(관계 이름과 높이를 render_html에 맡김)
+2026-12-29  eple  부분 그래프의 선에도 근거 파일을 넘김
 """
 
 from __future__ import annotations
@@ -132,7 +133,7 @@ def fact_graph(facts: list[dict]) -> nx.MultiDiGraph:
         if f.get("t_type") in KINDS:
             tail = (f["t_type"], str(f["t"]))
             graph.add_node(tail)
-            graph.add_edge(head, tail, key=f["r"])
+            graph.add_edge(head, tail, key=f["r"], source=f.get("source"))
     return graph
 
 

@@ -214,6 +214,8 @@ KINDS = json.loads((Path(__file__).parents[1] / "data" / "doc_kinds.json").read_
     ("docs/decisions/0006-prompt-injection-defense.md", "결정 기록"), ("docs/decisions/0003-llm-providers.md", "결정 기록"),
     ("docs/01-prd.md", "기획·PRD"), ("docs/SECURITY.md", "보안 문서"), ("docs/17-security-test-plan.md", "보안 문서"),
     ("docs/08-open-questions.md", "열린 질문"), ("docs/11-api-contract.md", "데이터·API"), ("AGENTS.md", "AI 작업 지침"),
+    ("docs/records/ai-usage-x.md", "AI 활용 기록"), ("docs/08-token-usage.md", "AI 활용 기록"), ("docs/usage.md", "실행·배포"),
+    ("docs/records/review-x.md", "테스트 문서"), ("docs/review.md", None),
     ("README.md", None), ("src/security.py", None), ("docs/_template.md", None), ("docs/poc/_template.md", None),
     ("poc/results/poc01.json", None), ("tests/fixtures/prd.md", None), ("docs/03-routing.md", None)])
 def test_document_kinds(path, kind):

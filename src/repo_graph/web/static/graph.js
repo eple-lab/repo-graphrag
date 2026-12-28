@@ -7,7 +7,8 @@
  * 4. 자리를 잡은 뒤 화면 비율에 맞춰 벌리고, 겹친 이름을 밀어낸다.
  * 5. 누른 노드의 이름을 Ctrl+C나 단추로 복사한다. 글자를 끌어 고른 것이 있으면 원래대로 그것을 복사한다.
  * 6. '움직이기'를 누른 동안만 물리 계산을 켠다. 다시 누르면 전후를 비교할 수 있게 원래 자리로 돌린다.
- * 7. 글자는 textContent로만 넣는다.
+ * 7. 선을 누르면 그 관계를 어느 파일에서 알았는지 보여 주고, 고정한 커밋의 GitHub 파일로 잇는다.
+ * 8. 글자는 textContent로만 넣는다.
  *
  * 근거: docs/decisions/0012-language-as-toggle.md, 0013-all-public-repos.md
  *
@@ -17,6 +18,7 @@
  * 2026-12-28  eple  전체 선택·해제, 이름 복사, 모든 노드에 안내 칸, 상세 보기를 단추 모양으로
  * 2026-12-28  eple  이어진 프로젝트를 누를 수 있는 태그로, 단추 간격 정리
  * 2026-12-29  eple  움직이기 단추 추가
+ * 2026-12-29  eple  선을 누르면 근거 파일 보기 추가
  */
 (async () => {
   const root = document.getElementById("graph");
@@ -123,14 +125,17 @@
   root.replaceChildren(bar, legend, make("p", { className: "note", textContent: data.note, hidden: !data.note }),
     make("div", { className: "stage" }, canvas, card));
 
+  const edgeById = new Map(data.edges.map((e) => [e.id, e]));
   let focus = "";
+  let chosen = ""; // 누른 선
+  let copyText = "";
   let ready = false;
   let near = new Set();
 
   const labelColor = () => getComputedStyle(root).getPropertyValue("--label").trim() || "#1c2733";
   const nodeStyle = (n) => {
     const big = n.kind === "Repo" || n.kind === "Implementation";
-    const dim = focus && !near.has(n.id);
+    const dim = (focus || chosen) && !near.has(n.id);
     const color = data.kinds[n.kind].color;
     const border = n.kind === "Repo" ? "#7fa7cf" : color;
     return {
@@ -141,15 +146,15 @@
     };
   };
   const edgeStyle = (e) => {
-    const lit = !focus || e.from === focus || e.to === focus;
+    const lit = chosen ? e.id === chosen : !focus || e.from === focus || e.to === focus;
     const color = e.new ? "#e07b39" : e.weak ? "#9aa5b1" : "#8c9cb0";
-    return { id: e.id, width: e.new ? 2.5 : e.weak ? 0.7 : 1, color: { color, highlight: color, hover: color, opacity: !lit ? 0.06 : e.weak ? 0.5 : 0.8 } };
+    return { id: e.id, width: e.id === chosen ? 4 : e.new ? 2.5 : e.weak ? 0.7 : 1, color: { color, highlight: color, hover: color, opacity: !lit ? 0.06 : e.id === chosen ? 1 : e.weak ? 0.5 : 0.8 } };
   };
   const visNode = (n) => ({
     ...nodeStyle(n), label: n.label, title: `${data.kinds[n.kind].label}: ${n.name}`,
     shape: n.kind === "Repo" || n.kind === "Implementation" ? "box" : n.kind === "Helper" ? "diamond" : "dot", size: 12,
   });
-  const visEdge = (e) => ({ ...edgeStyle(e), from: e.from, to: e.to, title: e.title, arrows: "to" });
+  const visEdge = (e) => ({ ...edgeStyle(e), from: e.from, to: e.to, title: `${e.title} · 누르면 근거`, arrows: "to" });
 
   const nodes = new vis.DataSet(data.nodes.filter(shown).map(visNode));
   const edges = new vis.DataSet(data.edges.filter(visible).map(visEdge));
@@ -251,7 +256,9 @@
   let home = {}; // 움직이기 전의 자리
   const redraw = () => {
     if (focus && !shown(byId.get(focus))) close();
-    near = new Set(focus ? [focus] : []);
+    if (chosen && !visible(edgeById.get(chosen))) close();
+    const line = edgeById.get(chosen);
+    near = new Set(line ? [line.from, line.to] : focus ? [focus] : []);
     if (focus) {
       for (const e of data.edges.filter(visible)) {
         if (e.from === focus) near.add(e.to);
@@ -281,11 +288,14 @@
 
   const select = (id) => {
     focus = byId.has(id) ? id : "";
+    chosen = "";
     const info = data.cards[id] ?? (focus ? plainCard(byId.get(id)) : null);
     copied.textContent = "";
     card.hidden = !info;
     if (chooser) chooser.value = projects.some((n) => n.id === focus) ? focus : "";
     if (info) {
+      copier.textContent = "이름 복사";
+      copyText = byId.get(id).name;
       title.textContent = info.title;
       body.replaceChildren(...info.lines.map((text) => make("p", { textContent: text })),
         ...(info.chips?.length ? [make("div", { className: "chips" }, ...info.chips.map(chip))] : []));
@@ -296,9 +306,32 @@
     }
     redraw();
   };
+
+  /** 누른 선의 관계와 근거 파일. 주소는 github.com만 연다. */
+  const selectLine = (id) => {
+    const e = edgeById.get(id);
+    if (!e) return;
+    focus = "";
+    chosen = id;
+    if (chooser) chooser.value = "";
+    title.textContent = `${byId.get(e.from).label} → ${byId.get(e.to).label}`;
+    const lines = [`관계: ${e.title}`, ...(e.method ? [e.method] : []), ...(e.packages.length ? [`패키지 이름: ${e.packages.join(", ")}`] : []),
+      e.sources.length > 1 ? `근거 파일 ${e.sources.length}개` : e.sources.length ? "근거" : "근거 기록 없음"];
+    body.replaceChildren(...lines.map((text) => make("p", { textContent: text })),
+      make("ul", { className: "sources" }, ...e.sources.map((s) => make("li", {}, s.url?.startsWith("https://github.com/")
+        ? make("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", textContent: s.path }) : s.path))));
+    more.hidden = true;
+    copier.textContent = "경로 복사";
+    copyText = e.sources.map((s) => `${e.repo}/${s.path}`).join("\n");
+    copied.textContent = "";
+    card.hidden = false;
+    card.scrollTop = 0;
+    redraw();
+  };
   let opener = null;
   function close() {
     focus = "";
+    chosen = "";
     card.hidden = true;
     if (chooser) chooser.value = "";
     if (opener) opener.focus();
@@ -343,8 +376,13 @@
     if (!ready) return;
     opener = null;
     if (event.nodes[0]) select(event.nodes[0]);
+    else if (event.edges[0]) selectLine(event.edges[0]);
     else dismiss();
   });
+  for (const what of ["Node", "Edge"]) {
+    network.on(`hover${what}`, () => { canvas.style.cursor = "pointer"; });
+    network.on(`blur${what}`, () => { canvas.style.cursor = ""; });
+  }
   if (chooser) {
     chooser.addEventListener("change", () => {
       if (!ready) return;
@@ -363,10 +401,10 @@
   closer.addEventListener("click", dismiss);
   // 붙여 넣기 권한을 묻지 않도록 브라우저의 복사 동작에 이름만 실어 보낸다
   document.addEventListener("copy", (event) => {
-    if (!focus || String(getSelection()) || event.target.closest?.("input, textarea")) return;
-    event.clipboardData.setData("text/plain", byId.get(focus).name);
+    if (!(focus || chosen) || String(getSelection()) || event.target.closest?.("input, textarea")) return;
+    event.clipboardData.setData("text/plain", copyText);
     event.preventDefault();
-    copied.textContent = `복사했어요: ${byId.get(focus).name}`;
+    copied.textContent = `복사했어요: ${copyText}`;
   });
   copier.addEventListener("click", () => {
     getSelection().removeAllRanges();

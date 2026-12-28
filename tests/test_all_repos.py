@@ -4,11 +4,10 @@
 
 이력
 2026-12-28  eple  처음 작성 — 23개 데이터 테스트
-2026-12-28  eple  문서 종류, 생성일, 다른 사람 아이디 확인 추가
+2026-12-28  eple  문서 종류와 생성일 확인 추가
 """
 
 import json
-import re
 from pathlib import Path
 
 import networkx as nx
@@ -18,7 +17,7 @@ from repo_graph.domain.schema import WEAK
 from repo_graph.graph.query import run_plan
 from repo_graph.graph.search import search
 from repo_graph.graph.store import load_graph
-from repo_graph.viz.render import cards
+from repo_graph.viz.render import cards, graph_data
 from repo_graph.web.server import more_link
 
 DATA = Path(__file__).parents[1] / "data"
@@ -29,8 +28,8 @@ REPOS = {n for k, n in V1 if k == "Repo"}
 def test_sizes():
     assert len(REPOS) == 23 and (V0.number_of_nodes(), V0.number_of_edges()) == (77, 146)
     base = load_graph(DATA / "triples.json", "v1")
-    assert (base.number_of_nodes(), base.number_of_edges()) == (145, 426)
-    assert (V1.number_of_nodes(), V1.number_of_edges()) == (145 + 314, 426 + 395)
+    assert (base.number_of_nodes(), base.number_of_edges()) == (146, 428)
+    assert (V1.number_of_nodes(), V1.number_of_edges()) == (146 + 315, 428 + 396)
 
 
 def test_snapshots_match_the_allow_list_and_hold_no_text():
@@ -100,7 +99,7 @@ def test_check_questions_have_reachable_answers():
 
 def test_documents_mockups_and_pocs():
     users = lambda name: {n for _, n in V1.predecessors(("DocKind", name))}
-    assert users("PoC") == {"cue-route", "task-hive"}
+    assert users("PoC") == {"cue-route", "pack-flow", "task-hive"}
     assert users("목업·시안") == {"book-paper-library", "context-lab", "cue-route", "pack-flow"}
     assert len(users("보안 문서")) == 11 and len(users("기획·PRD")) == 19
     snaps = {p.stem: set(json.loads(p.read_text("utf-8"))["paths"]) for p in (DATA / "snapshot").glob("*.json")}
@@ -120,12 +119,17 @@ def test_cards_show_dates_and_own_work():
     cue = info["Repo:cue-route"]
     assert "저장소 생성일: 2026-12-23" in cue["lines"] and any(line.startswith("PoC: 파일") for line in cue["lines"])
     assert "저장소 생성일: 2026-12-08" in info["Repo:json-viewer"]["lines"]
-    assert info["DocKind:PoC"]["href"] == "/#DocKind%3APoC" and info["DocKind:PoC"]["chips"] == ["Repo:cue-route", "Repo:task-hive"]
+    assert info["DocKind:PoC"]["href"] == "/#DocKind%3APoC" and info["DocKind:PoC"]["chips"] == ["Repo:cue-route", "Repo:pack-flow", "Repo:task-hive"]
     assert info["Tech:React"]["href"] is None
 
 
-def test_personal_records_of_teammates_are_left_out():
-    """팀원 아이디가 붙은 기록은 경로도 남기지 않는다. 아이디 자체는 여기에 적지 않는다."""
-    item = next(r for r in json.loads((DATA / "repos.json").read_text("utf-8"))["repos"] if r["name"] == "pack-flow")
-    paths = json.loads((DATA / "snapshot" / "pack-flow.json").read_text("utf-8"))["paths"]
-    assert not [p for p in paths if re.search(item["hide"], p)] and "docs/records/ai-cases.md" in paths
+def test_every_line_has_evidence_to_open():
+    """선을 누르면 보일 근거. 파일이 아닌 것은 언어 API뿐이고, 파일은 모두 고정한 커밋의 주소로 열린다."""
+    shas = {r["name"]: r["sha"] for r in json.loads((DATA / "repos.json").read_text("utf-8"))["repos"]}
+    for edge in graph_data(V1)["edges"]:
+        assert edge["sources"], edge
+        for source in edge["sources"]:
+            if source["url"] is None:
+                assert source["path"] == "GitHub 언어 API"
+            else:
+                assert source["url"].startswith(f"https://github.com/eple-lab/{edge['repo']}/blob/{shas[edge['repo']]}/")

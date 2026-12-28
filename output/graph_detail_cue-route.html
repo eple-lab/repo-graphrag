@@ -9,7 +9,8 @@
    이력
    2026-12-28  eple  처음 작성
    2026-12-28  eple  상세 보기를 단추 모양으로, 전체 선택·해제와 복사 알림 모양
-   2026-12-28  eple  프로젝트 태그 모양, 글과 단추 사이 간격 */
+   2026-12-28  eple  프로젝트 태그 모양, 글과 단추 사이 간격
+   2026-12-29  eple  선의 근거 파일 목록 */
 #graph { --label: var(--text, #1c2733); display: flex; flex-direction: column; min-width: 0; }
 #graph [hidden] { display: none !important; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-height: 32px; font-size: 14px; }
@@ -40,6 +41,9 @@
 #card .chip { font-size: 13px; line-height: 1.5; padding: 2px 11px; border: 1px solid rgba(20, 184, 166, .45); border-radius: 999px;
   background: rgba(20, 184, 166, .1); color: var(--text, #1c2733); }
 #card button.chip:hover { background: rgba(20, 184, 166, .24); }
+#card .sources { margin: 4px 0 0; padding-left: 18px; }
+#card .sources li { margin: 4px 0; }
+#card .sources a { color: var(--mint, #0b7f75); }
 #card .copied:empty { margin: 0; }
 #card .copied { margin: 8px 0 0; font-size: 13px; color: var(--mint, #0b7f75); }
 .picks .all { display: inline-flex; gap: 6px; }
@@ -54,7 +58,7 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
 <nav><a href="graph_v1.html">← 전체 그래프로</a></nav>
 <h1>구현 사례 층: cue-route</h1>
 <div id="graph"></div>
-<script type="application/json" id="graph-data">{"nodes": [{"id": "Document:cue-route/docs/04-evaluation.md", "kind": "Document", "label": "docs/04-evaluation.md", "name": "cue-route/docs/04-evaluation.md", "shared": false}, {"id": "Document:cue-route/docs/05-security.md", "kind": "Document", "label": "docs/05-security.md", "name": "cue-route/docs/05-security.md", "shared": false}, {"id": "Document:cue-route/docs/09-models.md", "kind": "Document", "label": "docs/09-models.md", "name": "cue-route/docs/09-models.md", "shared": false}, {"id": "Document:cue-route/docs/decisions/0009-router-candidates.md", "kind": "Document", "label": "decisions/0009-router-candidates.md", "name": "cue-route/docs/decisions/0009-router-candidates.md", "shared": false}, {"id": "Document:cue-route/docs/decisions/0014-demo-scope.md", "kind": "Document", "label": "decisions/0014-demo-scope.md", "name": "cue-route/docs/decisions/0014-demo-scope.md", "shared": false}, {"id": "Document:cue-route/docs/decisions/0016-evalset-in-two-rounds.md", "kind": "Document", "label": "decisions/0016-evalset-in-two-rounds.md", "name": "cue-route/docs/decisions/0016-evalset-in-two-rounds.md", "shared": false}, {"id": "Feature:LLM 성능 평가", "kind": "Feature", "label": "LLM 성능 평가", "name": "LLM 성능 평가", "shared": false}, {"id": "Feature:LLM 제공자 바꾸기", "kind": "Feature", "label": "LLM 제공자 바꾸기", "name": "LLM 제공자 바꾸기", "shared": false}, {"id": "Feature:문장 분류 라우터", "kind": "Feature", "label": "문장 분류 라우터", "name": "문장 분류 라우터", "shared": false}, {"id": "Feature:서버 없는 공개 데모", "kind": "Feature", "label": "서버 없는 공개 데모", "name": "서버 없는 공개 데모", "shared": false}, {"id": "Feature:프롬프트 인젝션 방어", "kind": "Feature", "label": "프롬프트 인젝션 방어", "name": "프롬프트 인젝션 방어", "shared": false}, {"id": "File:cue-route/.github/workflows/pages.yml", "kind": "File", "label": "workflows/pages.yml", "name": "cue-route/.github/workflows/pages.yml", "shared": false}, {"id": "File:cue-route/scripts/evaluate.py", "kind": "File", "label": "scripts/evaluate.py", "name": "cue-route/scripts/evaluate.py", "shared": false}, {"id": "File:cue-route/scripts/record_demo.py", "kind": "File", "label": "scripts/record_demo.py", "name": "cue-route/scripts/record_demo.py", "shared": false}, {"id": "File:cue-route/src/cue_route/injection.py", "kind": "File", "label": "cue_route/injection.py", "name": "cue-route/src/cue_route/injection.py", "shared": false}, {"id": "File:cue-route/src/cue_route/llm/base.py", "kind": "File", "label": "llm/base.py", "name": "cue-route/src/cue_route/llm/base.py", "shared": false}, {"id": "File:cue-route/src/cue_route/llm/claude_cli.py", "kind": "File", "label": "llm/claude_cli.py", "name": "cue-route/src/cue_route/llm/claude_cli.py", "shared": false}, {"id": "File:cue-route/src/cue_route/llm/google_api.py", "kind": "File", "label": "llm/google_api.py", "name": "cue-route/src/cue_route/llm/google_api.py", "shared": false}, {"id": "File:cue-route/src/cue_route/metrics.py", "kind": "File", "label": "cue_route/metrics.py", "name": "cue-route/src/cue_route/metrics.py", "shared": false}, {"id": "File:cue-route/src/cue_route/routers/__init__.py", "kind": "File", "label": "routers/__init__.py", "name": "cue-route/src/cue_route/routers/__init__.py", "shared": false}, {"id": "File:cue-route/src/cue_route/routers/decisions.py", "kind": "File", "label": "routers/decisions.py", "name": "cue-route/src/cue_route/routers/decisions.py", "shared": false}, {"id": "Implementation:cue-route · LLM 성능 평가", "kind": "Implementation", "label": "cue-route · LLM 성능 평가", "name": "cue-route · LLM 성능 평가", "shared": true}, {"id": "Implementation:cue-route · LLM 제공자 바꾸기", "kind": "Implementation", "label": "cue-route · LLM 제공자 바꾸기", "name": "cue-route · LLM 제공자 바꾸기", "shared": true}, {"id": "Implementation:cue-route · 문장 분류 라우터", "kind": "Implementation", "label": "cue-route · 문장 분류 라우터", "name": "cue-route · 문장 분류 라우터", "shared": true}, {"id": "Implementation:cue-route · 서버 없는 공개 데모", "kind": "Implementation", "label": "cue-route · 서버 없는 공개 데모", "name": "cue-route · 서버 없는 공개 데모", "shared": true}, {"id": "Implementation:cue-route · 프롬프트 인젝션 방어", "kind": "Implementation", "label": "cue-route · 프롬프트 인젝션 방어", "name": "cue-route · 프롬프트 인젝션 방어", "shared": true}, {"id": "Repo:cue-route", "kind": "Repo", "label": "cue-route", "name": "cue-route", "shared": true}], "edges": [{"id": "e0", "from": "Implementation:cue-route · LLM 성능 평가", "to": "Document:cue-route/docs/04-evaluation.md", "title": "이유 문서", "new": false, "weak": false}, {"id": "e1", "from": "Implementation:cue-route · LLM 성능 평가", "to": "Document:cue-route/docs/decisions/0016-evalset-in-two-rounds.md", "title": "이유 문서", "new": false, "weak": false}, {"id": "e2", "from": "Implementation:cue-route · LLM 성능 평가", "to": "Feature:LLM 성능 평가", "title": "기능", "new": false, "weak": false}, {"id": "e3", "from": "Implementation:cue-route · LLM 성능 평가", "to": "File:cue-route/scripts/evaluate.py", "title": "파일", "new": false, "weak": false}, {"id": "e4", "from": "Implementation:cue-route · LLM 성능 평가", "to": "File:cue-route/src/cue_route/metrics.py", "title": "파일", "new": false, "weak": false}, {"id": "e5", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "Document:cue-route/docs/09-models.md", "title": "이유 문서", "new": false, "weak": false}, {"id": "e6", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "Feature:LLM 제공자 바꾸기", "title": "기능", "new": false, "weak": false}, {"id": "e7", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "File:cue-route/src/cue_route/llm/base.py", "title": "파일", "new": false, "weak": false}, {"id": "e8", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "File:cue-route/src/cue_route/llm/claude_cli.py", "title": "파일", "new": false, "weak": false}, {"id": "e9", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "File:cue-route/src/cue_route/llm/google_api.py", "title": "파일", "new": false, "weak": false}, {"id": "e10", "from": "Implementation:cue-route · 문장 분류 라우터", "to": "Document:cue-route/docs/decisions/0009-router-candidates.md", "title": "이유 문서", "new": false, "weak": false}, {"id": "e11", "from": "Implementation:cue-route · 문장 분류 라우터", "to": "Feature:문장 분류 라우터", "title": "기능", "new": false, "weak": false}, {"id": "e12", "from": "Implementation:cue-route · 문장 분류 라우터", "to": "File:cue-route/src/cue_route/routers/__init__.py", "title": "파일", "new": false, "weak": false}, {"id": "e13", "from": "Implementation:cue-route · 문장 분류 라우터", "to": "File:cue-route/src/cue_route/routers/decisions.py", "title": "파일", "new": false, "weak": false}, {"id": "e14", "from": "Implementation:cue-route · 서버 없는 공개 데모", "to": "Document:cue-route/docs/decisions/0014-demo-scope.md", "title": "이유 문서", "new": false, "weak": false}, {"id": "e15", "from": "Implementation:cue-route · 서버 없는 공개 데모", "to": "Feature:서버 없는 공개 데모", "title": "기능", "new": false, "weak": false}, {"id": "e16", "from": "Implementation:cue-route · 서버 없는 공개 데모", "to": "File:cue-route/.github/workflows/pages.yml", "title": "파일", "new": false, "weak": false}, {"id": "e17", "from": "Implementation:cue-route · 서버 없는 공개 데모", "to": "File:cue-route/scripts/record_demo.py", "title": "파일", "new": false, "weak": false}, {"id": "e18", "from": "Implementation:cue-route · 프롬프트 인젝션 방어", "to": "Document:cue-route/docs/05-security.md", "title": "이유 문서", "new": false, "weak": false}, {"id": "e19", "from": "Implementation:cue-route · 프롬프트 인젝션 방어", "to": "Feature:프롬프트 인젝션 방어", "title": "기능", "new": false, "weak": false}, {"id": "e20", "from": "Implementation:cue-route · 프롬프트 인젝션 방어", "to": "File:cue-route/src/cue_route/injection.py", "title": "파일", "new": false, "weak": false}, {"id": "e21", "from": "Implementation:cue-route · 프롬프트 인젝션 방어", "to": "File:cue-route/src/cue_route/llm/base.py", "title": "파일", "new": false, "weak": false}, {"id": "e22", "from": "Repo:cue-route", "to": "Implementation:cue-route · LLM 성능 평가", "title": "구현 사례", "new": false, "weak": false}, {"id": "e23", "from": "Repo:cue-route", "to": "Implementation:cue-route · LLM 제공자 바꾸기", "title": "구현 사례", "new": false, "weak": false}, {"id": "e24", "from": "Repo:cue-route", "to": "Implementation:cue-route · 문장 분류 라우터", "title": "구현 사례", "new": false, "weak": false}, {"id": "e25", "from": "Repo:cue-route", "to": "Implementation:cue-route · 서버 없는 공개 데모", "title": "구현 사례", "new": false, "weak": false}, {"id": "e26", "from": "Repo:cue-route", "to": "Implementation:cue-route · 프롬프트 인젝션 방어", "title": "구현 사례", "new": false, "weak": false}], "note": "", "spring": 170, "single": false, "kinds": {"Repo": {"label": "프로젝트", "color": "#1f4e79"}, "Implementation": {"label": "구현 사례", "color": "#e07b39"}, "Feature": {"label": "기능", "color": "#5b9a68"}, "File": {"label": "파일", "color": "#b0b7bf"}, "Document": {"label": "이유 문서", "color": "#d4a72c"}}, "toggles": {}, "cards": {}}</script>
+<script type="application/json" id="graph-data">{"nodes": [{"id": "Document:cue-route/docs/04-evaluation.md", "kind": "Document", "label": "docs/04-evaluation.md", "name": "cue-route/docs/04-evaluation.md", "shared": false}, {"id": "Document:cue-route/docs/05-security.md", "kind": "Document", "label": "docs/05-security.md", "name": "cue-route/docs/05-security.md", "shared": false}, {"id": "Document:cue-route/docs/09-models.md", "kind": "Document", "label": "docs/09-models.md", "name": "cue-route/docs/09-models.md", "shared": false}, {"id": "Document:cue-route/docs/decisions/0009-router-candidates.md", "kind": "Document", "label": "decisions/0009-router-candidates.md", "name": "cue-route/docs/decisions/0009-router-candidates.md", "shared": false}, {"id": "Document:cue-route/docs/decisions/0014-demo-scope.md", "kind": "Document", "label": "decisions/0014-demo-scope.md", "name": "cue-route/docs/decisions/0014-demo-scope.md", "shared": false}, {"id": "Document:cue-route/docs/decisions/0016-evalset-in-two-rounds.md", "kind": "Document", "label": "decisions/0016-evalset-in-two-rounds.md", "name": "cue-route/docs/decisions/0016-evalset-in-two-rounds.md", "shared": false}, {"id": "Feature:LLM 성능 평가", "kind": "Feature", "label": "LLM 성능 평가", "name": "LLM 성능 평가", "shared": false}, {"id": "Feature:LLM 제공자 바꾸기", "kind": "Feature", "label": "LLM 제공자 바꾸기", "name": "LLM 제공자 바꾸기", "shared": false}, {"id": "Feature:문장 분류 라우터", "kind": "Feature", "label": "문장 분류 라우터", "name": "문장 분류 라우터", "shared": false}, {"id": "Feature:서버 없는 공개 데모", "kind": "Feature", "label": "서버 없는 공개 데모", "name": "서버 없는 공개 데모", "shared": false}, {"id": "Feature:프롬프트 인젝션 방어", "kind": "Feature", "label": "프롬프트 인젝션 방어", "name": "프롬프트 인젝션 방어", "shared": false}, {"id": "File:cue-route/.github/workflows/pages.yml", "kind": "File", "label": "workflows/pages.yml", "name": "cue-route/.github/workflows/pages.yml", "shared": false}, {"id": "File:cue-route/scripts/evaluate.py", "kind": "File", "label": "scripts/evaluate.py", "name": "cue-route/scripts/evaluate.py", "shared": false}, {"id": "File:cue-route/scripts/record_demo.py", "kind": "File", "label": "scripts/record_demo.py", "name": "cue-route/scripts/record_demo.py", "shared": false}, {"id": "File:cue-route/src/cue_route/injection.py", "kind": "File", "label": "cue_route/injection.py", "name": "cue-route/src/cue_route/injection.py", "shared": false}, {"id": "File:cue-route/src/cue_route/llm/base.py", "kind": "File", "label": "llm/base.py", "name": "cue-route/src/cue_route/llm/base.py", "shared": false}, {"id": "File:cue-route/src/cue_route/llm/claude_cli.py", "kind": "File", "label": "llm/claude_cli.py", "name": "cue-route/src/cue_route/llm/claude_cli.py", "shared": false}, {"id": "File:cue-route/src/cue_route/llm/google_api.py", "kind": "File", "label": "llm/google_api.py", "name": "cue-route/src/cue_route/llm/google_api.py", "shared": false}, {"id": "File:cue-route/src/cue_route/metrics.py", "kind": "File", "label": "cue_route/metrics.py", "name": "cue-route/src/cue_route/metrics.py", "shared": false}, {"id": "File:cue-route/src/cue_route/routers/__init__.py", "kind": "File", "label": "routers/__init__.py", "name": "cue-route/src/cue_route/routers/__init__.py", "shared": false}, {"id": "File:cue-route/src/cue_route/routers/decisions.py", "kind": "File", "label": "routers/decisions.py", "name": "cue-route/src/cue_route/routers/decisions.py", "shared": false}, {"id": "Implementation:cue-route · LLM 성능 평가", "kind": "Implementation", "label": "cue-route · LLM 성능 평가", "name": "cue-route · LLM 성능 평가", "shared": true}, {"id": "Implementation:cue-route · LLM 제공자 바꾸기", "kind": "Implementation", "label": "cue-route · LLM 제공자 바꾸기", "name": "cue-route · LLM 제공자 바꾸기", "shared": true}, {"id": "Implementation:cue-route · 문장 분류 라우터", "kind": "Implementation", "label": "cue-route · 문장 분류 라우터", "name": "cue-route · 문장 분류 라우터", "shared": true}, {"id": "Implementation:cue-route · 서버 없는 공개 데모", "kind": "Implementation", "label": "cue-route · 서버 없는 공개 데모", "name": "cue-route · 서버 없는 공개 데모", "shared": true}, {"id": "Implementation:cue-route · 프롬프트 인젝션 방어", "kind": "Implementation", "label": "cue-route · 프롬프트 인젝션 방어", "name": "cue-route · 프롬프트 인젝션 방어", "shared": true}, {"id": "Repo:cue-route", "kind": "Repo", "label": "cue-route", "name": "cue-route", "shared": true}], "edges": [{"id": "e0", "from": "Implementation:cue-route · LLM 성능 평가", "to": "Document:cue-route/docs/04-evaluation.md", "title": "이유 문서", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "docs/04-evaluation.md", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/04-evaluation.md"}]}, {"id": "e1", "from": "Implementation:cue-route · LLM 성능 평가", "to": "Document:cue-route/docs/decisions/0016-evalset-in-two-rounds.md", "title": "이유 문서", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "docs/decisions/0016-evalset-in-two-rounds.md", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/decisions/0016-evalset-in-two-rounds.md"}]}, {"id": "e2", "from": "Implementation:cue-route · LLM 성능 평가", "to": "Feature:LLM 성능 평가", "title": "기능", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/metrics.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/metrics.py"}]}, {"id": "e3", "from": "Implementation:cue-route · LLM 성능 평가", "to": "File:cue-route/scripts/evaluate.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "scripts/evaluate.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/scripts/evaluate.py"}]}, {"id": "e4", "from": "Implementation:cue-route · LLM 성능 평가", "to": "File:cue-route/src/cue_route/metrics.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/metrics.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/metrics.py"}]}, {"id": "e5", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "Document:cue-route/docs/09-models.md", "title": "이유 문서", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "docs/09-models.md", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/09-models.md"}]}, {"id": "e6", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "Feature:LLM 제공자 바꾸기", "title": "기능", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/llm/base.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/llm/base.py"}]}, {"id": "e7", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "File:cue-route/src/cue_route/llm/base.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/llm/base.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/llm/base.py"}]}, {"id": "e8", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "File:cue-route/src/cue_route/llm/claude_cli.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/llm/claude_cli.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/llm/claude_cli.py"}]}, {"id": "e9", "from": "Implementation:cue-route · LLM 제공자 바꾸기", "to": "File:cue-route/src/cue_route/llm/google_api.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/llm/google_api.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/llm/google_api.py"}]}, {"id": "e10", "from": "Implementation:cue-route · 문장 분류 라우터", "to": "Document:cue-route/docs/decisions/0009-router-candidates.md", "title": "이유 문서", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "docs/decisions/0009-router-candidates.md", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/decisions/0009-router-candidates.md"}]}, {"id": "e11", "from": "Implementation:cue-route · 문장 분류 라우터", "to": "Feature:문장 분류 라우터", "title": "기능", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/routers/__init__.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/routers/__init__.py"}]}, {"id": "e12", "from": "Implementation:cue-route · 문장 분류 라우터", "to": "File:cue-route/src/cue_route/routers/__init__.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/routers/__init__.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/routers/__init__.py"}]}, {"id": "e13", "from": "Implementation:cue-route · 문장 분류 라우터", "to": "File:cue-route/src/cue_route/routers/decisions.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/routers/decisions.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/routers/decisions.py"}]}, {"id": "e14", "from": "Implementation:cue-route · 서버 없는 공개 데모", "to": "Document:cue-route/docs/decisions/0014-demo-scope.md", "title": "이유 문서", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "docs/decisions/0014-demo-scope.md", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/decisions/0014-demo-scope.md"}]}, {"id": "e15", "from": "Implementation:cue-route · 서버 없는 공개 데모", "to": "Feature:서버 없는 공개 데모", "title": "기능", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": ".github/workflows/pages.yml", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/.github/workflows/pages.yml"}]}, {"id": "e16", "from": "Implementation:cue-route · 서버 없는 공개 데모", "to": "File:cue-route/.github/workflows/pages.yml", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": ".github/workflows/pages.yml", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/.github/workflows/pages.yml"}]}, {"id": "e17", "from": "Implementation:cue-route · 서버 없는 공개 데모", "to": "File:cue-route/scripts/record_demo.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "scripts/record_demo.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/scripts/record_demo.py"}]}, {"id": "e18", "from": "Implementation:cue-route · 프롬프트 인젝션 방어", "to": "Document:cue-route/docs/05-security.md", "title": "이유 문서", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "docs/05-security.md", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/05-security.md"}]}, {"id": "e19", "from": "Implementation:cue-route · 프롬프트 인젝션 방어", "to": "Feature:프롬프트 인젝션 방어", "title": "기능", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/injection.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/injection.py"}]}, {"id": "e20", "from": "Implementation:cue-route · 프롬프트 인젝션 방어", "to": "File:cue-route/src/cue_route/injection.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/injection.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/injection.py"}]}, {"id": "e21", "from": "Implementation:cue-route · 프롬프트 인젝션 방어", "to": "File:cue-route/src/cue_route/llm/base.py", "title": "파일", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/llm/base.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/llm/base.py"}]}, {"id": "e22", "from": "Repo:cue-route", "to": "Implementation:cue-route · LLM 성능 평가", "title": "구현 사례", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/metrics.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/metrics.py"}]}, {"id": "e23", "from": "Repo:cue-route", "to": "Implementation:cue-route · LLM 제공자 바꾸기", "title": "구현 사례", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/llm/base.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/llm/base.py"}]}, {"id": "e24", "from": "Repo:cue-route", "to": "Implementation:cue-route · 문장 분류 라우터", "title": "구현 사례", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/routers/__init__.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/routers/__init__.py"}]}, {"id": "e25", "from": "Repo:cue-route", "to": "Implementation:cue-route · 서버 없는 공개 데모", "title": "구현 사례", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": ".github/workflows/pages.yml", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/.github/workflows/pages.yml"}]}, {"id": "e26", "from": "Repo:cue-route", "to": "Implementation:cue-route · 프롬프트 인젝션 방어", "title": "구현 사례", "new": false, "weak": false, "repo": "cue-route", "method": "원문을 읽고 사람이 확인함", "packages": [], "sources": [{"path": "src/cue_route/injection.py", "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/injection.py"}]}], "note": "", "spring": 170, "single": false, "kinds": {"Repo": {"label": "프로젝트", "color": "#1f4e79"}, "Implementation": {"label": "구현 사례", "color": "#e07b39"}, "Feature": {"label": "기능", "color": "#5b9a68"}, "File": {"label": "파일", "color": "#b0b7bf"}, "Document": {"label": "이유 문서", "color": "#d4a72c"}}, "toggles": {}, "cards": {}}</script>
 <script src="lib/vis-network.min.js"></script>
 <script>/* 그래프 화면. 사이트(/graph)에서는 /api/viz에서 받고, 저장한 HTML에서는 안에 담긴 데이터를 쓴다. vis-network의 전역 vis를 쓴다.
  *
@@ -65,7 +69,8 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
  * 4. 자리를 잡은 뒤 화면 비율에 맞춰 벌리고, 겹친 이름을 밀어낸다.
  * 5. 누른 노드의 이름을 Ctrl+C나 단추로 복사한다. 글자를 끌어 고른 것이 있으면 원래대로 그것을 복사한다.
  * 6. '움직이기'를 누른 동안만 물리 계산을 켠다. 다시 누르면 전후를 비교할 수 있게 원래 자리로 돌린다.
- * 7. 글자는 textContent로만 넣는다.
+ * 7. 선을 누르면 그 관계를 어느 파일에서 알았는지 보여 주고, 고정한 커밋의 GitHub 파일로 잇는다.
+ * 8. 글자는 textContent로만 넣는다.
  *
  * 근거: docs/decisions/0012-language-as-toggle.md, 0013-all-public-repos.md
  *
@@ -75,6 +80,7 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
  * 2026-12-28  eple  전체 선택·해제, 이름 복사, 모든 노드에 안내 칸, 상세 보기를 단추 모양으로
  * 2026-12-28  eple  이어진 프로젝트를 누를 수 있는 태그로, 단추 간격 정리
  * 2026-12-29  eple  움직이기 단추 추가
+ * 2026-12-29  eple  선을 누르면 근거 파일 보기 추가
  */
 (async () => {
   const root = document.getElementById("graph");
@@ -181,14 +187,17 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
   root.replaceChildren(bar, legend, make("p", { className: "note", textContent: data.note, hidden: !data.note }),
     make("div", { className: "stage" }, canvas, card));
 
+  const edgeById = new Map(data.edges.map((e) => [e.id, e]));
   let focus = "";
+  let chosen = ""; // 누른 선
+  let copyText = "";
   let ready = false;
   let near = new Set();
 
   const labelColor = () => getComputedStyle(root).getPropertyValue("--label").trim() || "#1c2733";
   const nodeStyle = (n) => {
     const big = n.kind === "Repo" || n.kind === "Implementation";
-    const dim = focus && !near.has(n.id);
+    const dim = (focus || chosen) && !near.has(n.id);
     const color = data.kinds[n.kind].color;
     const border = n.kind === "Repo" ? "#7fa7cf" : color;
     return {
@@ -199,15 +208,15 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
     };
   };
   const edgeStyle = (e) => {
-    const lit = !focus || e.from === focus || e.to === focus;
+    const lit = chosen ? e.id === chosen : !focus || e.from === focus || e.to === focus;
     const color = e.new ? "#e07b39" : e.weak ? "#9aa5b1" : "#8c9cb0";
-    return { id: e.id, width: e.new ? 2.5 : e.weak ? 0.7 : 1, color: { color, highlight: color, hover: color, opacity: !lit ? 0.06 : e.weak ? 0.5 : 0.8 } };
+    return { id: e.id, width: e.id === chosen ? 4 : e.new ? 2.5 : e.weak ? 0.7 : 1, color: { color, highlight: color, hover: color, opacity: !lit ? 0.06 : e.id === chosen ? 1 : e.weak ? 0.5 : 0.8 } };
   };
   const visNode = (n) => ({
     ...nodeStyle(n), label: n.label, title: `${data.kinds[n.kind].label}: ${n.name}`,
     shape: n.kind === "Repo" || n.kind === "Implementation" ? "box" : n.kind === "Helper" ? "diamond" : "dot", size: 12,
   });
-  const visEdge = (e) => ({ ...edgeStyle(e), from: e.from, to: e.to, title: e.title, arrows: "to" });
+  const visEdge = (e) => ({ ...edgeStyle(e), from: e.from, to: e.to, title: `${e.title} · 누르면 근거`, arrows: "to" });
 
   const nodes = new vis.DataSet(data.nodes.filter(shown).map(visNode));
   const edges = new vis.DataSet(data.edges.filter(visible).map(visEdge));
@@ -309,7 +318,9 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
   let home = {}; // 움직이기 전의 자리
   const redraw = () => {
     if (focus && !shown(byId.get(focus))) close();
-    near = new Set(focus ? [focus] : []);
+    if (chosen && !visible(edgeById.get(chosen))) close();
+    const line = edgeById.get(chosen);
+    near = new Set(line ? [line.from, line.to] : focus ? [focus] : []);
     if (focus) {
       for (const e of data.edges.filter(visible)) {
         if (e.from === focus) near.add(e.to);
@@ -339,11 +350,14 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
 
   const select = (id) => {
     focus = byId.has(id) ? id : "";
+    chosen = "";
     const info = data.cards[id] ?? (focus ? plainCard(byId.get(id)) : null);
     copied.textContent = "";
     card.hidden = !info;
     if (chooser) chooser.value = projects.some((n) => n.id === focus) ? focus : "";
     if (info) {
+      copier.textContent = "이름 복사";
+      copyText = byId.get(id).name;
       title.textContent = info.title;
       body.replaceChildren(...info.lines.map((text) => make("p", { textContent: text })),
         ...(info.chips?.length ? [make("div", { className: "chips" }, ...info.chips.map(chip))] : []));
@@ -354,9 +368,32 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
     }
     redraw();
   };
+
+  /** 누른 선의 관계와 근거 파일. 주소는 github.com만 연다. */
+  const selectLine = (id) => {
+    const e = edgeById.get(id);
+    if (!e) return;
+    focus = "";
+    chosen = id;
+    if (chooser) chooser.value = "";
+    title.textContent = `${byId.get(e.from).label} → ${byId.get(e.to).label}`;
+    const lines = [`관계: ${e.title}`, ...(e.method ? [e.method] : []), ...(e.packages.length ? [`패키지 이름: ${e.packages.join(", ")}`] : []),
+      e.sources.length > 1 ? `근거 파일 ${e.sources.length}개` : e.sources.length ? "근거" : "근거 기록 없음"];
+    body.replaceChildren(...lines.map((text) => make("p", { textContent: text })),
+      make("ul", { className: "sources" }, ...e.sources.map((s) => make("li", {}, s.url?.startsWith("https://github.com/")
+        ? make("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", textContent: s.path }) : s.path))));
+    more.hidden = true;
+    copier.textContent = "경로 복사";
+    copyText = e.sources.map((s) => `${e.repo}/${s.path}`).join("\n");
+    copied.textContent = "";
+    card.hidden = false;
+    card.scrollTop = 0;
+    redraw();
+  };
   let opener = null;
   function close() {
     focus = "";
+    chosen = "";
     card.hidden = true;
     if (chooser) chooser.value = "";
     if (opener) opener.focus();
@@ -401,8 +438,13 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
     if (!ready) return;
     opener = null;
     if (event.nodes[0]) select(event.nodes[0]);
+    else if (event.edges[0]) selectLine(event.edges[0]);
     else dismiss();
   });
+  for (const what of ["Node", "Edge"]) {
+    network.on(`hover${what}`, () => { canvas.style.cursor = "pointer"; });
+    network.on(`blur${what}`, () => { canvas.style.cursor = ""; });
+  }
   if (chooser) {
     chooser.addEventListener("change", () => {
       if (!ready) return;
@@ -421,10 +463,10 @@ div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-spac
   closer.addEventListener("click", dismiss);
   // 붙여 넣기 권한을 묻지 않도록 브라우저의 복사 동작에 이름만 실어 보낸다
   document.addEventListener("copy", (event) => {
-    if (!focus || String(getSelection()) || event.target.closest?.("input, textarea")) return;
-    event.clipboardData.setData("text/plain", byId.get(focus).name);
+    if (!(focus || chosen) || String(getSelection()) || event.target.closest?.("input, textarea")) return;
+    event.clipboardData.setData("text/plain", copyText);
     event.preventDefault();
-    copied.textContent = `복사했어요: ${byId.get(focus).name}`;
+    copied.textContent = `복사했어요: ${copyText}`;
   });
   copier.addEventListener("click", () => {
     getSelection().removeAllRanges();

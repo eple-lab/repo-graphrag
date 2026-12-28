@@ -14,6 +14,7 @@
 2026-12-28  eple  약한 연결 켜고 끄기, 안내 칸, 상세 화면 링크
 2026-12-28  eple  pyvis 화면을 걷어 내고, 사이트와 HTML이 같은 스크립트와 데이터를 쓰게 함
 2026-12-28  eple  문서 종류, 생성일, 안내 칸의 프로젝트 태그 추가
+2026-12-29  eple  선을 눌렀을 때 보일 근거 추가
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ import re
 from collections.abc import Callable
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 import networkx as nx
 
@@ -104,6 +106,21 @@ def cards(graph: nx.MultiDiGraph, href: Callable[[str, str], str | None] = lambd
     return out
 
 
+METHOD = {"code": "코드가 파일에서 찾음", "confirmed": "원문을 읽고 사람이 확인함", "proposed": "아직 확인받지 않은 값"}
+NOT_A_FILE = "GitHub 언어 API"
+
+
+def evidence(graph: nx.MultiDiGraph, edge: dict) -> dict:
+    """관계를 어디서 알았는지. 파일이면 고정한 커밋의 GitHub 주소를 함께 준다. 조회 결과로 만든 그래프에는 없는 값이 있다."""
+    source = edge.get("source")
+    if not source:
+        return {"repo": "", "method": "", "packages": [], "sources": []}
+    home = graph.nodes.get(("Repo", source["repo"]), {}).get("url")
+    link = lambda path: f"{home}/blob/{source['sha']}/{quote(path)}" if home and path != NOT_A_FILE else None
+    return {"repo": source["repo"], "method": METHOD.get(edge.get("method"), ""), "packages": edge.get("packages", []),
+            "sources": [{"path": path, "url": link(path)} for path in edge.get("files") or [source["path"]]]}
+
+
 def graph_data(graph: nx.MultiDiGraph, *, toggles: dict[str, bool] | None = None, single: bool = False,
                cards: dict[str, dict] | None = None, note: str = "", spring: int = 90) -> dict:
     """graph.js가 그릴 데이터. toggles는 {종류: 처음에 켤지}이고, 그래프에 없는 종류는 뺀다.
@@ -116,7 +133,7 @@ def graph_data(graph: nx.MultiDiGraph, *, toggles: dict[str, bool] | None = None
         nodes.append({"id": f"{kind}:{name}", "kind": kind, "label": short(kind, name), "name": name,
                       "shared": kind in {"Repo", "Implementation"} or len(users) > 1})
     edges = [{"id": f"e{number}", "from": ":".join(head), "to": ":".join(tail), "title": RELATION.get(rel, "기타 관계"),
-              "new": rel in NEW_RELATIONS, "weak": rel in WEAK}
+              "new": rel in NEW_RELATIONS, "weak": rel in WEAK, **evidence(graph, graph.edges[head, tail, rel])}
              for number, (head, tail, rel) in enumerate(sorted(graph.edges(keys=True)))]
     present = {kind for kind, _ in graph.nodes}
     ids = {node["id"] for node in nodes}

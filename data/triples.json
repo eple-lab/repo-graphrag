@@ -2501,9 +2501,7 @@
         "url": "https://github.com/eple-lab/cs-router-agent",
         "sha": "ca3419798b887384ac6cea4252375e6891465c67",
         "created": "2026-12-22",
-        "other_docs": [
-          "docs/08-token-usage.md"
-        ],
+        "other_docs": [],
         "main_language": "Python",
         "uses_agent": true,
         "light_agent": false,
@@ -2747,18 +2745,8 @@
         "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf",
         "created": "2026-11-19",
         "other_docs": [
-          "docs/records/ai-cases-eple.md",
-          "docs/records/ai-cases.md",
-          "docs/records/ai-limits.md",
-          "docs/records/ai-usage-eple.md",
           "docs/records/eple-skeleton-review.md",
-          "docs/records/eple-step2-evidence.md",
-          "docs/records/eple-wu01-checks.md",
-          "docs/records/eple-wu02-checks.md",
-          "docs/records/eple-wu06-checks.md",
-          "docs/records/review-eple.md",
-          "docs/records/templates/ai-usage.md",
-          "docs/records/templates/review.md"
+          "docs/records/eple-step2-evidence.md"
         ],
         "main_language": "TypeScript",
         "uses_agent": false,
@@ -2953,6 +2941,14 @@
         "aliases": [
           "AGENTS.md",
           "CLAUDE.md"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "AI 활용 기록",
+        "aliases": [
+          "AI 사용 기록",
+          "토큰 사용량"
         ]
       },
       {
@@ -4750,6 +4746,22 @@
           "sha": "ca3419798b887384ac6cea4252375e6891465c67"
         },
         "method": "code"
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "AI 활용 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/08-token-usage.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/08-token-usage.md"
+        ]
       },
       {
         "h": "cs-router-agent",
@@ -8673,6 +8685,48 @@
         "h": "pack-flow",
         "h_type": "Repo",
         "r": "HAS_DOC",
+        "t": "AI 활용 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/records/ai-cases-eple.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/records/ai-cases-eple.md",
+          "docs/records/ai-cases-jkspawn.md",
+          "docs/records/ai-cases-skygaul.md",
+          "docs/records/ai-cases.md",
+          "docs/records/ai-limits.md",
+          "docs/records/ai-usage-eple.md",
+          "docs/records/ai-usage-jkspawn.md",
+          "docs/records/ai-usage-skygaul.md",
+          "docs/records/ai-usage-sorek-charlie.md",
+          "docs/records/llm-usage.md",
+          "docs/records/templates/ai-usage.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "PoC",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/records/skygaul-llm-poc.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/records/skygaul-llm-poc.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
         "t": "결정 기록",
         "t_type": "DocKind",
         "source": {
@@ -8810,22 +8864,6 @@
         "h": "pack-flow",
         "h_type": "Repo",
         "r": "HAS_DOC",
-        "t": "모델·LLM",
-        "t_type": "DocKind",
-        "source": {
-          "repo": "pack-flow",
-          "path": "docs/records/llm-usage.md",
-          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
-        },
-        "method": "code",
-        "files": [
-          "docs/records/llm-usage.md"
-        ]
-      },
-      {
-        "h": "pack-flow",
-        "h_type": "Repo",
-        "r": "HAS_DOC",
         "t": "목업·시안",
         "t_type": "DocKind",
         "source": {
@@ -8853,6 +8891,9 @@
         "files": [
           "docs/records/presentation-20261126.md",
           "docs/records/retrospective-eple.md",
+          "docs/records/retrospective-jkspawn.md",
+          "docs/records/retrospective-skygaul.md",
+          "docs/records/retrospective-sorek-charlie.md",
           "docs/records/templates/retrospective.md"
         ]
       },
@@ -8959,11 +9000,19 @@
         "method": "code",
         "files": [
           "docs/07-test-strategy.md",
+          "docs/records/eple-wu01-checks.md",
+          "docs/records/eple-wu02-checks.md",
+          "docs/records/eple-wu06-checks.md",
           "docs/records/regression-20261124-1415.md",
           "docs/records/regression-20261124-1600.md",
           "docs/records/regression-20261125-1056.md",
+          "docs/records/review-eple.md",
+          "docs/records/review-jkspawn.md",
+          "docs/records/review-skygaul.md",
+          "docs/records/review-sorek-charlie.md",
           "docs/records/test-report.md",
-          "docs/work-units/WU-45-regression-runner.md"
+          "docs/work-units/WU-45-regression-runner.md",
+          "docs/records/templates/review.md"
         ]
       },
       {
@@ -10631,6 +10680,12 @@
           "name": "pack-flow/docs/records/ai-limits.md",
           "aliases": [],
           "url": "https://github.com/eple-lab/pack-flow/blob/441303a730b7c890f47bb3c06c0baca4612aeaaf/docs/records/ai-limits.md"
+        },
+        {
+          "type": "Document",
+          "name": "pack-flow/docs/records/skygaul-llm-poc.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/pack-flow/blob/441303a730b7c890f47bb3c06c0baca4612aeaaf/docs/records/skygaul-llm-poc.md"
         },
         {
           "type": "Document",
@@ -16359,6 +16414,19 @@
           "source": {
             "repo": "pack-flow",
             "path": "docs/02-decisions.md",
+            "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "pack-flow · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "pack-flow/docs/records/skygaul-llm-poc.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "pack-flow",
+            "path": "docs/records/skygaul-llm-poc.md",
             "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
           },
           "method": "confirmed"

@@ -4,8 +4,7 @@
 1. 허용 목록(repos.json)에 있는 저장소만 조회한다. 비공개와 fork는 거부한다.
 2. 고정한 커밋의 파일 목록과 의존성 파일을 읽어 실행 의존성의 이름만 남긴다.
 3. 문서 원문, 작성자, 이메일은 저장하지 않는다. LLM을 부르지 않는다.
-4. 허용 목록의 hide에 맞는 경로는 저장하지 않는다. 파일 이름에 다른 사람의 아이디가 들어 있을 때 쓴다.
-5. 하나라도 실패하면 아무 파일도 쓰지 않고 이유를 알린다.
+4. 하나라도 실패하면 아무 파일도 쓰지 않고 이유를 알린다.
 
 근거: docs/03-graph-schema.md, docs/decisions/0002-public-repos-only.md, 0005
 
@@ -13,7 +12,7 @@
 2026-12-28  eple  처음 작성 — 저장소 수집
 2026-12-28  eple  배포 후보를 찾을 단서(Pages 사용, 배포 설정 파일) 추가
 2026-12-28  eple  적어 둔 근거 파일이 실제로 있는지 확인하도록 파일 경로 목록 추가
-2026-12-28  eple  저장소 생성일과, 저장하지 않을 경로(hide) 추가
+2026-12-28  eple  저장소 생성일 추가
 """
 
 from __future__ import annotations
@@ -110,7 +109,7 @@ def layout(paths: list[str]) -> dict:
     }
 
 
-def collect_one(owner: str, name: str, sha: str | None, fetch: Fetch, hide: str | None = None) -> dict:
+def collect_one(owner: str, name: str, sha: str | None, fetch: Fetch) -> dict:
     """저장소 하나를 조회한다. 공개 여부는 다른 내용을 읽기 전에 검사한다."""
     base = f"{API}/repos/{owner}/{name}"
     meta = json.loads(fetch(base))
@@ -150,8 +149,7 @@ def collect_one(owner: str, name: str, sha: str | None, fetch: Fetch, hide: str 
         "dependencies": dependencies,
         "layout": {**layout(paths), "scheduled_workflows": scheduled,
                    "has_pages": meta.get("has_pages") is True},
-        "paths": sorted(p for p in paths if not BINARY.search(p) and not SKIP_DIRS & set(p.split("/"))
-                        and not (hide and re.search(hide, p))),
+        "paths": sorted(p for p in paths if not BINARY.search(p) and not SKIP_DIRS & set(p.split("/"))),
         "problems": problems,
     }
 
@@ -166,11 +164,6 @@ def load_allowlist(path: Path) -> tuple[str, list[dict]]:
         raise CollectError("허용 목록에 같은 저장소가 두 번 있음")
     if any(r.get("sha") is not None and not SHA.fullmatch(r["sha"]) for r in repos):
         raise CollectError("sha는 40자리 커밋 번호여야 함")
-    try:
-        for item in repos:
-            re.compile(item.get("hide") or "")
-    except (re.error, TypeError):
-        raise CollectError("hide는 올바른 정규식이어야 함") from None
     return owner, repos
 
 
@@ -178,7 +171,7 @@ def collect_all(owner: str, repos: list[dict], fetch: Fetch = http_get) -> list[
     """모두 성공했을 때만 결과를 돌려준다."""
     def run(item: dict) -> dict | str:
         try:
-            return collect_one(owner, item["name"], item.get("sha"), fetch, item.get("hide"))
+            return collect_one(owner, item["name"], item.get("sha"), fetch)
         except CollectError as err:
             return f"{item['name']}: {err}"
         except (KeyError, TypeError, ValueError):

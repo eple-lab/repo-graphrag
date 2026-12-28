@@ -16,6 +16,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from repo_graph.evaluation.runner import fingerprint
+from repo_graph.viz.render import graph_data
 from repo_graph.web.check import RELATION, STOPPED, Results, fact_graph, question_html
 from repo_graph.web.server import STATIC, create_app
 
@@ -156,3 +157,9 @@ def test_turned_off_screen_does_not_import_gradio():
     env = os.environ | {"CHECK_SCREEN": "0", "PYTHONPATH": str(ROOT / "src")}
     done = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env, capture_output=True, text=True, timeout=300)
     assert done.returncode == 0, done.stderr
+
+
+def test_lines_in_the_small_graph_keep_their_evidence():
+    fact = {"h": "cue-route", "r": "USES_TECH", "t": "React", "t_type": "Tech", "source": {"repo": "cue-route", "path": "web/package.json", "sha": "a" * 40}}
+    edges = graph_data(fact_graph([fact, {**fact, "t": "Vue", "source": None}]))["edges"]
+    assert [[s["path"] for s in e["sources"]] for e in edges] == [["web/package.json"], []]
