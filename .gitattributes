@@ -1,2 +1,4 @@
 # 남이 만든 압축 파일은 줄 끝을 바꾸지 않고, 언어 통계에서 뺀다
 **/vis-network.min.js -text linguist-vendored
+# 셸 스크립트는 윈도우에서도 줄 끝을 LF로 둔다
+.githooks/* text eol=lf

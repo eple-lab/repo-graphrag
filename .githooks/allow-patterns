@@ -1,0 +1,6 @@
+# 0번 검사의 예외. grep -E 패턴을 한 줄에 하나. # 줄과 빈 줄은 무시한다.
+# 예: 문서에 적은 예시 경로처럼 진짜 이름이 아닌 것
+# C:/Users/…
+
+# tests/test_hidden_text.py: 가림이 되는지 보는 시험의 지어낸 값
+^[0-9]+:    text = f"<!-- \{ORDER\} me@example\.com sk-abcdefghijklmnop1234 

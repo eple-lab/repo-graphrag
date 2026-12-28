@@ -1,0 +1,4 @@
+#!/bin/sh
+# 0번 개인정보 검사 — 얇은 래퍼. 검사 본체는 .githooks/check-secrets.sh (GitHub Actions도 같은 스크립트를 부른다).
+# 종료 코드를 그대로 돌려준다: 0 통과, 1 걸림, 2 검사 실패.
+exec bash "$(git rev-parse --show-toplevel)/.githooks/check-secrets.sh" --staged
