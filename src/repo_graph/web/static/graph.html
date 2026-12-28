@@ -1,0 +1,42 @@
+<!doctype html>
+<!--
+  그래프 화면. 전체 그래프(v1, v0)와 프로젝트별 상세 그래프를 같은 틀에서 그린다.
+  근거: docs/decisions/0013-all-public-repos.md
+  이력
+  2026-12-28  eple  처음 작성
+-->
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>프로젝트 그래프 · 그래프</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/graph.css">
+</head>
+<body class="graph-page">
+  <header>
+    <h1>프로젝트 그래프</h1>
+    <nav aria-label="화면">
+      <a href="/">둘러보기</a>
+      <a href="/#ask">질문하기</a>
+      <a href="/graph" aria-current="page">그래프</a>
+      <a id="go-check" href="/check" hidden>결과 확인</a>
+    </nav>
+  </header>
+  <main class="graph-main">
+    <div class="views">
+      <nav aria-label="그래프 판">
+        <a id="v1" href="/graph">바꾼 후 (v1)</a>
+        <a id="v0" href="/graph/v0">바꾸기 전 (v0)</a>
+      </nav>
+      <h2 id="title"></h2>
+      <label id="others" hidden>다른 프로젝트 <select id="other"></select></label>
+    </div>
+    <div id="graph"><p>그래프를 불러오는 중이에요…</p></div>
+  </main>
+  <script src="/static/graph-page.js" defer></script>
+  <script src="/static/vendor/vis-network.min.js" defer></script>
+  <script src="/static/graph.js" defer></script>
+</body>
+</html>

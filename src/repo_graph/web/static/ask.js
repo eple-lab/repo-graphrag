@@ -12,6 +12,7 @@
  * 2026-12-28  eple  처음 작성
  * 2026-12-28  eple  모델 고르기 추가
  * 2026-12-28  eple  언어와 보조 도구 관계 이름 추가
+ * 2026-12-28  eple  그래프 화면에서 #ask로 오면 질문하기를 연다
  */
 const RELATION = { USES_TECH: '쓰는 기술', HAS_ARCHITECTURE: '아키텍처', IN_DOMAIN: '도메인', INTEGRATES_WITH: '외부 서비스', MEASURED_BY: '평가지표',
   DEPLOYED_ON: '배포', USES_DATABASE: 'DB', HAS_IMPLEMENTATION: '구현 사례', IMPLEMENTS: '기능', LOCATED_IN: '파일', EXPLAINED_BY: '이유 문서',
@@ -26,6 +27,7 @@ function show(name) {
   }
 }
 $('go-browse').onclick = () => show('browse')
+if (location.hash === '#ask') show('ask')
 $('go-ask').onclick = () => { show('ask'); $('question').focus() }
 // 찾기에서 고르면 둘러보기로 돌아가야 결과가 보인다
 $('results').addEventListener('click', () => show('browse'), true)

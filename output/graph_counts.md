@@ -6,39 +6,39 @@
 
 | | v0 | v1 | 변화 |
 | --- | ---: | ---: | ---: |
-| Language | 7 | 7 | +0 |
-| Library | 22 | 0 | -22 |
-| Repo | 4 | 4 | +0 |
-| Architecture | 0 | 6 | +6 |
-| Database | 0 | 1 | +1 |
+| Language | 10 | 10 | +0 |
+| Library | 44 | 0 | -44 |
+| Repo | 23 | 23 | +0 |
+| Architecture | 0 | 8 | +8 |
+| Database | 0 | 2 | +2 |
 | Deployment | 0 | 3 | +3 |
-| Domain | 0 | 4 | +4 |
-| Helper | 0 | 2 | +2 |
-| Metric | 0 | 2 | +2 |
-| Service | 0 | 5 | +5 |
-| Tech | 0 | 17 | +17 |
-| **노드 합계** | **33** | **51** | **+18** |
-| USES_LANGUAGE | 14 | 14 | +0 |
-| DEPENDS_ON | 29 | 0 | -29 |
-| USES_TECH | 0 | 22 | +22 |
-| USES_HELPER | 0 | 3 | +3 |
-| HAS_ARCHITECTURE | 0 | 8 | +8 |
-| IN_DOMAIN | 0 | 4 | +4 |
-| INTEGRATES_WITH | 0 | 5 | +5 |
-| MEASURED_BY | 0 | 2 | +2 |
-| DEPLOYED_ON | 0 | 4 | +4 |
-| USES_DATABASE | 0 | 1 | +1 |
-| **관계 합계** | **43** | **63** | **+20** |
+| Domain | 0 | 10 | +10 |
+| Helper | 0 | 6 | +6 |
+| Metric | 0 | 9 | +9 |
+| Service | 0 | 11 | +11 |
+| Tech | 0 | 40 | +40 |
+| **노드 합계** | **77** | **122** | **+45** |
+| USES_LANGUAGE | 66 | 66 | +0 |
+| DEPENDS_ON | 80 | 0 | -80 |
+| HAS_ARCHITECTURE | 0 | 28 | +28 |
+| IN_DOMAIN | 0 | 23 | +23 |
+| MEASURED_BY | 0 | 22 | +22 |
+| DEPLOYED_ON | 0 | 16 | +16 |
+| USES_TECH | 0 | 71 | +71 |
+| USES_HELPER | 0 | 9 | +9 |
+| INTEGRATES_WITH | 0 | 15 | +15 |
+| USES_DATABASE | 0 | 5 | +5 |
+| **관계 합계** | **146** | **255** | **+109** |
 
 ## v1 상세 층
 
 | 종류 | 개수 |
 | --- | ---: |
-| Implementation | 18 |
-| Feature | 16 |
-| File | 31 |
-| Document | 16 |
-| HAS_IMPLEMENTATION | 18 |
-| IMPLEMENTS | 18 |
-| LOCATED_IN | 32 |
-| EXPLAINED_BY | 19 |
+| Implementation | 79 |
+| Feature | 45 |
+| File | 120 |
+| Document | 71 |
+| HAS_IMPLEMENTATION | 79 |
+| IMPLEMENTS | 79 |
+| LOCATED_IN | 146 |
+| EXPLAINED_BY | 92 |

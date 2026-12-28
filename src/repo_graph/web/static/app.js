@@ -13,6 +13,7 @@
  * 2026-12-28  eple  처음 작성
  * 2026-12-28  eple  서버가 켜 둔 경우에만 결과 확인 링크를 보임
  * 2026-12-28  eple  언어와 보조 도구 묶음 추가
+ * 2026-12-28  eple  경량 에이전트·팀 프로젝트 표시, 도메인 거르기, 기능 더 보기, 그래프로 보기
  */
 const KIND = { Repo: '프로젝트', Implementation: '구현 사례', Feature: '기능', Tech: '기술', Architecture: '아키텍처', Domain: '도메인',
   Service: '외부 서비스', Metric: '평가지표', Deployment: '배포', Database: 'DB', Language: '언어',
@@ -46,9 +47,14 @@ function tag(n, text = shortName(n)) {
   return el('button', { className: 'tag', type: 'button', textContent: text, onclick: () => select(n.id) })
 }
 
+const isTeam = (n) => (n.type === 'Repo' ? n : nodes.get(key('Repo', repoOf(n))))?.team === true
+const teamBadge = (n) => (isTeam(n) ? el('span', { className: 'badge', textContent: '팀 프로젝트' }) : null)
+const agentOf = (n) => (n.uses_agent ? 'agent' : n.light_agent ? 'light' : n.uses_agent === false ? 'none' : null)
+const AGENT = { agent: '에이전트', light: '경량 에이전트', none: '에이전트 아님' }
+
 /** 나무의 한 줄. children이 있으면 누를 때 펼치고 접는다. */
-function branch(text, id, children) {
-  const row = el('button', { className: 'row', type: 'button', textContent: text })
+function branch(text, id, children, badge) {
+  const row = el('button', { className: 'row', type: 'button', textContent: text }, badge)
   const item = el('li', {}, row)
   if (id) row.dataset.id = id
   if (children) {
@@ -71,17 +77,28 @@ function repoBranch(repo) {
   return branch(repo.name, repo.id, () => GROUPS.filter((type) => out(repo.id, type).length).map((type) => {
     const items = out(repo.id, type)
     const group = branch(`${KIND[type]} ${items.length}`, null, () => items.map((n) => branch(shortName(n), n.id,
-      type === 'Implementation' ? () => [...out(n.id, 'File'), ...out(n.id, 'Document')].map((f) => branch(shortName(f), f.id)) : null)))
+      type === 'Implementation' ? () => [...out(n.id, 'File'), ...out(n.id, 'Document')].map((f) => branch(shortName(f), f.id)) : null,
+      type === 'Implementation' ? teamBadge(n) : null)))
     if (type === 'Implementation') group.open(true)
     return group
-  }))
+  }), teamBadge(repo))
 }
 
 function drawTree() {
-  const wants = [['uses_agent', $('f-agent').value], ['uses_3d', $('f-3d').value], ['main_language', $('f-lang').value]]
+  const domain = $('f-domain').value
+  // [고른 값, 그 프로젝트의 값]. 값이 null이면 확인하지 않은 것이다
+  const tests = [
+    [$('f-agent').value, agentOf],
+    [$('f-3d').value, (r) => (r.uses_3d == null ? null : String(r.uses_3d))],
+    [$('f-lang').value, (r) => r.main_language ?? null],
+    [domain, (r) => {
+      const mine = out(r.id, 'Domain').map((d) => d.name)
+      return mine.includes(domain) ? domain : mine.length || r.absent.includes('Domain') ? '' : null
+    }],
+  ].filter(([want]) => want)
   const all = [...nodes.values()].filter((n) => n.type === 'Repo')
-  const shown = all.filter((r) => wants.every(([field, want]) => !want || String(r[field]) === want))
-  const unknown = all.filter((r) => wants.some(([field, want]) => want && r[field] == null)).length
+  const shown = all.filter((r) => tests.every(([want, value]) => value(r) === want))
+  const unknown = all.filter((r) => tests.some(([, value]) => value(r) === null)).length
   $('count').textContent = shown.length ? `프로젝트 ${shown.length}개` : '조건에 맞는 프로젝트가 없어요. 조건을 하나 풀어 보세요.'
   if (unknown) $('count').textContent += ` · 확인하지 않은 프로젝트 ${unknown}개는 뺐어요`
   $('tree').replaceChildren(...shown.map(repoBranch))
@@ -107,8 +124,9 @@ function yesNo(value) { return value == null ? '확인하지 않음' : value ? '
 
 const VIEWS = {
   Repo: (n) => [
-    el('p', {}, link(n, 'GitHub에서 보기')),
-    el('p', { textContent: `에이전트 ${yesNo(n.uses_agent)} · 3D ${yesNo(n.uses_3d)} · 주요 언어 ${n.main_language ?? '확인하지 않음'}` }),
+    el('p', {}, link(n, 'GitHub에서 보기'),
+      el('a', { className: 'detail-link', href: `/graph/${encodeURIComponent(n.name)}`, textContent: '그래프로 보기' })),
+    el('p', {}, `${AGENT[agentOf(n)] ?? '에이전트 확인하지 않음'} · 3D ${yesNo(n.uses_3d)} · 주요 언어 ${n.main_language ?? '확인하지 않음'}`, teamBadge(n)),
     ...GROUPS.flatMap((type) => {
       const items = out(n.id, type)
       const empty = n.absent.includes(type) ? '없음' : '확인하지 않음'
@@ -120,13 +138,13 @@ const VIEWS = {
   Implementation: (n) => {
     const feature = out(n.id, 'Feature')[0]
     const others = into(feature.id).filter((x) => x.id !== n.id)
-    return [el('p', {}, '프로젝트 ', tag(nodes.get(key('Repo', repoOf(n))))),
+    return [el('p', {}, '프로젝트 ', tag(nodes.get(key('Repo', repoOf(n)))), teamBadge(n)),
       n.first_choice ? el('p', { className: 'first', textContent: '먼저 볼 곳' }) : null, ...caseBody(n),
       others.length ? el('h3', { textContent: '같은 기능을 만든 다른 프로젝트' }) : null,
       others.length ? el('div', { className: 'tags' }, ...others.map((x) => tag(x, repoOf(x) + (x.first_choice ? ' · 먼저 볼 곳' : '')))) : null]
   },
   Feature: (n) => into(n.id).sort((a, b) => Number(b.first_choice === true) - Number(a.first_choice === true)).map((x) =>
-    el('div', { className: 'case' }, el('h3', {}, tag(x, repoOf(x)), x.first_choice ? el('span', { className: 'first', textContent: '  먼저 볼 곳' }) : null), ...caseBody(x))),
+    el('div', { className: 'case' }, el('h3', {}, tag(x, repoOf(x)), x.first_choice ? el('span', { className: 'first', textContent: '  먼저 볼 곳' }) : null, teamBadge(x)), ...caseBody(x))),
   File: (n) => [el('p', {}, link(n, 'GitHub에서 열기')), el('h3', { textContent: '이 파일이 나오는 구현 사례' }),
     el('div', { className: 'tags' }, ...into(n.id).map((x) => tag(x, x.name)))],
 }
@@ -184,7 +202,7 @@ $('q').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') $('results').querySelector('button')?.click()
 })
 document.addEventListener('click', (e) => { if (!e.target.closest('.search')) $('results').hidden = true })
-for (const id of ['f-agent', 'f-3d', 'f-lang']) $(id).addEventListener('change', drawTree)
+for (const id of ['f-agent', 'f-3d', 'f-lang', 'f-domain']) $(id).addEventListener('change', drawTree)
 
 async function start() {
   try {
@@ -200,12 +218,35 @@ async function start() {
   }
   const langs = [...new Set([...nodes.values()].map((n) => n.main_language).filter(Boolean))].sort()
   $('f-lang').append(...langs.map((l) => el('option', { value: l, textContent: l })))
+  const domains = [...nodes.values()].filter((n) => n.type === 'Domain').map((n) => n.name).sort()
+  $('f-domain').append(...domains.map((d) => el('option', { value: d, textContent: d })))
   drawTree()
   let wanted = ''
   try { wanted = decodeURIComponent(location.hash.slice(1)) } catch { /* 깨진 주소는 무시한다 */ }
   if (nodes.has(wanted)) select(wanted)
-  else $('detail').replaceChildren(el('h2', { textContent: '어디부터 볼까요?' }),
+  else welcome()
+}
+
+/** 처음 화면. 여러 프로젝트가 만나는 기능을 먼저 보여 주고, 한 곳에만 있는 것은 접어 둔다. */
+function welcome() {
+  const features = [...nodes.values()].filter((n) => n.type === 'Feature')
+    .map((n) => ({ n, count: new Set(into(n.id).map(repoOf)).size }))
+    .sort((a, b) => b.count - a.count || a.n.name.localeCompare(b.n.name, 'ko'))
+  const tags = (list) => el('div', { className: 'tags' }, ...list.map(({ n, count }) => tag(n, `${n.name} · ${count}곳`)))
+  const shared = features.filter((f) => f.count > 1)
+  const rest = features.slice(shared.length)
+  const hidden = tags(rest)
+  hidden.hidden = true
+  const more = el('button', { className: 'tag more', type: 'button', textContent: `＋ ${rest.length}개 더 보기` })
+  more.setAttribute('aria-expanded', 'false')
+  more.onclick = () => {
+    hidden.hidden = !hidden.hidden
+    more.setAttribute('aria-expanded', String(!hidden.hidden))
+    more.textContent = hidden.hidden ? `＋ ${rest.length}개 더 보기` : '접기'
+  }
+  $('detail').replaceChildren(el('h2', { textContent: '어디부터 볼까요?' }),
     el('p', { textContent: '왼쪽에서 프로젝트를 누르면 만든 기능과 파일이 펼쳐져요. 기능으로 찾아도 돼요.' }),
-    el('div', { className: 'tags' }, ...[...nodes.values()].filter((n) => n.type === 'Feature').map((n) => tag(n))))
+    ...(shared.length ? [el('h3', { textContent: '여러 프로젝트에서 만든 기능' }), tags(shared)] : []),
+    ...(rest.length ? [el('h3', { textContent: '한 프로젝트에서 만든 기능' }), hidden, el('p', {}, more)] : []))
 }
 start()

@@ -1,30 +1,34 @@
-"""그래프를 외부 주소 없이 열리는 인터랙티브 HTML로 그린다.
+"""그래프를 화면에 넘길 데이터로 바꾸고, 외부 주소 없이 열리는 HTML로도 그린다.
 
 하는 일
-1. 노드 종류마다 색을 정하고, v1에서 새로 생긴 관계는 굵은 색 선으로 그린다.
-2. 배치 시드와 화면 크기를 고정해 전후를 같은 조건으로 그린다.
-3. 이름에 꺾쇠가 있으면 그리지 않는다. HTML에 섞여 실행되는 것을 막는다.
-4. pyvis가 넣는 바깥 주소(CDN)를 지운다.
-5. 요청하면 약한 연결(언어, 보조 도구)을 꺼 둔 채 넣고, 안내 칸과 이동 링크를 붙인다.
+1. 노드 종류마다 색을 정하고, v1에서 새로 생긴 관계는 따로 표시한다.
+2. 처음에 켜 둘 종류와, 한 곳에서만 쓰는 노드를 표시한다. 그리는 일은 web/static/graph.js가 한다.
+3. 프로젝트와 기술을 눌렀을 때 보일 안내를 만든다.
+4. HTML에 넣을 때 이름에 꺾쇠가 있으면 그리지 않는다. HTML에 섞여 실행되는 것을 막는다.
+5. vis-network는 한 벌만 둔다. 파일로 저장하는 화면은 상대 경로로 부르고, 격리한 틀에 넣는 화면은 안에 담는다.
 
 근거: docs/03-graph-schema.md 시각화 비교 조건, docs/01-prd.md 보안
 
 이력
 2026-12-28  eple  처음 작성 — pyvis 그리기
 2026-12-28  eple  약한 연결 켜고 끄기, 안내 칸, 상세 화면 링크
+2026-12-28  eple  pyvis 화면을 걷어 내고, 사이트와 HTML이 같은 스크립트와 데이터를 쓰게 함
 """
 
 from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from html import escape
 from pathlib import Path
 
 import networkx as nx
-from pyvis.network import Network
 
 from repo_graph.domain.schema import WEAK
+
+STATIC = Path(__file__).parents[1] / "web" / "static"
+VIS = STATIC / "vendor" / "vis-network.min.js"
 
 COLORS = {
     "Repo": "#1f4e79", "Language": "#b0b7bf", "Library": "#8fb8de", "Tech": "#8fb8de",
@@ -37,41 +41,14 @@ LABELS = {
     "Domain": "도메인", "Service": "외부 서비스", "Metric": "평가지표", "Deployment": "배포", "Database": "DB",
     "Implementation": "구현 사례", "Feature": "기능", "File": "파일", "Document": "이유 문서", "Helper": "보조 도구",
 }
-NEW_RELATIONS = {"HAS_ARCHITECTURE", "IN_DOMAIN", "INTEGRATES_WITH", "MEASURED_BY", "DEPLOYED_ON", "USES_DATABASE"}
-OPTIONS = {
-    "layout": {"randomSeed": 7, "improvedLayout": True},
-    "physics": {"solver": "forceAtlas2Based", "forceAtlas2Based": {"springLength": 90, "avoidOverlap": 0.4},
-                "stabilization": {"iterations": 300}},
-    "interaction": {"hover": True, "keyboard": False, "navigationButtons": True},
-    "edges": {"smooth": False, "arrows": {"to": {"scaleFactor": 0.5}}},
+# 관계 이름은 static/ask.js의 RELATION과 같게 둔다. 거기에 없는 라이브러리 관계는 여기서 정한다
+RELATION = {
+    "USES_TECH": "쓰는 기술", "HAS_ARCHITECTURE": "아키텍처", "IN_DOMAIN": "도메인", "INTEGRATES_WITH": "외부 서비스",
+    "MEASURED_BY": "평가지표", "DEPLOYED_ON": "배포", "USES_DATABASE": "DB", "HAS_IMPLEMENTATION": "구현 사례",
+    "IMPLEMENTS": "기능", "LOCATED_IN": "파일", "EXPLAINED_BY": "이유 문서", "uses_agent": "에이전트", "uses_3d": "3D",
+    "main_language": "주요 언어", "USES_LANGUAGE": "언어", "USES_HELPER": "보조 도구", "DEPENDS_ON": "쓰는 라이브러리",
 }
-
-STYLE = (
-    "body{font-family:system-ui,sans-serif;margin:16px;color:#1c2733}h1{font-size:20px;margin:0 0 4px}"
-    "nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px;font-size:14px}a{color:#1f4e79}"
-    ".bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:30px}"
-    ".bar label{cursor:pointer}.bar button,#card button{font:inherit;font-size:13px;padding:2px 8px;cursor:pointer;"
-    "background:#fff;color:#1c2733;border:1px solid #aab4be;border-radius:6px}"
-    "ul.legend{list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;padding:0;margin:8px 0;font-size:14px}"
-    ".legend li[hidden],#card[hidden],#card a[hidden]{display:none}"
-    ".legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px}"
-    ".legend i.diamond{border-radius:0;transform:rotate(45deg) scale(.8)}"
-    ".legend b.new{display:inline-block;width:22px;height:3px;background:#e07b39;margin:0 5px 4px 0}"
-    "#card{position:fixed;right:28px;top:140px;width:250px;max-height:60vh;overflow:auto;box-sizing:border-box;z-index:20;"
-    "background:#fff;border:1px solid #aab4be;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:12px 14px;"
-    "font-size:14px;overflow-wrap:anywhere}#card h2{font-size:16px;margin:0 0 6px}#card p{margin:3px 0}"
-    "#card a{display:block;margin:8px 0}"
-    "@media (max-width:600px){#card{left:8px;right:8px;top:auto;bottom:8px;width:auto}}"
-)
-CARD = ('<aside id="card" aria-live="polite" hidden><h2></h2><div></div><a href="#">구현 사례 보기</a>'
-        '<button type="button">닫기</button></aside>')
-SCRIPT = Path(__file__).with_name("graph.js")
-
-
-def _mark(kind: str) -> str:
-    """범례의 점. 보조 도구는 그래프와 같은 마름모로 적는다."""
-    shape = ' class="diamond"' if kind == "Helper" else ""
-    return f'<i{shape} style="background:{COLORS[kind]}"></i>'
+NEW_RELATIONS = {"HAS_ARCHITECTURE", "IN_DOMAIN", "INTEGRATES_WITH", "MEASURED_BY", "DEPLOYED_ON", "USES_DATABASE"}
 
 
 def short(kind: str, name: str) -> str:
@@ -81,72 +58,83 @@ def short(kind: str, name: str) -> str:
     return name
 
 
+def agent_word(info: dict) -> str:
+    if info.get("uses_agent"):
+        return "에이전트"
+    if info.get("light_agent"):
+        return "경량 에이전트"
+    return "아님" if info.get("uses_agent") is False else "확인하지 않음"
+
+
+def cards(graph: nx.MultiDiGraph, href: Callable[[str], str | None] = lambda repo: None) -> dict[str, dict]:
+    """노드를 눌렀을 때 보일 안내. 쓰는 프로젝트는 잘라 내기 전 그래프에서 센다. href는 상세 화면 주소를 만든다."""
+    out = {}
+    for (kind, name), info in graph.nodes(data=True):
+        if kind == "Repo":
+            out[f"{kind}:{name}"] = {"title": name, "href": href(name), "lines": [
+                f"주요 언어: {info.get('main_language') or '알 수 없음'}",
+                f"에이전트: {agent_word(info)}",
+                f"3D: {'있음' if info.get('uses_3d') else '없음'}",
+                *(["팀 프로젝트"] if info.get("team") else [])]}
+            continue
+        used = sorted(graph.in_edges((kind, name), data="packages"))
+        repos = sorted({head[1] for head, *_ in used if head[0] == "Repo"})
+        if not repos:
+            continue
+        lines = [f"쓰는 프로젝트 {len(repos)}곳: {', '.join(repos)}"]
+        if kind == "Tech":
+            packages = sorted({p for *_, names in used for p in names or []})
+            lines.insert(0, f"패키지 이름: {', '.join(packages) or '기록 없음'}")
+        out[f"{kind}:{name}"] = {"title": name, "href": None, "lines": lines}
+    return out
+
+
+def graph_data(graph: nx.MultiDiGraph, *, toggles: dict[str, bool] | None = None, single: bool = False,
+               cards: dict[str, dict] | None = None, note: str = "", spring: int = 90) -> dict:
+    """graph.js가 그릴 데이터. toggles는 {종류: 처음에 켤지}이고, 그래프에 없는 종류는 뺀다.
+
+    single이면 프로젝트 한 곳에서만 쓰는 노드를 처음에 감춘다.
+    """
+    nodes = []
+    for kind, name in sorted(graph.nodes):
+        users = {head for head in graph.predecessors((kind, name)) if head[0] == "Repo"}
+        nodes.append({"id": f"{kind}:{name}", "kind": kind, "label": short(kind, name), "name": name,
+                      "shared": kind in {"Repo", "Implementation"} or len(users) > 1})
+    edges = [{"id": f"e{number}", "from": ":".join(head), "to": ":".join(tail), "title": RELATION.get(rel, "기타 관계"),
+              "new": rel in NEW_RELATIONS, "weak": rel in WEAK}
+             for number, (head, tail, rel) in enumerate(sorted(graph.edges(keys=True)))]
+    present = {kind for kind, _ in graph.nodes}
+    ids = {node["id"] for node in nodes}
+    return {
+        "nodes": nodes, "edges": edges, "note": note, "spring": spring, "single": single,
+        "kinds": {k: {"label": LABELS[k], "color": COLORS[k]} for k in COLORS if k in present},
+        "toggles": {k: on for k, on in (toggles or {}).items() if k in present},
+        "cards": {key: value for key, value in (cards or {}).items() if key in ids},
+    }
+
+
 def render_html(graph: nx.MultiDiGraph, title: str, spring: int = 90, *, toggle: bool = False,
-                cards: dict[str, dict] | None = None, links: list[tuple[str, str | None]] | None = None,
-                note: str = "") -> str:
+                cards: dict[str, dict] | None = None, links: list[tuple[str, str]] | None = None,
+                note: str = "", height: int = 660, lib: str | None = None) -> str:
     """HTML 문자열을 돌려준다. spring은 노드 사이 간격이며, 전후를 비교할 때는 같은 값을 쓴다. 이름에 꺾쇠가 있으면 ValueError를 낸다.
 
-    toggle이면 약한 연결과 그 끝의 노드를 꺼 둔 채로 넣는다. cards는 노드를 눌렀을 때 보일 안내(title, lines, href),
-    links는 위쪽에 둘 이동 링크(글, 주소. 주소가 없으면 지금 화면), note는 그래프 위에 적을 말이다.
+    toggle이면 약한 연결의 종류(언어, 보조 도구)를 꺼 둔 채로 넣는다. links는 위쪽에 둘 이동 링크(글, 주소),
+    note는 그래프 위에 적을 말, lib는 vis-network를 부를 상대 경로다. lib가 없으면 HTML 안에 담는다.
     """
-    net = Network(height="680px" if links else "720px",  # 상세 화면은 위에 링크 줄이 있어 낮춘다
-                   width="100%", directed=True, cdn_resources="in_line")
-    weak_edges = [e for e in sorted(graph.edges(keys=True)) if toggle and e[2] in WEAK]
-    weak_nodes = {tail for _, tail, _ in weak_edges}
-    weak = {"nodes": [], "edges": []}
-    for kind, name in sorted(graph.nodes):
-        if re.search(r"[<>]", name):
-            raise ValueError("이름에 꺾쇠가 있는 노드는 그리지 않음")
-        big = kind in {"Repo", "Implementation"}
-        shape = "box" if big else "diamond" if kind == "Helper" else "dot"
-        style = {"label": short(kind, name), "title": f"{LABELS[kind]}: {name}", "color": COLORS[kind], "shape": shape,
-                 "size": 14, "font": {"color": "#ffffff" if big else "#1c2733", "size": 15}}
-        if (kind, name) in weak_nodes:
-            weak["nodes"].append({"id": f"{kind}:{name}", "kind": kind, **style, "size": 10})
-        else:
-            net.add_node(f"{kind}:{name}", **style)
-    for number, (head, tail, rel) in enumerate(weak_edges):
-        weak["edges"].append({"id": f"weak{number}", "from": ":".join(head), "to": ":".join(tail), "title": rel,
-                              "color": "#c5cbd2", "width": 0.7, "arrows": "to"})
-    for head, tail, rel in sorted(graph.edges(keys=True)):
-        if (head, tail, rel) in weak_edges:
-            continue
-        new = rel in NEW_RELATIONS
-        net.add_edge(":".join(head), ":".join(tail), title=rel, color="#e07b39" if new else "#aab4be", width=3 if new else 1)
-    options = json.loads(json.dumps(OPTIONS))
-    options["physics"]["forceAtlas2Based"] |= {"springLength": spring, "avoidOverlap": 1 if spring > 90 else 0.4}
-    net.set_options(json.dumps(options))
-    html = net.generate_html(notebook=False)
-    html = re.sub(r"<link\b[^>]*https?://[^>]*?/?>", "", html)
-    html = re.sub(r"<script\b[^>]*src=[\"']https?://[^>]*>\s*</script>", "", html)
-    html = re.sub(r"<center>\s*<h1></h1>\s*</center>", "", html)
-    shown = [node for node in graph.nodes if node not in weak_nodes]
-    kinds = [k for k in COLORS if any(kind == k for kind, _ in shown)]
-    legend = "".join(f'<li>{_mark(k)}{LABELS[k]}</li>' for k in kinds)
-    weak_kinds = [k for k in COLORS if any(kind == k for kind, _ in weak_nodes)]
-    legend += "".join(f'<li data-legend="{k}" hidden>{_mark(k)}{LABELS[k]}</li>' for k in weak_kinds)
-    if any(rel in NEW_RELATIONS for *_, rel in graph.edges(keys=True)):
-        legend += '<li><b class="new"></b>새로 더한 관계</li>'
-    nav = "".join(f'<a href="{escape(href)}">{escape(text)}</a>' if href else f'<b aria-current="page">{escape(text)}</b>'
-                  for text, href in links or [])
-    switches = "".join(f'<label><input type="checkbox" data-kind="{k}" autocomplete="off" disabled> {LABELS[k]} 보기</label>'
-                       for k in weak_kinds)
-    projects = "".join(f'<button type="button" data-node="{escape(key)}">{escape(cards[key]["title"])}</button>'
-                       for key in sorted(cards or {}) if key.startswith("Repo:"))
-    if projects:
-        projects = f"<span>프로젝트 안내:</span>{projects}"
-    head = (f"<style>{STYLE}</style>" + (f"<nav>{nav}</nav>" if nav else "")
-            + f"<h1>{escape(title)}</h1>"
-            f'<div class="bar"><span>노드 <span id="node-count">{len(shown)}</span>개 · '
-            f'관계 <span id="edge-count">{graph.number_of_edges() - len(weak_edges)}</span>개</span>{switches}{projects}</div>'
-            f'<ul class="legend">{legend}</ul>' + (f"<p>{escape(note)}</p>" if note else ""))
-    tail = ""
-    if toggle or cards or links:
-        payload = json.dumps({"weak": weak, "cards": cards or {}, "fit": bool(links)}, ensure_ascii=False).replace("<", "\\u003c")
-        tail = (CARD if cards else "") + (
-            f'<script type="application/json" id="extra">{payload}</script>'
-            f"<script>{SCRIPT.read_text('utf-8')}</script>")
-    html = html.replace("<head>", f'<head><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title>', 1)
-    html = html.replace("<body>", "<body>" + head, 1)
-    before, mark, after = html.rpartition("</body>")
-    return before + tail + mark + after
+    if any(re.search(r"[<>]", name) for _, name in graph.nodes):
+        raise ValueError("이름에 꺾쇠가 있는 노드는 그리지 않음")
+    weak = {tail[0] for _, tail, rel in graph.edges(keys=True) if rel in WEAK} if toggle else set()
+    data = graph_data(graph, toggles={k: False for k in COLORS if k in weak}, cards=cards, note=note,
+                      spring=spring)
+    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    library = f'<script src="{escape(lib)}"></script>' if lib else f"<script>{VIS.read_text('utf-8')}</script>"
+    style = (STATIC / "graph.css").read_text("utf-8")
+    nav = "".join(f'<a href="{escape(href)}">{escape(text)}</a>' for text, href in links or [])
+    return "\n".join([
+        "<!doctype html>", '<html lang="ko">', "<head>", '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">', f"<title>{escape(title)}</title>",
+        f"<style>body{{margin:16px;background:#fff;color:#1c2733;font-family:system-ui,sans-serif}}"
+        f"h1{{font-size:20px;margin:0 0 4px}}a{{color:#1f4e79}}\n{style}#mynetwork{{height:{int(height)}px}}</style>",
+        "</head>", "<body>", f"<nav>{nav}</nav>" if nav else "", f"<h1>{escape(title)}</h1>", '<div id="graph"></div>',
+        f'<script type="application/json" id="graph-data">{payload}</script>',
+        library, f"<script>{(STATIC / 'graph.js').read_text('utf-8')}</script>", "</body>", "</html>", ""])

@@ -6,6 +6,7 @@
   2026-12-28  eple  처음 작성
   2026-12-28  eple  질문하기 추가
   2026-12-28  eple  결과 확인 링크 추가
+  2026-12-28  eple  그래프 링크, 경량 에이전트와 도메인 거르기 추가
 -->
 <html lang="ko">
 <head>
@@ -21,6 +22,7 @@
     <nav aria-label="화면">
       <button id="go-browse" type="button" aria-current="page">둘러보기</button>
       <button id="go-ask" type="button">질문하기</button>
+      <a href="/graph">그래프</a>
       <a id="go-check" href="/check" hidden>결과 확인</a>
     </nav>
     <div class="search">
@@ -32,9 +34,10 @@
   <main id="browse">
     <section class="tree-side" aria-label="프로젝트 목록">
       <div class="filters">
-        <label>에이전트 <select id="f-agent"><option value="">전체</option><option value="true">사용</option><option value="false">사용 안 함</option></select></label>
+        <label>에이전트 <select id="f-agent"><option value="">전체</option><option value="agent">에이전트</option><option value="light">경량 에이전트</option><option value="none">아님</option></select></label>
         <label>3D <select id="f-3d"><option value="">전체</option><option value="true">사용</option><option value="false">사용 안 함</option></select></label>
         <label>주요 언어 <select id="f-lang"><option value="">전체</option></select></label>
+        <label>도메인 <select id="f-domain"><option value="">전체</option></select></label>
       </div>
       <p id="count" class="muted" aria-live="polite"></p>
       <ul id="tree"></ul>

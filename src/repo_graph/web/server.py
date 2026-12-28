@@ -7,14 +7,16 @@
 4. 새 질문의 횟수를 방문자별, 전체로 제한한다.
 5. 바깥 스크립트와 다른 사이트의 틀 안에 넣기를 막는 머리글을 붙인다.
 6. 결과 확인 화면(/check)을 붙인다. CHECK_SCREEN=0이면 붙이지 않고 gradio도 불러오지 않는다.
+7. 그래프 화면(/graph, /graph/v0, /graph/<저장소>)과 그 데이터를 준다. 그래프에 있는 저장소만 연다.
 
-근거: docs/decisions/0006-deploy-demo.md, 0011-two-screens.md, docs/01-prd.md 보안
+근거: docs/decisions/0006-deploy-demo.md, 0011-two-screens.md, 0013-all-public-repos.md, docs/01-prd.md 보안
 
 이력
 2026-12-28  eple  처음 작성 — 둘러보기와 검색
 2026-12-28  eple  방문자 키로 새 질문 받기 추가
 2026-12-28  eple  Gemini와 OpenAI 가운데 고르기 추가
 2026-12-28  eple  결과 확인 화면 붙이기와 끄는 설정 추가
+2026-12-28  eple  그래프 화면, 경량 에이전트와 팀 프로젝트 표시 추가
 """
 
 from __future__ import annotations
@@ -35,9 +37,11 @@ from pydantic import BaseModel, Field, SecretStr
 
 from repo_graph.graph.search import MAX_QUERY, search
 from repo_graph.agent.flow import MAX_QUESTION, ask
-from repo_graph.graph.store import load_graph
+from repo_graph.domain.schema import DETAIL
+from repo_graph.graph.store import load_graph, neighborhood
 from repo_graph.llm.base import LLMAuthError, LLMBusyError, LLMClient, LLMError
 from repo_graph.llm.factory import PROVIDERS, make_client
+from repo_graph.viz.render import cards, graph_data
 
 STATIC = Path(__file__).parent / "static"
 DATA = Path(__file__).parents[3] / "data" / "triples.json"
@@ -53,6 +57,38 @@ CHECK_HEADERS = {name: value for name, value in HEADERS.items() if name != "Cont
 
 PER_VISITOR, PER_SERVER, WINDOW = 6, 30, 60.0  # 60초 동안의 새 질문 수
 log = logging.getLogger("repo_graph.web")
+
+# 그래프 화면의 켜고 끄기와 처음 상태. 언어, 보조 도구, 배포는 여러 곳을 한꺼번에 이어 가리기 쉬워 끈다.
+# 도메인은 끄면 선 없이 떠 있는 프로젝트가 생겨 켠다
+V1_TOGGLES = {"Tech": True, "Architecture": True, "Domain": True, "Service": True, "Metric": False,
+              "Deployment": False, "Database": True, "Language": False, "Helper": False}
+V0_TOGGLES = {"Language": True, "Library": True}
+DETAIL_LIMIT = 200  # 한 프로젝트의 구현 사례와 파일이 다 들어가는 수
+
+
+def graph_views(data: Path, full, check: bool) -> dict:
+    """그래프 화면 셋의 데이터를 만든다. 열쇠는 v1, v0, 저장소 이름이다."""
+    v1, v0 = load_graph(data, "v1"), load_graph(data, "v0")
+    repos = sorted(name for kind, name in full if kind == "Repo")
+
+    def page(title: str, graph, **options) -> dict:
+        return {"title": title, "check": check, **graph_data(graph, **options)}
+
+    views = {
+        "v1": page("바꾼 후 (v1): 무엇을 어떤 구조로 만들었나", v1, toggles=V1_TOGGLES, single=True,
+                   cards=cards(v1, lambda repo: f"/graph/{repo}")),
+        "v0": page("바꾸기 전 (v0): 무엇을 쓰나", v0, toggles=V0_TOGGLES, single=True, cards=cards(v0)),
+    }
+    detail = full.edge_subgraph([e for e in full.edges(keys=True) if e[2] in DETAIL]).copy()
+    for repo in repos:
+        key = ("Repo", repo)
+        detail.add_node(key)  # 구현 사례가 없어도 화면은 만든다
+        near = neighborhood(detail, key, 2, DETAIL_LIMIT)
+        team = " · 팀 프로젝트" if full.nodes[key].get("team") else ""
+        note = "" if near.number_of_edges() else "아직 정리한 구현 사례가 없습니다."
+        views[f"repo/{repo}"] = {**page(f"구현 사례 층: {repo}{team}", near, note=note, spring=170),
+                                 "repo": repo, "projects": repos}
+    return views
 
 
 class Ask(BaseModel):
@@ -93,7 +129,7 @@ def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = ma
     """서버를 만든다. 그래프 데이터가 틀리면 켜지지 않는다."""
     graph = load_graph(data, "v1", detail=True)
     check_screen = os.environ.get("CHECK_SCREEN", "1") != "0"
-    keep = ("url", "main_language", "uses_agent", "uses_3d", "absent", "summary", "limit", "first_choice", "kind", "aliases")
+    keep = ("url", "main_language", "uses_agent", "light_agent", "uses_3d", "team", "absent", "summary", "limit", "first_choice", "kind", "aliases")
     payload = {
         "nodes": [{"type": kind, "name": name, **{k: d[k] for k in keep if k in d}}
                   for (kind, name), d in graph.nodes(data=True)],
@@ -101,6 +137,7 @@ def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = ma
                   for h, t, r, d in graph.edges(keys=True, data=True)],
         "check": check_screen,
     }
+    views = graph_views(data, graph, check_screen)
     app = FastAPI(title="프로젝트 그래프", docs_url=None, redoc_url=None, openapi_url=None)
 
     @app.middleware("http")
@@ -113,6 +150,30 @@ def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = ma
     @app.get("/")
     def home() -> FileResponse:
         return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
+
+    def graph_page(status: int = 200) -> FileResponse:
+        return FileResponse(STATIC / "graph.html", status, headers={"Cache-Control": "no-cache"})
+
+    @app.get("/graph")
+    def graph_home() -> FileResponse:
+        return graph_page()
+
+    @app.get("/graph/{name}")
+    def graph_of(name: str) -> FileResponse:
+        return graph_page(200 if name == "v0" or f"repo/{name}" in views else 404)
+
+    def graph_view(key: str) -> JSONResponse:
+        if key not in views:
+            return JSONResponse({"message": "그런 프로젝트가 없어요."}, 404)
+        return JSONResponse(views[key])
+
+    @app.get("/api/viz/repo/{name}")
+    def repo_view(name: str) -> JSONResponse:
+        return graph_view(f"repo/{name}")
+
+    @app.get("/api/viz/{version}")
+    def version_view(version: str) -> JSONResponse:
+        return graph_view(version if version in {"v0", "v1"} else "")
 
     @app.get("/api/graph")
     def whole_graph() -> JSONResponse:

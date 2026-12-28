@@ -11,6 +11,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — Gradio 결과 확인 화면
+2026-12-28  eple  새 그래프 그리기에 맞춤(관계 이름과 높이를 render_html에 맡김)
 """
 
 from __future__ import annotations
@@ -29,21 +30,11 @@ from repo_graph.evaluation.metrics import average, score
 from repo_graph.evaluation.runner import LABELS, fingerprint, load_tech
 from repo_graph.graph.store import load_graph
 from repo_graph.viz.render import LABELS as KINDS
-from repo_graph.viz.render import render_html
+from repo_graph.viz.render import RELATION, render_html
 
 PATH = "/check"
 VERSIONS = {"v0": "v0 · 바꾸기 전 그래프", "v1": "v1 · 바꾼 뒤 그래프"}
-# 관계 이름은 static/ask.js의 RELATION과 같게 둔다. 거기에 없는 언어, 보조 도구, 라이브러리 관계는 여기서 정한다
-RELATION = {
-    "USES_TECH": "쓰는 기술", "HAS_ARCHITECTURE": "아키텍처", "IN_DOMAIN": "도메인", "INTEGRATES_WITH": "외부 서비스",
-    "MEASURED_BY": "평가지표", "DEPLOYED_ON": "배포", "USES_DATABASE": "DB", "HAS_IMPLEMENTATION": "구현 사례",
-    "IMPLEMENTS": "기능", "LOCATED_IN": "파일", "EXPLAINED_BY": "이유 문서", "uses_agent": "에이전트", "uses_3d": "3D",
-    "main_language": "주요 언어", "USES_LANGUAGE": "언어", "USES_HELPER": "보조 도구", "DEPENDS_ON": "쓰는 라이브러리",
-}
 FROM_CASE = {"IMPLEMENTS", "LOCATED_IN", "EXPLAINED_BY"}  # 구현 사례에서 나가는 관계. 나머지는 프로젝트에서 나간다
-# 그래프가 자리를 잡으면 멈추고 틀에 맞춘다. 그대로 두면 노드가 틀 밖으로 밀려난다
-FIT = ("<script>network.once('stabilizationIterationsDone', () => { network.setOptions({ physics: false }); network.fit() });"
-       "addEventListener('resize', () => network.fit())</script>")
 STOPPED = {
     None: "멈추지 않고 끝까지 답함",
     "link": "질문에 나온 이름을 그래프에서 찾지 못함",
@@ -151,12 +142,9 @@ def _picture(version: str, facts: list[dict]) -> str:
     if not graph:
         return head + '<p class="ck-muted">조회한 사실이 없습니다</p>'
     try:
-        page = render_html(graph, f"{version}에서 조회한 사실")
+        page = render_html(graph, f"{version}에서 조회한 사실", height=380)
     except ValueError:
         return head + '<p class="ck-muted">그릴 수 없는 이름이 있어 그래프를 만들지 않았어요. 위의 표를 보세요.</p>'
-    # 선에 마우스를 올리면 나오는 관계 이름을 사람 말로 바꾸고, 틀에 맞게 높이를 줄인다
-    page = re.sub(r'"title": "([A-Za-z0-9_]+)"', lambda m: f'"title": {json.dumps(_relation(m[1]))}', page)
-    page = page.replace("height: 720px", "height: 380px").replace("</body>", FIT + "</body>")
     return head + (f'<iframe title="{version} 부분 그래프" sandbox="allow-scripts" loading="lazy" '
                    f'srcdoc="{escape(page)}"></iframe>')
 

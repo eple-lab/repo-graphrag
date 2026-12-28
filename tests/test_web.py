@@ -3,8 +3,10 @@
 이력
 2026-12-28  eple  처음 작성 — 검색과 서버 테스트
 2026-12-28  eple  새 질문, 키 숨기기, 횟수 제한 테스트 추가
+2026-12-28  eple  그래프 화면과 데이터 테스트 추가
 """
 
+import re
 from pathlib import Path
 
 import pytest
@@ -64,9 +66,38 @@ def test_search_api_limits(client):
 
 
 def test_screen_never_builds_html_from_text():
-    source = "".join((STATIC / name).read_text("utf-8") for name in ("app.js", "ask.js"))
+    source = "".join((STATIC / name).read_text("utf-8") for name in ("app.js", "ask.js", "graph.js", "graph-page.js"))
     assert "localStorage" not in source and "sessionStorage" not in source
     assert not any(word in source for word in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("))
+
+
+@pytest.mark.parametrize("path", ["/graph", "/graph/v0", "/graph/cue-route"])
+def test_graph_pages_keep_the_strict_policy(client, path):
+    page = client.get(path)
+    policy = page.headers["content-security-policy"]
+    assert page.status_code == 200 and "default-src 'self'" in policy and "unsafe" not in policy
+    assert not re.search(r"<style|style=|<script(?![^>]*\bsrc=)|https?://", page.text)
+    for asset in re.findall(r'(?:src|href)="(/static/[^"]+)"', page.text):
+        assert client.get(asset).status_code == 200
+
+
+@pytest.mark.parametrize("path", ["/graph/없는저장소", "/graph/..%5Cserver.py", "/graph/%3Cscript%3E", "/api/viz/repo/없음",
+                                  "/api/viz/v2", "/graph/a/b"])
+def test_unknown_graph_is_not_found(client, path):
+    res = client.get(path)
+    assert res.status_code == 404 and "server.py" not in res.text and "<script>" not in res.text.replace('<script src', '')
+
+
+def test_graph_data(client):
+    v1 = client.get("/api/viz/v1").json()
+    assert len(v1["nodes"]) == 51 and len(v1["edges"]) == 63 and v1["single"] is True
+    assert [k for k, on in v1["toggles"].items() if on] == ["Tech", "Architecture", "Domain", "Service", "Database"]
+    assert v1["cards"]["Repo:cue-route"]["href"] == "/graph/cue-route"
+    v0 = client.get("/api/viz/v0").json()
+    assert len(v0["nodes"]) == 33 and len(v0["edges"]) == 43
+    detail = client.get("/api/viz/repo/cue-route").json()
+    assert detail["repo"] == "cue-route" and "cue-route" in detail["projects"]
+    assert [n["id"] for n in detail["nodes"] if n["kind"] == "Repo"] == ["Repo:cue-route"]
 
 
 SECRET = "secret-visitor-key-1234567890"

@@ -1,0 +1,31 @@
+/* 그래프 그림과 그 둘레. 사이트(/graph)와 저장한 HTML이 함께 쓴다. 변수가 없으면 밝은 색을 쓴다.
+   이력
+   2026-12-28  eple  처음 작성 */
+#graph { --label: var(--text, #1c2733); display: flex; flex-direction: column; min-width: 0; }
+#graph [hidden] { display: none !important; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; min-height: 32px; font-size: 14px; }
+.bar label { cursor: pointer; white-space: nowrap; }
+.bar button, .bar select, #card button { font: inherit; font-size: 13px; padding: 3px 10px; cursor: pointer; max-width: 100%;
+  background: var(--panel, #fff); color: var(--text, #1c2733); border: 1px solid var(--line, #aab4be); border-radius: 8px; }
+.picks { flex-basis: 100%; }
+.picks summary { cursor: pointer; color: var(--sub, #44536d); }
+.picks div { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 4px 0; }
+.picks .single { padding-left: 14px; border-left: 1px solid var(--line, #aab4be); }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin: 0 4px 0 2px; }
+.dot.diamond { border-radius: 0; transform: rotate(45deg) scale(.8); }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 6px 0; font-size: 14px; }
+.legend .new { display: inline-block; width: 22px; height: 3px; background: #e07b39; margin: 0 5px 4px 0; }
+.note { margin: 4px 0; font-size: 14px; color: var(--sub, #44536d); }
+.stage { position: relative; flex: 1; min-width: 0; }
+#mynetwork { border: 1px solid var(--line, #d0d6de); border-radius: 12px; min-width: 0; }
+#card { position: absolute; right: 12px; top: 12px; width: 270px; max-height: calc(100% - 24px); overflow: auto; z-index: 2;
+  box-sizing: border-box; background: var(--panel, #fff); border: 1px solid var(--line, #aab4be); border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18); padding: 12px 14px; font-size: 14px; overflow-wrap: anywhere; scrollbar-width: thin; }
+#card h2 { font-size: 16px; margin: 0 0 6px; }
+#card p { margin: 3px 0; }
+#card a { display: block; margin: 8px 0; }
+div.vis-tooltip { position: absolute; visibility: hidden; z-index: 3; white-space: nowrap; pointer-events: none;
+  padding: 3px 8px; font-size: 13px; background: #fff; color: #1c2733; border: 1px solid #aab4be; border-radius: 6px; }
+@media (max-width: 600px) {
+  #card { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 45%; }
+}
