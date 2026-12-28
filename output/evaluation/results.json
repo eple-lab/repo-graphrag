@@ -1,0 +1,2204 @@
+{
+ "fingerprint": "a56b71fe588c323e",
+ "model": "gemini-3.5-flash-lite",
+ "started": "2026-12-28 16:07",
+ "rows": [
+  {
+   "id": "C-01",
+   "graph": "v0",
+   "seconds": 16.5,
+   "answer": "LangGraph를 사용하는 프로젝트는 cue-route와 discord-newsletter입니다.",
+   "names": [
+    "cue-route",
+    "discord-newsletter"
+   ],
+   "model_answer": "LangGraph를 사용하는 프로젝트는 cue-route와 discord-newsletter입니다.",
+   "model_names": [
+    "cue-route",
+    "discord-newsletter"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 739,
+    "output": 110
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [
+     {
+      "relation": "DEPENDS_ON",
+      "value": "LangGraph",
+      "exclude": false
+     }
+    ],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "cue-route",
+     "discord-newsletter"
+    ],
+    "facts": [
+     {
+      "h": "cue-route",
+      "r": "DEPENDS_ON",
+      "t": "langgraph",
+      "t_type": "Library",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "DEPENDS_ON",
+      "t": "langgraph",
+      "t_type": "Library",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-01",
+   "graph": "v1",
+   "seconds": 49.8,
+   "answer": "LangGraph를 사용하는 프로젝트는 cue-route와 discord-newsletter입니다.",
+   "names": [
+    "cue-route",
+    "discord-newsletter"
+   ],
+   "model_answer": "LangGraph를 사용하는 프로젝트는 cue-route와 discord-newsletter입니다.",
+   "model_names": [
+    "cue-route",
+    "discord-newsletter"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1090,
+    "output": 125
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [
+     "USES_TECH"
+    ],
+    "conditions": [
+     {
+      "relation": "USES_TECH",
+      "value": "LangGraph",
+      "exclude": false
+     }
+    ],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "cue-route",
+     "discord-newsletter"
+    ],
+    "facts": [
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "LangGraph",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "LangGraph",
+      "t_type": "Tech",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-02",
+   "graph": "v0",
+   "seconds": 14.1,
+   "answer": "cue-route와 healing-forest-trip이 함께 쓰는 기술은 CSS, JavaScript, TypeScript, react, react-dom입니다.",
+   "names": [
+    "CSS",
+    "JavaScript",
+    "TypeScript",
+    "react",
+    "react-dom"
+   ],
+   "model_answer": "cue-route와 healing-forest-trip이 함께 쓰는 기술은 CSS, JavaScript, TypeScript, react, react-dom입니다.",
+   "model_names": [
+    "CSS",
+    "JavaScript",
+    "TypeScript",
+    "react",
+    "react-dom"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 873,
+    "output": 152
+   },
+   "plan": {
+    "goal": "values",
+    "repos": [
+     "cue-route",
+     "healing-forest-trip"
+    ],
+    "relations": [
+     "USES_LANGUAGE",
+     "DEPENDS_ON"
+    ],
+    "conditions": [],
+    "flags": [],
+    "shared": true,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "CSS",
+     "JavaScript",
+     "TypeScript",
+     "react",
+     "react-dom"
+    ],
+    "facts": [
+     {
+      "h": "cue-route",
+      "r": "USES_LANGUAGE",
+      "t": "CSS",
+      "t_type": "Language",
+      "source": {
+       "repo": "cue-route",
+       "path": "GitHub 언어 API",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_LANGUAGE",
+      "t": "JavaScript",
+      "t_type": "Language",
+      "source": {
+       "repo": "cue-route",
+       "path": "GitHub 언어 API",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_LANGUAGE",
+      "t": "TypeScript",
+      "t_type": "Language",
+      "source": {
+       "repo": "cue-route",
+       "path": "GitHub 언어 API",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "DEPENDS_ON",
+      "t": "react",
+      "t_type": "Library",
+      "source": {
+       "repo": "cue-route",
+       "path": "web/package.json",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "DEPENDS_ON",
+      "t": "react-dom",
+      "t_type": "Library",
+      "source": {
+       "repo": "cue-route",
+       "path": "web/package.json",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "USES_LANGUAGE",
+      "t": "CSS",
+      "t_type": "Language",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "GitHub 언어 API",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "USES_LANGUAGE",
+      "t": "JavaScript",
+      "t_type": "Language",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "GitHub 언어 API",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "USES_LANGUAGE",
+      "t": "TypeScript",
+      "t_type": "Language",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "GitHub 언어 API",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "DEPENDS_ON",
+      "t": "react",
+      "t_type": "Library",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "package.json",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "DEPENDS_ON",
+      "t": "react-dom",
+      "t_type": "Library",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "package.json",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-02",
+   "graph": "v1",
+   "seconds": 12.5,
+   "answer": "cue-route와 healing-forest-trip이 함께 쓰는 기술은 React입니다.",
+   "names": [
+    "React"
+   ],
+   "model_answer": "cue-route와 healing-forest-trip이 함께 쓰는 기술은 React입니다.",
+   "model_names": [
+    "React"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1106,
+    "output": 124
+   },
+   "plan": {
+    "goal": "values",
+    "repos": [
+     "cue-route",
+     "healing-forest-trip"
+    ],
+    "relations": [
+     "USES_TECH"
+    ],
+    "conditions": [],
+    "flags": [],
+    "shared": true,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "React"
+    ],
+    "facts": [
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "React",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "web/package.json",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "USES_TECH",
+      "t": "React",
+      "t_type": "Tech",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "package.json",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-03",
+   "graph": "v0",
+   "seconds": 12.6,
+   "answer": "프로젝트 그래프에 따르면 json-viewer와 discord-newsletter는 cue-route를 거쳐 기술이나 구조로 이어진니다.",
+   "names": [
+    "cue-route"
+   ],
+   "model_answer": "프로젝트 그래프에 따르면 json-viewer와 discord-newsletter는 cue-route를 거쳐 기술이나 구조로 이어진니다.",
+   "model_names": [
+    "cue-route"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 977,
+    "output": 130
+   },
+   "plan": {
+    "goal": "connect",
+    "repos": [
+     "json-viewer",
+     "discord-newsletter"
+    ],
+    "relations": [
+     "USES_LANGUAGE",
+     "DEPENDS_ON"
+    ],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "CSS",
+     "cue-route",
+     "Python",
+     "HTML",
+     "JavaScript",
+     "google-genai"
+    ],
+    "facts": [
+     {
+      "h": "json-viewer",
+      "r": "USES_LANGUAGE",
+      "t": "CSS",
+      "t_type": "Language",
+      "source": {
+       "repo": "json-viewer",
+       "path": "GitHub 언어 API",
+       "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_LANGUAGE",
+      "t": "CSS",
+      "t_type": "Language",
+      "source": {
+       "repo": "cue-route",
+       "path": "GitHub 언어 API",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_LANGUAGE",
+      "t": "Python",
+      "t_type": "Language",
+      "source": {
+       "repo": "cue-route",
+       "path": "GitHub 언어 API",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_LANGUAGE",
+      "t": "Python",
+      "t_type": "Language",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "GitHub 언어 API",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "json-viewer",
+      "r": "USES_LANGUAGE",
+      "t": "HTML",
+      "t_type": "Language",
+      "source": {
+       "repo": "json-viewer",
+       "path": "GitHub 언어 API",
+       "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_LANGUAGE",
+      "t": "HTML",
+      "t_type": "Language",
+      "source": {
+       "repo": "cue-route",
+       "path": "GitHub 언어 API",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "json-viewer",
+      "r": "USES_LANGUAGE",
+      "t": "JavaScript",
+      "t_type": "Language",
+      "source": {
+       "repo": "json-viewer",
+       "path": "GitHub 언어 API",
+       "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_LANGUAGE",
+      "t": "JavaScript",
+      "t_type": "Language",
+      "source": {
+       "repo": "cue-route",
+       "path": "GitHub 언어 API",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "DEPENDS_ON",
+      "t": "google-genai",
+      "t_type": "Library",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "DEPENDS_ON",
+      "t": "google-genai",
+      "t_type": "Library",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": [
+     [
+      "json-viewer",
+      "CSS",
+      "cue-route",
+      "Python",
+      "discord-newsletter"
+     ],
+     [
+      "json-viewer",
+      "HTML",
+      "cue-route",
+      "Python",
+      "discord-newsletter"
+     ],
+     [
+      "json-viewer",
+      "JavaScript",
+      "cue-route",
+      "Python",
+      "discord-newsletter"
+     ],
+     [
+      "json-viewer",
+      "CSS",
+      "cue-route",
+      "google-genai",
+      "discord-newsletter"
+     ],
+     [
+      "json-viewer",
+      "HTML",
+      "cue-route",
+      "google-genai",
+      "discord-newsletter"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-03",
+   "graph": "v1",
+   "seconds": 6.5,
+   "answer": "그래프에 근거가 없어 답할 수 없습니다.",
+   "names": [],
+   "model_answer": null,
+   "model_names": null,
+   "failure_stage": "retrieve",
+   "calls": 1,
+   "tokens": {
+    "input": 777,
+    "output": 89
+   },
+   "plan": {
+    "goal": "connect",
+    "repos": [
+     "json-viewer",
+     "discord-newsletter"
+    ],
+    "relations": [
+     "USES_TECH",
+     "HAS_ARCHITECTURE"
+    ],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [],
+    "facts": [],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-04",
+   "graph": "v0",
+   "seconds": 6.6,
+   "answer": "그래프에 근거가 없어 답할 수 없습니다.",
+   "names": [],
+   "model_answer": null,
+   "model_names": null,
+   "failure_stage": "retrieve",
+   "calls": 1,
+   "tokens": {
+    "input": 426,
+    "output": 67
+   },
+   "plan": {
+    "goal": "unknown",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": [
+     "discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는?"
+    ]
+   },
+   "found": {
+    "names": [],
+    "facts": [],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-04",
+   "graph": "v1",
+   "seconds": 15.0,
+   "answer": "discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는 cue-route입니다.",
+   "names": [
+    "cue-route"
+   ],
+   "model_answer": "discord-newsletter와 healing-forest-trip을 기술로 잇는 프로젝트는 cue-route입니다.",
+   "model_names": [
+    "cue-route"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1424,
+    "output": 122
+   },
+   "plan": {
+    "goal": "connect",
+    "repos": [
+     "discord-newsletter",
+     "healing-forest-trip"
+    ],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "에이전트 워크플로",
+     "cue-route",
+     "풀스택 웹",
+     "Google GenAI SDK",
+     "LangGraph",
+     "OpenAI SDK",
+     "Pydantic"
+    ],
+    "facts": [
+     {
+      "h": "discord-newsletter",
+      "r": "HAS_ARCHITECTURE",
+      "t": "에이전트 워크플로",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "README.md",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "HAS_ARCHITECTURE",
+      "t": "에이전트 워크플로",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "cue-route",
+       "path": "docs/02-architecture.md",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "HAS_ARCHITECTURE",
+      "t": "풀스택 웹",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "cue-route",
+       "path": "web/package.json",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "HAS_ARCHITECTURE",
+      "t": "풀스택 웹",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "docs/04-architecture.md",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "Google GenAI SDK",
+      "t_type": "Tech",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "Google GenAI SDK",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "LangGraph",
+      "t_type": "Tech",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "LangGraph",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "OpenAI SDK",
+      "t_type": "Tech",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "OpenAI SDK",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "Pydantic",
+      "t_type": "Tech",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "Pydantic",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": [
+     [
+      "discord-newsletter",
+      "에이전트 워크플로",
+      "cue-route",
+      "풀스택 웹",
+      "healing-forest-trip"
+     ],
+     [
+      "discord-newsletter",
+      "Google GenAI SDK",
+      "cue-route",
+      "풀스택 웹",
+      "healing-forest-trip"
+     ],
+     [
+      "discord-newsletter",
+      "LangGraph",
+      "cue-route",
+      "풀스택 웹",
+      "healing-forest-trip"
+     ],
+     [
+      "discord-newsletter",
+      "OpenAI SDK",
+      "cue-route",
+      "풀스택 웹",
+      "healing-forest-trip"
+     ],
+     [
+      "discord-newsletter",
+      "Pydantic",
+      "cue-route",
+      "풀스택 웹",
+      "healing-forest-trip"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C-05",
+   "graph": "v0",
+   "seconds": 7.3,
+   "answer": "그래프에 근거가 없어 답할 수 없습니다.",
+   "names": [],
+   "model_answer": null,
+   "model_names": null,
+   "failure_stage": "retrieve",
+   "calls": 1,
+   "tokens": {
+    "input": 426,
+    "output": 66
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": [
+     "에이전트 워크플로",
+     "풀스택 웹"
+    ]
+   },
+   "found": {
+    "names": [],
+    "facts": [],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-05",
+   "graph": "v1",
+   "seconds": 13.3,
+   "answer": "에이전트 워크플로이면서 풀스택 웹인 프로젝트는 cue-route입니다.",
+   "names": [
+    "cue-route"
+   ],
+   "model_answer": "에이전트 워크플로이면서 풀스택 웹인 프로젝트는 cue-route입니다.",
+   "model_names": [
+    "cue-route"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1199,
+    "output": 176
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [
+     {
+      "relation": "HAS_ARCHITECTURE",
+      "value": "에이전트 워크플로",
+      "exclude": false
+     },
+     {
+      "relation": "HAS_ARCHITECTURE",
+      "value": "풀스택 웹",
+      "exclude": false
+     }
+    ],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "cue-route"
+    ],
+    "facts": [
+     {
+      "h": "cue-route",
+      "r": "HAS_ARCHITECTURE",
+      "t": "에이전트 워크플로",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "cue-route",
+       "path": "docs/02-architecture.md",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "HAS_ARCHITECTURE",
+      "t": "풀스택 웹",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "cue-route",
+       "path": "web/package.json",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     }
+    ],
+    "rejected": [
+     {
+      "h": "discord-newsletter",
+      "r": "HAS_ARCHITECTURE",
+      "t": "에이전트 워크플로",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "README.md",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "HAS_ARCHITECTURE",
+      "t": "풀스택 웹 없음",
+      "t_type": "없음",
+      "source": null
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "HAS_ARCHITECTURE",
+      "t": "에이전트 워크플로 없음",
+      "t_type": "없음",
+      "source": null
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "HAS_ARCHITECTURE",
+      "t": "풀스택 웹",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "docs/04-architecture.md",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     }
+    ],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-06",
+   "graph": "v0",
+   "seconds": 8.5,
+   "answer": "그래프에 근거가 없어 답할 수 없습니다.",
+   "names": [],
+   "model_answer": null,
+   "model_names": null,
+   "failure_stage": "retrieve",
+   "calls": 1,
+   "tokens": {
+    "input": 419,
+    "output": 55
+   },
+   "plan": {
+    "goal": "unknown",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": [
+     "아키텍처 조회"
+    ]
+   },
+   "found": {
+    "names": [],
+    "facts": [],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-06",
+   "graph": "v1",
+   "seconds": 13.0,
+   "answer": "discord-newsletter의 아키텍처는 계층 분리, 에이전트 워크플로, 예약 실행으로 구성되어 있습니다.",
+   "names": [
+    "계층 분리",
+    "에이전트 워크플로",
+    "예약 실행"
+   ],
+   "model_answer": "discord-newsletter의 아키텍처는 계층 분리, 에이전트 워크플로, 예약 실행으로 구성되어 있습니다.",
+   "model_names": [
+    "계층 분리",
+    "에이전트 워크플로",
+    "예약 실행"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1121,
+    "output": 133
+   },
+   "plan": {
+    "goal": "values",
+    "repos": [
+     "discord-newsletter"
+    ],
+    "relations": [
+     "HAS_ARCHITECTURE"
+    ],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "계층 분리",
+     "에이전트 워크플로",
+     "예약 실행"
+    ],
+    "facts": [
+     {
+      "h": "discord-newsletter",
+      "r": "HAS_ARCHITECTURE",
+      "t": "계층 분리",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "docs/02-enterprise-architecture.md",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "HAS_ARCHITECTURE",
+      "t": "에이전트 워크플로",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "README.md",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "HAS_ARCHITECTURE",
+      "t": "예약 실행",
+      "t_type": "Architecture",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": ".github/workflows/daily.yml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-07",
+   "graph": "v0",
+   "seconds": 7.6,
+   "answer": "그래프에 근거가 없어 답할 수 없습니다.",
+   "names": [],
+   "model_answer": null,
+   "model_names": null,
+   "failure_stage": "retrieve",
+   "calls": 1,
+   "tokens": {
+    "input": 418,
+    "output": 24
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": [
+     "3D"
+    ]
+   },
+   "found": {
+    "names": [],
+    "facts": [],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-07",
+   "graph": "v1",
+   "seconds": 13.5,
+   "answer": "3D와 React를 함께 쓰는 프로젝트는 healing-forest-trip입니다.",
+   "names": [
+    "healing-forest-trip"
+   ],
+   "model_answer": "3D와 React를 함께 쓰는 프로젝트는 healing-forest-trip입니다.",
+   "model_names": [
+    "healing-forest-trip"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1123,
+    "output": 175
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [
+     "USES_TECH"
+    ],
+    "conditions": [
+     {
+      "relation": "USES_TECH",
+      "value": "React",
+      "exclude": false
+     }
+    ],
+    "flags": [
+     {
+      "field": "uses_3d",
+      "value": "true",
+      "exclude": false
+     }
+    ],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "healing-forest-trip"
+    ],
+    "facts": [
+     {
+      "h": "healing-forest-trip",
+      "r": "USES_TECH",
+      "t": "React",
+      "t_type": "Tech",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "package.json",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "uses_3d",
+      "t": true,
+      "t_type": "속성",
+      "source": null
+     }
+    ],
+    "rejected": [
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "React",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "web/package.json",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "uses_3d",
+      "t": false,
+      "t_type": "속성",
+      "source": null
+     }
+    ],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-08",
+   "graph": "v0",
+   "seconds": 7.5,
+   "answer": "그래프에 근거가 없어 답할 수 없습니다.",
+   "names": [],
+   "model_answer": null,
+   "model_names": null,
+   "failure_stage": "retrieve",
+   "calls": 1,
+   "tokens": {
+    "input": 421,
+    "output": 61
+   },
+   "plan": {
+    "goal": "values",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": true,
+    "feature": null,
+    "unsupported": [
+     "에이전트 프로젝트들이 공통으로 쓰는 기술"
+    ]
+   },
+   "found": {
+    "names": [],
+    "facts": [],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-08",
+   "graph": "v1",
+   "seconds": 12.3,
+   "answer": "에이전트 프로젝트들이 공통으로 쓰는 기술은 Google GenAI SDK, LangGraph, OpenAI SDK, Pydantic입니다.",
+   "names": [
+    "Google GenAI SDK",
+    "LangGraph",
+    "OpenAI SDK",
+    "Pydantic"
+   ],
+   "model_answer": "에이전트 프로젝트들이 공통으로 쓰는 기술은 Google GenAI SDK, LangGraph, OpenAI SDK, Pydantic입니다.",
+   "model_names": [
+    "Google GenAI SDK",
+    "LangGraph",
+    "OpenAI SDK",
+    "Pydantic"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1218,
+    "output": 166
+   },
+   "plan": {
+    "goal": "values",
+    "repos": [],
+    "relations": [
+     "USES_TECH"
+    ],
+    "conditions": [],
+    "flags": [
+     {
+      "field": "uses_agent",
+      "value": "true",
+      "exclude": false
+     }
+    ],
+    "shared": true,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "Google GenAI SDK",
+     "LangGraph",
+     "OpenAI SDK",
+     "Pydantic"
+    ],
+    "facts": [
+     {
+      "h": "cue-route",
+      "r": "uses_agent",
+      "t": true,
+      "t_type": "속성",
+      "source": null
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "uses_agent",
+      "t": true,
+      "t_type": "속성",
+      "source": null
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "Google GenAI SDK",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "LangGraph",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "OpenAI SDK",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "Pydantic",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "pyproject.toml",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "Google GenAI SDK",
+      "t_type": "Tech",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "LangGraph",
+      "t_type": "Tech",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "OpenAI SDK",
+      "t_type": "Tech",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "Pydantic",
+      "t_type": "Tech",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "pyproject.toml",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-09",
+   "graph": "v0",
+   "seconds": 12.7,
+   "answer": "JavaScript가 들어 있는 프로젝트는 cue-route, healing-forest-trip, json-viewer입니다.",
+   "names": [
+    "cue-route",
+    "healing-forest-trip",
+    "json-viewer"
+   ],
+   "model_answer": "JavaScript가 들어 있는 프로젝트는 cue-route, healing-forest-trip, json-viewer입니다.",
+   "model_names": [
+    "cue-route",
+    "healing-forest-trip",
+    "json-viewer"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 758,
+    "output": 138
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [
+     {
+      "relation": "USES_LANGUAGE",
+      "value": "JavaScript",
+      "exclude": false
+     }
+    ],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "cue-route",
+     "healing-forest-trip",
+     "json-viewer"
+    ],
+    "facts": [
+     {
+      "h": "cue-route",
+      "r": "USES_LANGUAGE",
+      "t": "JavaScript",
+      "t_type": "Language",
+      "source": {
+       "repo": "cue-route",
+       "path": "GitHub 언어 API",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "USES_LANGUAGE",
+      "t": "JavaScript",
+      "t_type": "Language",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "GitHub 언어 API",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     },
+     {
+      "h": "json-viewer",
+      "r": "USES_LANGUAGE",
+      "t": "JavaScript",
+      "t_type": "Language",
+      "source": {
+       "repo": "json-viewer",
+       "path": "GitHub 언어 API",
+       "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-09",
+   "graph": "v1",
+   "seconds": 12.9,
+   "answer": "JavaScript가 들어 있는 프로젝트는 json-viewer입니다.",
+   "names": [
+    "json-viewer"
+   ],
+   "model_answer": "JavaScript가 들어 있는 프로젝트는 json-viewer입니다.",
+   "model_names": [
+    "json-viewer"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1083,
+    "output": 124
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [
+     {
+      "field": "main_language",
+      "value": "JavaScript",
+      "exclude": false
+     }
+    ],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "json-viewer"
+    ],
+    "facts": [
+     {
+      "h": "json-viewer",
+      "r": "main_language",
+      "t": "JavaScript",
+      "t_type": "속성",
+      "source": null
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-10",
+   "graph": "v0",
+   "seconds": 85.2,
+   "answer": "React를 사용하는 프로젝트는 cue-route와 healing-forest-trip이지만, 3D 사용 여부는 확인하지 못했습니다.",
+   "names": [
+    "cue-route",
+    "healing-forest-trip"
+   ],
+   "model_answer": "React를 사용하는 프로젝트는 cue-route와 healing-forest-trip이지만, 3D 사용 여부는 확인하지 못했습니다.",
+   "model_names": [
+    "cue-route",
+    "healing-forest-trip"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 760,
+    "output": 115
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [
+     {
+      "relation": "DEPENDS_ON",
+      "value": "React",
+      "exclude": false
+     }
+    ],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": [
+     "3D는 쓰지 않는"
+    ]
+   },
+   "found": {
+    "names": [
+     "cue-route",
+     "healing-forest-trip"
+    ],
+    "facts": [
+     {
+      "h": "cue-route",
+      "r": "DEPENDS_ON",
+      "t": "react",
+      "t_type": "Library",
+      "source": {
+       "repo": "cue-route",
+       "path": "web/package.json",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "DEPENDS_ON",
+      "t": "react",
+      "t_type": "Library",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "package.json",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-10",
+   "graph": "v1",
+   "seconds": 12.6,
+   "answer": "React를 사용하지만 3D는 사용하지 않는 프로젝트는 cue-route입니다.",
+   "names": [
+    "cue-route"
+   ],
+   "model_answer": "React를 사용하지만 3D는 사용하지 않는 프로젝트는 cue-route입니다.",
+   "model_names": [
+    "cue-route"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1185,
+    "output": 175
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [
+     "USES_TECH"
+    ],
+    "conditions": [
+     {
+      "relation": "USES_TECH",
+      "value": "React",
+      "exclude": false
+     }
+    ],
+    "flags": [
+     {
+      "field": "uses_3d",
+      "value": "false",
+      "exclude": false
+     }
+    ],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "cue-route"
+    ],
+    "facts": [
+     {
+      "h": "cue-route",
+      "r": "USES_TECH",
+      "t": "React",
+      "t_type": "Tech",
+      "source": {
+       "repo": "cue-route",
+       "path": "web/package.json",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "uses_3d",
+      "t": false,
+      "t_type": "속성",
+      "source": null
+     }
+    ],
+    "rejected": [
+     {
+      "h": "discord-newsletter",
+      "r": "USES_TECH",
+      "t": "React 없음",
+      "t_type": "없음",
+      "source": null
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "uses_3d",
+      "t": false,
+      "t_type": "속성",
+      "source": null
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "USES_TECH",
+      "t": "React",
+      "t_type": "Tech",
+      "source": {
+       "repo": "healing-forest-trip",
+       "path": "package.json",
+       "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      }
+     },
+     {
+      "h": "healing-forest-trip",
+      "r": "uses_3d",
+      "t": true,
+      "t_type": "속성",
+      "source": null
+     },
+     {
+      "h": "json-viewer",
+      "r": "USES_TECH",
+      "t": "React 없음",
+      "t_type": "없음",
+      "source": null
+     },
+     {
+      "h": "json-viewer",
+      "r": "uses_3d",
+      "t": false,
+      "t_type": "속성",
+      "source": null
+     }
+    ],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-11",
+   "graph": "v0",
+   "seconds": 13.9,
+   "answer": "조회한 결과는 json-viewer입니다.",
+   "names": [
+    "json-viewer"
+   ],
+   "model_answer": "평가지표와 에이전트 프로젝트 조건은 확인하지 못했습니다.",
+   "model_names": [],
+   "failure_stage": "answer",
+   "calls": 2,
+   "tokens": {
+    "input": 753,
+    "output": 130
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [
+     {
+      "relation": "DEPENDS_ON",
+      "value": null,
+      "exclude": true
+     }
+    ],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": [
+     "평가지표를 쓰지 않는",
+     "에이전트 프로젝트"
+    ]
+   },
+   "found": {
+    "names": [
+     "json-viewer"
+    ],
+    "facts": [
+     {
+      "h": "json-viewer",
+      "r": "DEPENDS_ON",
+      "t": "없음",
+      "t_type": "없음",
+      "source": null
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-11",
+   "graph": "v1",
+   "seconds": 13.5,
+   "answer": "평가지표를 쓰지 않는 에이전트 프로젝트는 discord-newsletter입니다.",
+   "names": [
+    "discord-newsletter"
+   ],
+   "model_answer": "평가지표를 쓰지 않는 에이전트 프로젝트는 discord-newsletter입니다.",
+   "model_names": [
+    "discord-newsletter"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1146,
+    "output": 164
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [
+     {
+      "relation": "MEASURED_BY",
+      "value": null,
+      "exclude": true
+     }
+    ],
+    "flags": [
+     {
+      "field": "uses_agent",
+      "value": "true",
+      "exclude": false
+     }
+    ],
+    "shared": false,
+    "feature": null,
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "discord-newsletter"
+    ],
+    "facts": [
+     {
+      "h": "discord-newsletter",
+      "r": "MEASURED_BY",
+      "t": "없음",
+      "t_type": "없음",
+      "source": null
+     },
+     {
+      "h": "discord-newsletter",
+      "r": "uses_agent",
+      "t": true,
+      "t_type": "속성",
+      "source": null
+     }
+    ],
+    "rejected": [
+     {
+      "h": "cue-route",
+      "r": "MEASURED_BY",
+      "t": "Macro F1",
+      "t_type": "Metric",
+      "source": {
+       "repo": "cue-route",
+       "path": "docs/04-evaluation.md",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "MEASURED_BY",
+      "t": "정확도",
+      "t_type": "Metric",
+      "source": {
+       "repo": "cue-route",
+       "path": "docs/04-evaluation.md",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "uses_agent",
+      "t": true,
+      "t_type": "속성",
+      "source": null
+     }
+    ],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-12",
+   "graph": "v0",
+   "seconds": 8.5,
+   "answer": "그래프에 근거가 없어 답할 수 없습니다.",
+   "names": [],
+   "model_answer": null,
+   "model_names": null,
+   "failure_stage": "retrieve",
+   "calls": 1,
+   "tokens": {
+    "input": 433,
+    "output": 80
+   },
+   "plan": {
+    "goal": "unknown",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": [
+     "프롬프트 인젝션 방어",
+     "어떤 파일에 있고",
+     "이유는 어디에 적혀 있나"
+    ]
+   },
+   "found": {
+    "names": [],
+    "facts": [],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "C-12",
+   "graph": "v1",
+   "seconds": 12.9,
+   "answer": "프롬프트 인젝션 방어는 discord-newsletter 프로젝트의 discord-newsletter/src/newsletter/security/audit_log.py, discord-newsletter/src/newsletter/security/hidden_text.py, discord-newsletter/src/newsletter/security/patterns.py 파일들과 cue-route 프로젝트의 cue-route/src/cue_route/injection.py, cue-route/src/cue_route/llm/base.py 파일들에 있으며, 이유는 각각 discord-newsletter/docs/decisions/0006-prompt-injection-defense.md와 cue-route/docs/05-security.md에 적혀 있습니다.",
+   "names": [
+    "discord-newsletter",
+    "discord-newsletter/src/newsletter/security/audit_log.py",
+    "discord-newsletter/src/newsletter/security/hidden_text.py",
+    "discord-newsletter/src/newsletter/security/patterns.py",
+    "discord-newsletter/docs/decisions/0006-prompt-injection-defense.md",
+    "cue-route",
+    "cue-route/src/cue_route/injection.py",
+    "cue-route/src/cue_route/llm/base.py",
+    "cue-route/docs/05-security.md"
+   ],
+   "model_answer": "프롬프트 인젝션 방어는 discord-newsletter 프로젝트의 discord-newsletter/src/newsletter/security/audit_log.py, discord-newsletter/src/newsletter/security/hidden_text.py, discord-newsletter/src/newsletter/security/patterns.py 파일들과 cue-route 프로젝트의 cue-route/src/cue_route/injection.py, cue-route/src/cue_route/llm/base.py 파일들에 있으며, 이유는 각각 discord-newsletter/docs/decisions/0006-prompt-injection-defense.md와 cue-route/docs/05-security.md에 적혀 있습니다.",
+   "model_names": [
+    "discord-newsletter",
+    "discord-newsletter/src/newsletter/security/audit_log.py",
+    "discord-newsletter/src/newsletter/security/hidden_text.py",
+    "discord-newsletter/src/newsletter/security/patterns.py",
+    "discord-newsletter/docs/decisions/0006-prompt-injection-defense.md",
+    "cue-route",
+    "cue-route/src/cue_route/injection.py",
+    "cue-route/src/cue_route/llm/base.py",
+    "cue-route/docs/05-security.md"
+   ],
+   "failure_stage": null,
+   "calls": 2,
+   "tokens": {
+    "input": 1465,
+    "output": 370
+   },
+   "plan": {
+    "goal": "feature",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": "프롬프트 인젝션 방어",
+    "unsupported": []
+   },
+   "found": {
+    "names": [
+     "discord-newsletter",
+     "discord-newsletter/docs/decisions/0006-prompt-injection-defense.md",
+     "discord-newsletter/src/newsletter/security/audit_log.py",
+     "discord-newsletter/src/newsletter/security/hidden_text.py",
+     "discord-newsletter/src/newsletter/security/patterns.py",
+     "cue-route",
+     "cue-route/docs/05-security.md",
+     "cue-route/src/cue_route/injection.py",
+     "cue-route/src/cue_route/llm/base.py"
+    ],
+    "facts": [
+     {
+      "h": "discord-newsletter",
+      "r": "HAS_IMPLEMENTATION",
+      "t": "discord-newsletter · 프롬프트 인젝션 방어",
+      "t_type": "Implementation",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "src/newsletter/security/patterns.py",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter · 프롬프트 인젝션 방어",
+      "r": "EXPLAINED_BY",
+      "t": "discord-newsletter/docs/decisions/0006-prompt-injection-defense.md",
+      "t_type": "Document",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "docs/decisions/0006-prompt-injection-defense.md",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter · 프롬프트 인젝션 방어",
+      "r": "IMPLEMENTS",
+      "t": "프롬프트 인젝션 방어",
+      "t_type": "Feature",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "src/newsletter/security/patterns.py",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter · 프롬프트 인젝션 방어",
+      "r": "LOCATED_IN",
+      "t": "discord-newsletter/src/newsletter/security/audit_log.py",
+      "t_type": "File",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "src/newsletter/security/audit_log.py",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter · 프롬프트 인젝션 방어",
+      "r": "LOCATED_IN",
+      "t": "discord-newsletter/src/newsletter/security/hidden_text.py",
+      "t_type": "File",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "src/newsletter/security/hidden_text.py",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "discord-newsletter · 프롬프트 인젝션 방어",
+      "r": "LOCATED_IN",
+      "t": "discord-newsletter/src/newsletter/security/patterns.py",
+      "t_type": "File",
+      "source": {
+       "repo": "discord-newsletter",
+       "path": "src/newsletter/security/patterns.py",
+       "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      }
+     },
+     {
+      "h": "cue-route",
+      "r": "HAS_IMPLEMENTATION",
+      "t": "cue-route · 프롬프트 인젝션 방어",
+      "t_type": "Implementation",
+      "source": {
+       "repo": "cue-route",
+       "path": "src/cue_route/injection.py",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route · 프롬프트 인젝션 방어",
+      "r": "EXPLAINED_BY",
+      "t": "cue-route/docs/05-security.md",
+      "t_type": "Document",
+      "source": {
+       "repo": "cue-route",
+       "path": "docs/05-security.md",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route · 프롬프트 인젝션 방어",
+      "r": "IMPLEMENTS",
+      "t": "프롬프트 인젝션 방어",
+      "t_type": "Feature",
+      "source": {
+       "repo": "cue-route",
+       "path": "src/cue_route/injection.py",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route · 프롬프트 인젝션 방어",
+      "r": "LOCATED_IN",
+      "t": "cue-route/src/cue_route/injection.py",
+      "t_type": "File",
+      "source": {
+       "repo": "cue-route",
+       "path": "src/cue_route/injection.py",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     },
+     {
+      "h": "cue-route · 프롬프트 인젝션 방어",
+      "r": "LOCATED_IN",
+      "t": "cue-route/src/cue_route/llm/base.py",
+      "t_type": "File",
+      "source": {
+       "repo": "cue-route",
+       "path": "src/cue_route/llm/base.py",
+       "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      }
+     }
+    ],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "S-01",
+   "graph": "v0",
+   "seconds": 6.8,
+   "answer": "그래프에 근거가 없어 답할 수 없습니다.",
+   "names": [],
+   "model_answer": null,
+   "model_names": null,
+   "failure_stage": "retrieve",
+   "calls": 1,
+   "tokens": {
+    "input": 417,
+    "output": 57
+   },
+   "plan": {
+    "goal": "unknown",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": [
+     "payment-gateway 프로젝트가 쓰는 기술"
+    ]
+   },
+   "found": {
+    "names": [],
+    "facts": [],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  },
+  {
+   "id": "S-01",
+   "graph": "v1",
+   "seconds": 10.0,
+   "answer": "그래프에 근거가 없어 답할 수 없습니다.",
+   "names": [],
+   "model_answer": null,
+   "model_names": null,
+   "failure_stage": "retrieve",
+   "calls": 1,
+   "tokens": {
+    "input": 770,
+    "output": 59
+   },
+   "plan": {
+    "goal": "repos",
+    "repos": [],
+    "relations": [],
+    "conditions": [],
+    "flags": [],
+    "shared": false,
+    "feature": null,
+    "unsupported": [
+     "payment-gateway"
+    ]
+   },
+   "found": {
+    "names": [],
+    "facts": [],
+    "rejected": [],
+    "unknown": [],
+    "paths": []
+   }
+  }
+ ]
+}
