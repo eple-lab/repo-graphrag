@@ -267,7 +267,7 @@ v0의 정보로 답할 수 있는 문항은 전후가 똑같습니다. 스키마
 
 ### 화면
 
-[repo-graphrag.onrender.com](https://repo-graphrag.onrender.com/)에 배포했습니다. 결과 확인 화면은 무료 서버의 CPU가 작아 배포에서는 꺼 두었고, 로컬에서 `uv run python app.py`로 켜면 보입니다.
+[repo-graphrag.onrender.com](https://repo-graphrag.onrender.com/)에 배포했습니다. 결과 확인 화면은 로컬에서만 씁니다(`uv run python app.py`). 켜면 서버를 켜는 데 드는 CPU 시간이 5.4초에서 15.6초로 늘어, CPU가 작은 무료 서버에서는 뺐습니다([D-0011](docs/decisions/0011-two-screens.md)).
 
 | 화면 | 보이는 것 | 키 |
 | --- | --- | --- |
@@ -332,7 +332,6 @@ Installed 78 packages in 5.02s
 
 - **답할 이름이 많을 때.** 3차의 C-12에서 조회는 모두 맞았는데 답에 파일 이름을 적지 않았습니다. 이 문항에 맞춰 고치면 점수가 실력보다 높아져 그대로 뒀습니다. 고친다면 이름이 많을 때 목록을 코드가 붙이는 방법을 먼저 시험하겠습니다.
 - **질문하기의 부분 그래프.** [PRD](docs/01-prd.md)의 F-07은 부분 그래프까지 보여 주기로 했지만, 질문하기 화면에는 아직 없습니다.
-- **배포한 사이트의 결과 확인.** 지금은 꺼 두었습니다. 켜면 서버를 켜는 데 드는 CPU 시간이 5.4초에서 15.6초로 늘어, 가볍게 다시 만들지 정해야 합니다([D-0011](docs/decisions/0011-two-screens.md)).
 - **일반 RAG와의 비교.** 그래프를 쓴 효과를 말하려면 필요하지만 아직 정하지 않은 제안입니다([열린 질문](docs/07-open-questions.md)).
 
 ### 한계
