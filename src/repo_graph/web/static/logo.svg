@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- 가운데 프로젝트(네모)가 기술, 도메인, 모델(동그라미)과 이어진 모양. 색은 그래프 화면의 노드 색을 따른다 -->
+  <path d="M16 16 6.5 7.5M16 16 26 9M16 16l7.5 10M16 16 7 24.5" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="6.5" cy="7.5" r="3.7" fill="#8fb8de"/>
+  <circle cx="26" cy="9" r="3.7" fill="#e07b39"/>
+  <circle cx="23.5" cy="26" r="3.7" fill="#d65f9e"/>
+  <circle cx="7" cy="24.5" r="3.7" fill="#5b9a68"/>
+  <rect x="10" y="10.5" width="12" height="11" rx="3.4" fill="#0d9488"/>
+</svg>

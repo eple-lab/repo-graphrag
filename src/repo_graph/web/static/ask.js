@@ -16,7 +16,7 @@
  * 2026-12-28  eple  그래프 화면에서 #ask로 오면 질문하기를 연다
  * 2026-12-28  eple  문서 관계 이름 추가
  * 2026-12-29  eple  AI 모델 관계와 정확한 이름 추가
- * 2026-12-29  eple  준비된 질문 추가
+ * 2026-12-29  eple  준비된 질문 추가, 새 질문은 제목을 눌러 펼침
  */
 const RELATION = { USES_TECH: '쓰는 기술', HAS_ARCHITECTURE: '아키텍처', IN_DOMAIN: '도메인', INTEGRATES_WITH: '외부 서비스', MEASURED_BY: '평가지표',
   DEPLOYED_ON: '배포', USES_DATABASE: 'DB', HAS_IMPLEMENTATION: '구현 사례', IMPLEMENTS: '기능', LOCATED_IN: '파일', EXPLAINED_BY: '이유 문서',
@@ -32,7 +32,7 @@ function show(name) {
 }
 $('go-browse').onclick = () => show('browse')
 if (location.hash === '#ask') show('ask')
-$('go-ask').onclick = () => { show('ask'); ($('ready').hidden ? $('question') : $('ready-list').querySelector('button')).focus({ preventScroll: true }) }
+$('go-ask').onclick = () => { show('ask'); $('new-question').querySelector('summary').focus({ preventScroll: true }) }
 // 찾기에서 고르면 둘러보기로 돌아가야 결과가 보인다
 $('results').addEventListener('click', () => show('browse'), true)
 
@@ -92,10 +92,10 @@ async function openReady(item) {
 async function loadReady() {
   try {
     const res = await fetch('/api/ready')
-    if (!res.ok) return
+    if (!res.ok) throw new Error('ready')
     ready = (await res.json()).items ?? []
-  } catch { return } // 준비된 질문이 없어도 새 질문은 할 수 있다
-  if (!ready.length) return
+  } catch { /* 준비된 질문이 없어도 새 질문은 할 수 있다 */ }
+  if (!ready.length) { $('new-question').open = true; return }
   const button = (item) => {
     const b = el('button', { type: 'button', textContent: item.question, onclick: () => openReady(item) })
     b.dataset.id = item.id

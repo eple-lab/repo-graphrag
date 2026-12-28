@@ -4,7 +4,7 @@
 2026-12-28  eple  처음 작성 — 검색과 서버 테스트
 2026-12-28  eple  새 질문, 키 숨기기, 횟수 제한 테스트 추가
 2026-12-28  eple  그래프 화면과 데이터 테스트 추가
-2026-12-29  eple  준비된 질문 테스트 추가
+2026-12-29  eple  준비된 질문, 로고 테스트 추가
 """
 
 import json
@@ -209,3 +209,11 @@ def test_broken_results_leave_the_site_open(tmp_path, monkeypatch, text):
 
 def test_old_answers_are_marked(client):
     assert client.get("/api/ready").json()["stale"] is True  # 다른 데이터로 잰 답이다
+
+
+@pytest.mark.parametrize("path", ["/", "/graph"])
+def test_title_leads_home_with_a_logo(client, path):
+    page = client.get(path).text
+    assert re.search(r'<h1><a id="home" href="/"><img src="/static/logo.svg"', page)
+    logo = client.get("/static/logo.svg")
+    assert logo.headers["content-type"].startswith("image/svg+xml") and "<script" not in logo.text

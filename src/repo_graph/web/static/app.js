@@ -16,7 +16,7 @@
  * 2026-12-28  eple  경량 에이전트·팀 프로젝트 표시, 도메인 거르기, 기능 더 보기, 그래프로 보기
  * 2026-12-28  eple  언제든 처음 화면으로 돌아가는 "한눈에 보기" 추가
  * 2026-12-28  eple  문서 종류(목업, PoC 포함)와 파일 링크, 저장소 생성일 추가
- * 2026-12-29  eple  한눈에 보기에 문서 종류와 그 밖의 문서, 찾기에 문서 파일, AI 모델 추가
+ * 2026-12-29  eple  한눈에 보기에 문서 종류와 그 밖의 문서, 찾기에 문서 파일, AI 모델 추가, 제목을 누르면 한눈에 보기로
  */
 const KIND = { Repo: '프로젝트', Implementation: '구현 사례', Feature: '기능', Tech: '기술', Model: 'AI 모델', Architecture: '아키텍처', Domain: '도메인',
   Service: '외부 서비스', Metric: '평가지표', Deployment: '배포', Database: 'DB', Language: '언어',
@@ -257,6 +257,19 @@ $('overview').onclick = () => {
   history.replaceState(null, '', location.pathname)
   if (matchMedia('(max-width: 860px)').matches) $('detail').scrollIntoView({ block: 'start' })
 }
+
+// 이미 이 화면이면 다시 받지 않고 처음 모습으로 돌린다. 새 탭으로 열 때는 막지 않는다
+$('home').addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || nodes.size === 0) return
+  e.preventDefault()
+  $('go-browse').click()
+  for (const id of ['f-agent', 'f-3d', 'f-lang', 'f-domain']) $(id).value = ''
+  $('q').value = ''
+  $('results').hidden = true
+  drawTree()
+  $('overview').click()
+  scrollTo(0, 0)
+})
 
 async function start() {
   try {

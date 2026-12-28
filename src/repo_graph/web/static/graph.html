@@ -4,19 +4,20 @@
   근거: docs/decisions/0013-all-public-repos.md
   이력
   2026-12-28  eple  처음 작성
+  2026-12-29  eple  로고, 제목을 누르면 처음 화면으로
 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>프로젝트 그래프 · 그래프</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/graph.css">
 </head>
 <body class="graph-page">
   <header>
-    <h1>프로젝트 그래프</h1>
+    <h1><a id="home" href="/"><img src="/static/logo.svg" width="28" height="28" alt="">프로젝트 그래프</a></h1>
     <nav aria-label="화면">
       <a href="/">둘러보기</a>
       <a href="/#ask">질문하기</a>

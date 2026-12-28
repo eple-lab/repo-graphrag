@@ -9,18 +9,19 @@
   2026-12-28  eple  그래프 링크, 경량 에이전트와 도메인 거르기 추가
   2026-12-29  eple  찾기 예시에 문서 이름 추가
   2026-12-29  eple  키 없이 보는 준비된 질문 추가
+  2026-12-29  eple  로고, 제목을 누르면 처음 화면으로, 새 질문을 위로 올리고 제목으로 접기
 -->
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>프로젝트 그래프</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
-    <h1>프로젝트 그래프</h1>
+    <h1><a id="home" href="/"><img src="/static/logo.svg" width="28" height="28" alt="">프로젝트 그래프</a></h1>
     <nav aria-label="화면">
       <button id="go-browse" type="button" aria-current="page">둘러보기</button>
       <button id="go-ask" type="button">질문하기</button>
@@ -49,13 +50,9 @@
   </main>
   <main id="ask" hidden>
     <div class="ask-side">
-    <section id="ready" class="panel" aria-label="준비된 질문" hidden>
-      <h2>준비된 질문</h2>
-      <p class="muted">누르면 저장된 답을 바로 봅니다. 키가 필요 없습니다.</p>
-      <div id="ready-list" class="ready"></div>
-    </section>
+    <details id="new-question" class="panel">
+      <summary><h2>새 질문하기</h2></summary>
     <form id="ask-form">
-      <h2>새 질문하기</h2>
       <p class="muted"><b>새 질문일 경우</b> 본인의 API 키가 필요합니다. 키는 저장하지 않습니다. 개인정보는 적지 마세요. 특히 Gemini 무료 등급으로 보낸 내용은 Google이 제품 개선에 쓸 수 있습니다.</p>
       <label for="question">질문</label>
       <textarea id="question" rows="3" maxlength="300" placeholder="예: React를 쓰지만 3D는 쓰지 않는 프로젝트는?"></textarea>
@@ -69,6 +66,12 @@
       <button id="send" class="main-button" type="submit">질문 보내기</button>
       <p id="ask-status" class="muted" role="status"></p>
     </form>
+    </details>
+    <details id="ready" class="panel" open hidden>
+      <summary><h2>준비된 질문</h2></summary>
+      <p class="muted">누르면 저장된 답을 바로 봅니다. 키가 필요 없습니다.</p>
+      <div id="ready-list" class="ready"></div>
+    </details>
     </div>
     <section id="answer" class="panel" tabindex="-1" aria-label="답" hidden></section>
   </main>
