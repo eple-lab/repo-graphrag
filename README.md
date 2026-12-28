@@ -48,7 +48,7 @@ flowchart TB
 
 LLM은 고르기와 쓰기만 하고, 찾기와 검사는 코드가 합니다. 질문 하나에 LLM은 최대 2번 부릅니다. 답에 근거 없는 이름이 나오면 모델의 답을 버리고 조회 결과를 그대로 보여 줍니다. 그래프를 만들 때는 LLM을 쓰지 않습니다.
 
-Python 3.12, LangGraph, `networkx`, FastAPI, `vis-network`, Gradio를 씁니다. LLM은 Gemini(기본)와 OpenAI 가운데 고릅니다. OpenAI 연결은 아직 가짜 응답으로만 시험했습니다.
+Python 3.12, LangGraph, `networkx`, FastAPI, `vis-network`, Gradio를 씁니다. LLM은 Gemini(기본)와 OpenAI 가운데 고릅니다. 평가는 Gemini로 했고, 배포한 화면에서 두 모델 모두 실제로 답하는 것을 확인했습니다.
 
 ## 평가
 

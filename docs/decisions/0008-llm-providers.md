@@ -21,7 +21,7 @@ B. eple: "opencode, claude, gemini API 키 사용하도록 설정(최소 사용)
 | 제공자 | 상태 | 기본 모델 |
 | --- | --- | --- |
 | Gemini | 연결함. 실제 호출 확인 | `gemini-3.5-flash-lite` |
-| OpenAI | 연결함. 가짜 응답으로만 시험 | `gpt-6-luna` |
+| OpenAI | 연결함. 2026-12-29에 화면에서 실제 답을 확인(eple). 평가는 안 함 | `gpt-6-luna` |
 | Claude, OpenCode | 자리만 있음 | |
 
 Claude 제안: 기본 모델은 위 표대로 하고, 한 번의 평가에는 한 모델만 쓴다.

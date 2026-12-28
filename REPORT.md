@@ -156,7 +156,7 @@ flowchart TB
 | 조회 결과로 문장 쓰기 | O | |
 | 이름 대조, 근거 없음 처리, 채점 | | O |
 
-LLM은 지금 그래프에 있는 관계와 값 가운데에서 고르게 하고, 조회는 [정해진 함수](src/repo_graph/graph/query.py)가 합니다. 질문과 조회 결과는 구분 표시로 감싸 자료로만 다루게 지시하며, 안의 꺾쇠는 바꿔서 표시를 닫지 못하게 합니다([지시문](src/repo_graph/agent/prompts.py)). 모델은 Gemini(기본)와 OpenAI 가운데 고르고([D-0008](docs/decisions/0008-llm-providers.md)), OpenAI 연결은 가짜 응답으로만 시험했습니다.
+LLM은 지금 그래프에 있는 관계와 값 가운데에서 고르게 하고, 조회는 [정해진 함수](src/repo_graph/graph/query.py)가 합니다. 질문과 조회 결과는 구분 표시로 감싸 자료로만 다루게 지시하며, 안의 꺾쇠는 바꿔서 표시를 닫지 못하게 합니다([지시문](src/repo_graph/agent/prompts.py)). 모델은 Gemini(기본)와 OpenAI 가운데 고르고([D-0008](docs/decisions/0008-llm-providers.md)), 배포한 화면에서 두 모델 모두 실제 키로 답하는 것을 eple이 확인했습니다. 점수를 잰 것은 Gemini뿐입니다.
 
 ### 왜 이 구조인가
 
@@ -315,7 +315,7 @@ Installed 78 packages in 5.02s
 310 passed in 68.24s
 ```
 
-받아 둔 패키지가 있는 PC라 설치가 빨랐습니다. 처음 받는 PC에서는 더 걸립니다. 모델을 실제로 부르는 것은 평가로 확인했고, 화면에서 실제 키로 묻는 것은 아직 확인하지 않았습니다.
+받아 둔 패키지가 있는 PC라 설치가 빨랐습니다. 처음 받는 PC에서는 더 걸립니다. 모델을 실제로 부르는 것은 평가로 확인했고, 화면에서 실제 키로 묻는 것은 eple이 배포한 사이트에서 Gemini와 OpenAI로 확인했습니다.
 
 ### 장점
 
