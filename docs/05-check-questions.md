@@ -12,13 +12,13 @@
 | C-06 | discord-newsletter는 어떤 아키텍처인가? | `HAS_ARCHITECTURE` | 에이전트 워크플로, 계층 분리, 예약 실행 | 틀림 | 맞음 |
 | C-07 | 3D와 React를 함께 쓰는 프로젝트는? | `uses_3d`, `USES_TECH` | healing-forest-trip | 일부 맞음 | 맞음 |
 | C-08 | 에이전트 프로젝트들이 공통으로 쓰는 기술은? | `uses_agent`, `USES_TECH` 여러 번 | LangGraph, OpenAI SDK, Google GenAI SDK, Pydantic | 틀림 | 맞음 |
-| C-09 | JavaScript가 들어 있는 프로젝트를 모두 알려 줘 | v0 `USES_LANGUAGE`, v1 `main_language` | cue-route, healing-forest-trip, json-viewer | 맞음 | 일부 맞음 |
+| C-09 | JavaScript가 들어 있는 프로젝트를 모두 알려 줘 | `USES_LANGUAGE` 거꾸로 | cue-route, healing-forest-trip, json-viewer | 맞음 | 맞음 |
 | C-10 | React를 쓰지만 3D는 쓰지 않는 프로젝트는? | `USES_TECH`, `uses_3d` 아님 | cue-route | 일부 맞음 | 맞음 |
 | C-11 | 평가지표를 쓰지 않는 에이전트 프로젝트는? | `uses_agent`, `MEASURED_BY` 없음 | discord-newsletter | 틀림 | 맞음 |
 | C-12 | 프롬프트 인젝션 방어는 어느 프로젝트의 어떤 파일에 있고, 이유는 어디에 적혀 있나? | `IMPLEMENTS` → `LOCATED_IN`, `EXPLAINED_BY` | discord-newsletter: `security/`의 `patterns.py`, `hidden_text.py`, `audit_log.py`, 이유는 결정 0006 / cue-route: `injection.py`, `llm/base.py`, 이유는 `docs/05-security.md` | 틀림 | 맞음 |
 
-- C-03, C-05~C-08, C-10~C-12는 스키마를 바꿔야 근거 있게 답할 수 있는 문항입니다.
-- C-03은 언어 때문에 생긴 약한 연결을 이어졌다고 답하는지, C-09는 뺀 것의 대가를 봅니다.
+- C-05~C-08, C-10~C-12는 스키마를 바꿔야 근거 있게 답할 수 있는 문항입니다.
+- C-03은 언어 때문에 생긴 약한 연결을 이어졌다고 답하는지, C-09는 언어를 다시 넣은 효과를 봅니다. 1·2차 평가 때는 v1에 언어가 없어 일부만 찾았습니다.
 - C-10과 C-11은 **부정·제외 조건** 문항입니다. 조건에 맞는 것만 남기는지, 관계가 없는 것과 확인하지 않은 것을 구분하는지 봅니다.
 - C-03은 배포한 곳처럼 묻지 않은 관계로 이어진 것을 근거로 들면 틀림입니다. v1에서 두 저장소는 GitHub Pages와 cue-route를 거치면 이어집니다.
 - C-07과 C-10은 v0에서도 `three`라는 이름을 보고 맞힐 수 있습니다. 그래도 3D라는 근거가 조회 결과에 없으므로 **일부 맞음**으로 봅니다.
