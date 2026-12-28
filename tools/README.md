@@ -21,7 +21,7 @@ uv run python tools/extract_relations.py
 정상이면 이렇게 나옵니다.
 ```text
 v0 Language 10  Library 44  Repo 23  노드 77  USES_LANGUAGE 66  DEPENDS_ON 80  관계 146
-v1 Architecture 8  …  Repo 23  Service 13  Tech 39  노드 156  …  관계 450
+v1 Architecture 8  …  Repo 23  Service 13  Tech 39  노드 157  …  관계 461
 v1 상세 Document 71  Feature 45  File 120  Implementation 79  노드 315  …  관계 396
 ```
 `확인 필요:`로 시작하는 줄이 나오면 이름표에 없는 패키지, 깨진 의존성 파일, 확인하지 않은 값이 있다는 뜻입니다.

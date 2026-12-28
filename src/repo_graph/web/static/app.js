@@ -162,7 +162,7 @@ const VIEWS = {
       const empty = n.absent.includes(type) ? '없음' : '확인하지 않음'
       if (!items.length && ['DocKind', 'Tech', 'Implementation', 'Language', 'Helper'].includes(type)) return []
       return [el('h3', { textContent: KIND[type] }), items.length
-        ? el('div', { className: 'tags' }, ...items.map((x) => tag(x, type === 'Model' ? `${x.name} · ${modelNames(n, x).join(', ')}` : x.kind ? `${x.name} · ${x.kind}` : type === 'DocKind' ? `${x.name} · ${docFiles(n, x).length}` : shortName(x))))
+        ? el('div', { className: 'tags' }, ...items.map((x) => tag(x, type === 'Model' ? [x.name, ...modelNames(n, x)].join(' · ') : x.kind ? `${x.name} · ${x.kind}` : type === 'DocKind' ? `${x.name} · ${docFiles(n, x).length}` : shortName(x))))
         : el('p', { className: 'muted', textContent: empty })]
     })],
   Implementation: (n) => {
@@ -174,7 +174,9 @@ const VIEWS = {
       others.length ? el('div', { className: 'tags' }, ...others.map((x) => tag(x, repoOf(x) + (x.first_choice ? ' · 먼저 볼 곳' : '')))) : null]
   },
   Model: (n) => [el('p', { textContent: `만든 곳: ${n.kind}` }), ...into(n.id).map((repo) => el('div', { className: 'case' },
-    el('h3', {}, tag(repo), teamBadge(repo)), el('p', { textContent: modelNames(repo, n).join(', ') })))],
+    el('h3', {}, tag(repo), teamBadge(repo)), modelNames(repo, n).length
+      ? el('div', { className: 'tags' }, ...modelNames(repo, n).map((name) => el('span', { className: 'tag', textContent: name })))
+      : el('p', { className: 'muted', textContent: '모델명이 적혀 있지 않아요.' })))],
   DocKind: (n) => [el('p', { className: 'muted', textContent: '파일 이름으로 가른 것이라, 이름이 다른 문서는 빠졌을 수 있어요.' }),
     ...into(n.id).map((repo) => el('div', { className: 'case' }, el('h3', {}, tag(repo), teamBadge(repo)),
       el('ul', { className: 'files' }, ...docFiles(repo, n).map((f) => el('li', {}, link(f, shortName(f)))))))],

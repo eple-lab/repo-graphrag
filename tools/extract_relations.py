@@ -300,8 +300,8 @@ def extract(snaps: list[dict], tech_names: dict, profiles: dict, aliases: dict,
             for name, item in profile.get("model", {}).items():
                 check_path(snap, item["path"])
                 if not item["names"]:
-                    raise ExtractError(f"{repo}: {name}의 정확한 모델 이름이 없음")
-                v1.append(triple(snap, "USES_MODEL", name, "Model", item["path"], "confirmed" if "model" in confirmed else "proposed")
+                    notes.append(f"{repo}: {name}의 모델명이 원문에 적혀 있지 않음")
+                v1.append(triple(snap, "USES_MODEL", name, "Model", item["path"], "confirmed" if "model" in confirmed or item.get("confirmed") else "proposed")
                           | {"packages": item["names"]})
             if profile.get("model") == {}:
                 node["absent"].append("Model")

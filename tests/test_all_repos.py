@@ -31,8 +31,8 @@ REPOS = {n for k, n in V1 if k == "Repo"}
 def test_sizes():
     assert len(REPOS) == 23 and (V0.number_of_nodes(), V0.number_of_edges()) == (77, 146)
     base = load_graph(DATA / "triples.json", "v1")
-    assert (base.number_of_nodes(), base.number_of_edges()) == (156, 450)
-    assert (V1.number_of_nodes(), V1.number_of_edges()) == (156 + 315, 450 + 396)
+    assert (base.number_of_nodes(), base.number_of_edges()) == (157, 461)
+    assert (V1.number_of_nodes(), V1.number_of_edges()) == (157 + 315, 461 + 396)
 
 
 def test_snapshots_match_the_allow_list_and_hold_no_text():
@@ -67,7 +67,7 @@ def test_run_environments():
 
 
 def test_words_people_use():
-    for word, name in {"드라마 뉴스레터": "drama-newsletter", "수파베이스": "Supabase", "쇼핑몰": "쇼핑·커머스", "블로그": "eple-lab.github.io", "휴고": "Hugo", "클로드": "Claude", "gpt-6-luna": "GPT",
+    for word, name in {"드라마 뉴스레터": "drama-newsletter", "수파베이스": "Supabase", "쇼핑몰": "쇼핑·커머스", "블로그": "eple-lab.github.io", "휴고": "Hugo", "클로드": "Claude", "gpt-6-luna": "GPT", "env": "환경 설정 예시",
                        "분류 성능 평가": "LLM 성능 평가", "구글 시트": "Google Sheets", "코랩": "Google Colab", "PRD": "기획·PRD", "목업": "목업·시안", "보안": "보안 문서",
                        "player-sync": "PoC"}.items():
         assert search(V1, word)[0]["name"] == name, word
@@ -104,7 +104,7 @@ def test_documents_mockups_and_pocs():
     users = lambda name: {n for _, n in V1.predecessors(("DocKind", name))}
     assert users("PoC") == {"cue-route", "pack-flow", "task-hive"}
     assert users("목업·시안") == {"book-paper-library", "context-lab", "cue-route", "pack-flow"}
-    assert len(users("보안 문서")) == 11 and len(users("기획·PRD")) == 19
+    assert len(users("환경 설정 예시")) == 10 and len(users("보안 문서")) == 11 and len(users("기획·PRD")) == 19
     snaps = {p.stem: set(json.loads(p.read_text("utf-8"))["paths"]) for p in (DATA / "snapshot").glob("*.json")}
     seen = [(h[1], f) for h, t, files in V1.edges(data="files") if t[0] == "DocKind" for f in files]
     assert len(seen) == len(set(seen)) and all(f in snaps[repo] for repo, f in seen)
@@ -124,6 +124,7 @@ def test_cards_show_dates_and_own_work():
     assert "저장소 생성일: 2026-12-08" in info["Repo:json-viewer"]["lines"]
     assert info["DocKind:PoC"]["href"] == "/#DocKind%3APoC" and info["DocKind:PoC"]["chips"] == ["Repo:cue-route", "Repo:pack-flow", "Repo:task-hive"]
     assert info["Tech:React"]["href"] is None
+    assert "claude-haiku-5-5" in info["Model:Claude"]["names"] and info["Model:Claude"]["chips_title"] == "쓰는 프로젝트 5곳"
 
 
 def test_every_line_has_evidence_to_open():
@@ -140,7 +141,7 @@ def test_every_line_has_evidence_to_open():
 
 def test_models_join_projects_by_family():
     users = lambda name: {n for _, n in V1.predecessors(("Model", name))}
-    assert users("Claude") == {"context-lab", "cue-route", "discord-newsletter", "drama-newsletter"}
+    assert users("Claude") == {"context-lab", "cue-route", "discord-newsletter", "drama-newsletter", "news-pick"}
     assert users("GPT") == {"cs-router-agent", "cue-route", "discord-newsletter", "drama-newsletter"}
     assert users("Qwen") == {"book-paper-library", "flux-pose-controller", "llm-chatbot", "pack-flow", "task-hive"}
     found = run_plan(V1, Plan(goal="repos", conditions=[{"relation": "USES_MODEL", "value": "gpt-6-luna"}]))

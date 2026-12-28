@@ -215,6 +215,7 @@ KINDS = json.loads((Path(__file__).parents[1] / "data" / "doc_kinds.json").read_
     ("docs/01-prd.md", "기획·PRD"), ("docs/SECURITY.md", "보안 문서"), ("docs/17-security-test-plan.md", "보안 문서"),
     ("docs/08-open-questions.md", "열린 질문"), ("docs/11-api-contract.md", "데이터·API"), ("AGENTS.md", "AI 작업 지침"),
     ("docs/records/ai-usage-x.md", "AI 활용 기록"), ("docs/08-token-usage.md", "AI 활용 기록"), ("docs/usage.md", "실행·배포"),
+    (".env.example", "환경 설정 예시"), ("web/.env.local.example", "환경 설정 예시"), (".env", None),
     ("docs/records/review-x.md", "테스트 문서"), ("docs/review.md", None),
     ("README.md", None), ("src/security.py", None), ("docs/_template.md", None), ("docs/poc/_template.md", None),
     ("poc/results/poc01.json", None), ("tests/fixtures/prd.md", None), ("docs/03-routing.md", None)])
@@ -263,9 +264,16 @@ def test_models_keep_exact_names(inputs):
     assert any("discord-newsletter: model" in n for n in notes) and any("model" in n for n in notes if n.startswith("아직"))
 
 
-@pytest.mark.parametrize("item", [{"path": "no/file", "names": ["x"]}, {"path": "README.md", "names": []}])
-def test_bad_model_is_an_error(inputs, item):
+def test_model_evidence_must_exist(inputs):
     inputs[2]["model_makers"] = {"GPT": "OpenAI"}
-    inputs[2]["repos"]["cue-route"]["model"] = {"GPT": item}
+    inputs[2]["repos"]["cue-route"]["model"] = {"GPT": {"path": "no/file", "names": ["x"]}}
     with pytest.raises(e.ExtractError):
         e.extract(*inputs)
+
+
+def test_model_without_a_written_name_is_kept_and_reported(inputs):
+    inputs[2]["model_makers"] = {"Claude": "Anthropic"}
+    inputs[2]["repos"]["cue-route"]["model"] = {"Claude": {"path": "README.md", "names": [], "confirmed": True}}
+    graph, _, notes = e.extract(*inputs)
+    edge = next(t for t in graph["v1"]["triples"] if t["r"] == "USES_MODEL")
+    assert (edge["packages"], edge["method"]) == ([], "confirmed") and any("모델명이" in n for n in notes)

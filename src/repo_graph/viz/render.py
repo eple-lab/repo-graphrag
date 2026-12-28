@@ -15,7 +15,7 @@
 2026-12-28  eple  pyvis 화면을 걷어 내고, 사이트와 HTML이 같은 스크립트와 데이터를 쓰게 함
 2026-12-28  eple  문서 종류, 생성일, 안내 칸의 프로젝트 태그 추가
 2026-12-29  eple  선을 눌렀을 때 보일 근거 추가
-2026-12-29  eple  AI 모델 추가
+2026-12-29  eple  AI 모델 추가, 모델명과 쓰는 프로젝트를 나눠 보임
 """
 
 from __future__ import annotations
@@ -81,7 +81,8 @@ def own_work(graph: nx.MultiDiGraph, repo: tuple[str, str]) -> list[str]:
 
 
 def cards(graph: nx.MultiDiGraph, href: Callable[[str, str], str | None] = lambda kind, name: None) -> dict[str, dict]:
-    """노드를 눌렀을 때 보일 안내. 쓰는 프로젝트는 잘라 내기 전 그래프에서 센다. chips는 태그로 보일 노드,
+    """노드를 눌렀을 때 보일 안내. 쓰는 프로젝트는 잘라 내기 전 그래프에서 센다. chips는 태그로 보일 노드이고
+    chips_title은 그 제목, names는 태그로 보일 모델명이다.
     href는 (종류, 이름)으로 만든 더 볼 곳의 주소, go는 그 단추의 글이다."""
     out = {}
     for (kind, name), info in graph.nodes(data=True):
@@ -98,15 +99,16 @@ def cards(graph: nx.MultiDiGraph, href: Callable[[str, str], str | None] = lambd
         repos = sorted({head[1] for head, *_ in used if head[0] == "Repo"})
         if not repos:
             continue
-        lines = [f"{'있는' if kind == 'DocKind' else '쓰는'} 프로젝트 {len(repos)}곳"]
+        lines, names = [], []
         if kind == "Model":
             names = sorted({n for *_, exact in used for n in exact or []})
-            lines = [f"만든 곳: {info['kind']}", f"정확한 이름: {', '.join(names)}", *lines]
+            lines = [f"만든 곳: {info['kind']}"]
         if kind == "Tech":
             packages = sorted({p for *_, names in used for p in names or []})
             if packages:
-                lines.insert(0, f"패키지 이름: {', '.join(packages)}")
+                lines = [f"패키지 이름: {', '.join(packages)}"]
         out[f"{kind}:{name}"] = {"title": name, "href": href(kind, name), "go": "파일 목록 보기 →", "lines": lines,
+                                   "names": names, "chips_title": f"{'있는' if kind == 'DocKind' else '쓰는'} 프로젝트 {len(repos)}곳",
                                    "chips": [f"Repo:{repo}" for repo in repos]}
     return out
 

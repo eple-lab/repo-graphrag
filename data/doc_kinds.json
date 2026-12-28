@@ -3,6 +3,7 @@
   "kinds": [
     {"name": "PoC", "pattern": "(^|/)poc(/|[-_]?\\d)|[-_]poc\\.md$", "files": "\\.(md|html|py|ipynb|js|ts)$", "readme": true},
     {"name": "목업·시안", "pattern": "mock-?ups?[-/.\\d]|wireframe|prototype|시안", "files": "\\.(md|html)$", "readme": true},
+    {"name": "환경 설정 예시", "pattern": "(^|/)\\.env[^/]*\\.(example|sample)$", "files": "example$|sample$"},
     {"name": "AI 작업 지침", "pattern": "(^|/)(CLAUDE|AGENTS|SKILL)\\.md$"},
     {"name": "AI 활용 기록", "pattern": "(^|[-_/])ai-(usage|cases|limits)|(llm|token)-usage"},
     {"name": "결정 기록", "pattern": "(^|/)(decisions?|adr)/|decisions?\\.md$|선택-근거|판단\\.md$", "readme": true},

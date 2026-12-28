@@ -545,7 +545,14 @@
       "database": {},
       "uses_agent": true,
       "light_agent": false,
-      "uses_3d": false
+      "uses_3d": false,
+      "model": {
+        "Claude": {
+          "path": "output/2026-10-23.md",
+          "names": [],
+          "confirmed": true
+        }
+      }
     },
     "pack-flow": {
       "architecture": {

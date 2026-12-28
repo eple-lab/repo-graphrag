@@ -135,7 +135,7 @@ def test_cards_and_links_between_pages(tmp_path):
     assert info["Repo:healing-forest-trip"]["href"] is None
     assert "에이전트: 에이전트" in info["Repo:cue-route"]["lines"]
     assert "패키지 이름: react, react-dom" in info["Tech:React"]["lines"]
-    assert "쓰는 프로젝트 2곳" in info["Tech:React"]["lines"]
+    assert info["Tech:React"]["chips_title"] == "쓰는 프로젝트 2곳"
     assert info["Tech:React"]["chips"] == ["Repo:cue-route", "Repo:healing-forest-trip"]
     page = (tmp_path / "graph_detail_cue-route.html").read_text("utf-8")
     assert 'href="graph_v1.html">← 전체 그래프로' in page and "graph_detail_json-viewer" not in page

@@ -3108,6 +3108,15 @@
         ]
       },
       {
+        "type": "DocKind",
+        "name": "환경 설정 예시",
+        "aliases": [
+          ".env.example",
+          "env",
+          "환경변수 예시"
+        ]
+      },
+      {
         "type": "Domain",
         "name": "개발 도구",
         "aliases": []
@@ -5100,6 +5109,22 @@
       {
         "h": "cs-router-agent",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": ".env.example",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
+        ]
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "에이전트 워크플로",
         "t_type": "Architecture",
@@ -5644,6 +5669,22 @@
       {
         "h": "cue-route",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": ".env.example",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "에이전트 워크플로",
         "t_type": "Architecture",
@@ -6183,6 +6224,22 @@
         "method": "code",
         "files": [
           "docs/05-test-strategy.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": ".env.example",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
         ]
       },
       {
@@ -6913,6 +6970,22 @@
         "method": "code",
         "files": [
           "docs/08-design-notes.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": ".env.example",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
         ]
       },
       {
@@ -7811,6 +7884,22 @@
       {
         "h": "healing-forest-trip",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": ".env.example",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "풀스택 웹",
         "t_type": "Architecture",
@@ -8243,6 +8332,22 @@
       {
         "h": "honey-voice-log",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "honey-voice-log",
+          "path": ".env.example",
+          "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
+        ]
+      },
+      {
+        "h": "honey-voice-log",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "풀스택 웹",
         "t_type": "Architecture",
@@ -8627,6 +8732,22 @@
       {
         "h": "llm-chatbot",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": ".env.example",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
+        ]
+      },
+      {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "풀스택 웹",
         "t_type": "Architecture",
@@ -8907,6 +9028,20 @@
           "sha": "f25475fcb009d78933137d5f5f422b6df9c8a404"
         },
         "method": "confirmed"
+      },
+      {
+        "h": "news-pick",
+        "h_type": "Repo",
+        "r": "USES_MODEL",
+        "t": "Claude",
+        "t_type": "Model",
+        "source": {
+          "repo": "news-pick",
+          "path": "output/2026-10-23.md",
+          "sha": "f25475fcb009d78933137d5f5f422b6df9c8a404"
+        },
+        "method": "confirmed",
+        "packages": []
       },
       {
         "h": "pack-flow",
@@ -9416,6 +9551,22 @@
         "method": "code",
         "files": [
           "docs/10-screens.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": ".env.example",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
         ]
       },
       {
@@ -10064,6 +10215,22 @@
       {
         "h": "task-hive",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": ".env.example",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "풀스택 웹",
         "t_type": "Architecture",
@@ -10470,6 +10637,22 @@
           "docs/test-report-2026-10-31.md",
           "docs/testing.md",
           "docs/verification.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "환경 설정 예시",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": ".env.example",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          ".env.example"
         ]
       },
       {

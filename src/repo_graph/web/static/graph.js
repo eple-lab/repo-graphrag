@@ -18,7 +18,7 @@
  * 2026-12-28  eple  전체 선택·해제, 이름 복사, 모든 노드에 안내 칸, 상세 보기를 단추 모양으로
  * 2026-12-28  eple  이어진 프로젝트를 누를 수 있는 태그로, 단추 간격 정리
  * 2026-12-29  eple  움직이기 단추 추가
- * 2026-12-29  eple  선을 누르면 근거 파일 보기, AI 모델의 정확한 이름 추가
+ * 2026-12-29  eple  선을 누르면 근거 파일 보기, 모델명 태그 추가
  */
 (async () => {
   const root = document.getElementById("graph");
@@ -154,7 +154,7 @@
     ...nodeStyle(n), label: n.label, title: `${data.kinds[n.kind].label}: ${n.name}`,
     shape: n.kind === "Repo" || n.kind === "Implementation" ? "box" : n.kind === "Helper" ? "diamond" : "dot", size: 12,
   });
-  const visEdge = (e) => ({ ...edgeStyle(e), from: e.from, to: e.to, title: `${e.title} · 누르면 근거`, arrows: "to" });
+  const visEdge = (e) => ({ ...edgeStyle(e), from: e.from, to: e.to, title: e.title, arrows: "to" });
 
   const nodes = new vis.DataSet(data.nodes.filter(shown).map(visNode));
   const edges = new vis.DataSet(data.edges.filter(visible).map(visEdge));
@@ -273,7 +273,7 @@
   // 서버가 준 안내가 없는 노드(도메인, 언어, 파일 등)는 종류와 이어진 프로젝트만 보여 준다
   const plainCard = (n) => {
     const users = [...new Set(data.edges.filter((e) => e.to === n.id).map((e) => e.from))].sort();
-    return { title: n.name, chips: users, lines: [data.kinds[n.kind].label, ...(users.length ? [`이어진 곳 ${users.length}곳`] : [])] };
+    return { title: n.name, chips: users, chips_title: `이어진 곳 ${users.length}곳`, lines: [data.kinds[n.kind].label] };
   };
 
   // 이어진 노드를 태그로 보여 준다. 이 화면에 있으면 눌러서 옮겨 가고, 잘려서 없으면 글자만 둔다
@@ -285,6 +285,11 @@
       closer.focus({ preventScroll: true }); // 누른 태그가 사라지므로 초점을 안내 칸 안에 남긴다
     } });
   };
+
+  // 앞의 내용과 한 줄 띄운 작은 제목
+  const section = (text) => make("p", { className: "section", textContent: text });
+  const nameTags = (names) => (names?.length ? [make("p", { textContent: "모델명" }),
+    make("div", { className: "chips" }, ...names.map((name) => make("span", { className: "chip name", textContent: name })))] : []);
 
   const select = (id) => {
     focus = byId.has(id) ? id : "";
@@ -298,7 +303,8 @@
       copyText = byId.get(id).name;
       title.textContent = info.title;
       body.replaceChildren(...info.lines.map((text) => make("p", { textContent: text })),
-        ...(info.chips?.length ? [make("div", { className: "chips" }, ...info.chips.map(chip))] : []));
+        ...nameTags(info.names),
+        ...(info.chips?.length ? [section(info.chips_title), make("div", { className: "chips" }, ...info.chips.map(chip))] : []));
       card.scrollTop = 0;
       more.hidden = !info.href;
       if (info.href) more.setAttribute("href", info.href);
@@ -315,9 +321,12 @@
     chosen = id;
     if (chooser) chooser.value = "";
     title.textContent = `${byId.get(e.from).label} → ${byId.get(e.to).label}`;
-    const lines = [`관계: ${e.title}`, ...(e.method ? [e.method] : []), ...(e.packages.length ? [`${byId.get(e.to).kind === "Model" ? "정확한 이름" : "패키지 이름"}: ${e.packages.join(", ")}`] : []),
-      e.sources.length > 1 ? `근거 파일 ${e.sources.length}개` : e.sources.length ? "근거" : "근거 기록 없음"];
-    body.replaceChildren(...lines.map((text) => make("p", { textContent: text })),
+    const model = byId.get(e.to).kind === "Model";
+    const lines = [`관계: ${e.title}`, ...(e.method ? [e.method] : []),
+      ...(model && e.sources.length && !e.packages.length ? ["모델명: 원문에 적혀 있지 않음"] : []),
+      ...(!model && e.packages.length ? [`패키지 이름: ${e.packages.join(", ")}`] : [])];
+    body.replaceChildren(...lines.map((text) => make("p", { textContent: text })), ...nameTags(model ? e.packages : []),
+      section(e.sources.length > 1 ? `근거 파일 ${e.sources.length}개` : e.sources.length ? "근거" : "근거 기록 없음"),
       make("ul", { className: "sources" }, ...e.sources.map((s) => make("li", {}, s.url?.startsWith("https://github.com/")
         ? make("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", textContent: s.path }) : s.path))));
     more.hidden = true;

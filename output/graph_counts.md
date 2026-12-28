@@ -12,27 +12,27 @@
 | Architecture | 0 | 8 | +8 |
 | Database | 0 | 2 | +2 |
 | Deployment | 0 | 3 | +3 |
-| DocKind | 0 | 21 | +21 |
+| DocKind | 0 | 22 | +22 |
 | Domain | 0 | 10 | +10 |
 | Helper | 0 | 6 | +6 |
 | Metric | 0 | 9 | +9 |
 | Model | 0 | 12 | +12 |
 | Service | 0 | 13 | +13 |
 | Tech | 0 | 39 | +39 |
-| **노드 합계** | **77** | **156** | **+79** |
+| **노드 합계** | **77** | **157** | **+80** |
 | USES_LANGUAGE | 66 | 66 | +0 |
 | DEPENDS_ON | 80 | 0 | -80 |
-| HAS_DOC | 0 | 165 | +165 |
+| HAS_DOC | 0 | 175 | +175 |
 | HAS_ARCHITECTURE | 0 | 28 | +28 |
 | IN_DOMAIN | 0 | 23 | +23 |
 | INTEGRATES_WITH | 0 | 22 | +22 |
 | MEASURED_BY | 0 | 22 | +22 |
 | DEPLOYED_ON | 0 | 16 | +16 |
 | USES_TECH | 0 | 70 | +70 |
-| USES_MODEL | 0 | 24 | +24 |
+| USES_MODEL | 0 | 25 | +25 |
 | USES_HELPER | 0 | 9 | +9 |
 | USES_DATABASE | 0 | 5 | +5 |
-| **관계 합계** | **146** | **450** | **+304** |
+| **관계 합계** | **146** | **461** | **+315** |
 
 ## v1 상세 층
 
