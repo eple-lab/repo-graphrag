@@ -1,0 +1,109 @@
+# 아키텍처
+
+상태: 폴더 구조와 배포는 확정 ([D-0004](decisions/0004-project-structure.md), [D-0006](decisions/0006-deploy-demo.md)), 나머지는 확인 대기
+
+## 4층
+| 층 | 내용 |
+| --- | --- |
+| 비즈니스 | 저장소를 처음 보는 사람이 어떤 기술과 구조로 만들었는지, 프로젝트가 어떻게 이어지는지 찾는다 |
+| 애플리케이션 | 수집 → 추출 → 그래프 → 에이전트 → 화면 |
+| 데이터 | 저장소 스냅샷, 확인한 저장소별 값, 삼중항 JSON(v0, v1), 확인 문항 CSV |
+| 기술 | Python 3.12, uv, `networkx`, LangGraph, `pyvis`, Streamlit(확인 대기). LLM은 [Q-03](07-open-questions.md) |
+
+## 데이터 흐름
+```mermaid
+flowchart TB
+    G["GitHub 공개 저장소"] --> C["tools/collect_repos.py<br/>허용 목록, 공개 여부, SHA"]
+    C --> S["data/snapshot"]
+    S --> E["tools/extract_relations.py<br/>LLM 없음"]
+    E --> T["data/triples.json<br/>출처 포함"]
+    E --> H["아키텍처·Agent·3D 후보"]
+    H -->|"eple 확인"| F["data/profiles.json"]
+    F --> V1
+    T --> V0["그래프 v0"]
+    T --> V1["그래프 v1"]
+    V0 --> P["같은 조건의 시각화와 개수 비교"]
+    V1 --> P
+    V0 --> A["LangGraph 에이전트"]
+    V1 --> A
+    A --> U["데모 화면"]
+```
+
+같은 에이전트에 그래프만 바꿔 넣습니다. 그래야 결과 차이가 스키마에서 왔다고 말할 수 있습니다.
+
+## 에이전트 흐름
+```mermaid
+flowchart TB
+    Q["질문"] --> I["parse<br/>LLM이 관계, 대상, 속성 조건 고르기"]
+    I --> L["link<br/>코드가 시작 노드 찾기"]
+    L -->|"못 찾음"| N["no_evidence<br/>LLM 없이 근거 없음"]
+    L -->|"찾음"| R["retrieve<br/>코드가 그래프 조회"]
+    R -->|"결과 없음"| N
+    R -->|"결과 있음"| W["answer<br/>LLM이 조회 결과만 보고 답하기"]
+    W --> K["check<br/>답의 이름을 조회 결과와 대조"]
+    K --> O["화면"]
+    N --> O
+```
+
+| State 필드 | 내용 |
+| --- | --- |
+| `question` | 사용자 질문 |
+| `graph_version` | `v0` 또는 `v1` |
+| `plan` | 고른 관계, 대상 이름, 속성 조건(Agent, 3D, 주요 언어) |
+| `start_nodes` | 그래프에서 찾은 시작 노드 |
+| `triples`, `attributes`, `paths` | 조회한 삼중항, 속성(모두 출처 포함), 경로 |
+| `answer` | 답 |
+| `failure_stage` | `link`, `retrieve`, `answer` 가운데 멈춘 곳 |
+
+`failure_stage`가 있으면 틀린 문항의 원인을 바로 나눌 수 있습니다. LLM은 질문 하나에 최대 2번 부릅니다.
+
+## 화면
+| 화면 | 하는 일 | LLM |
+| --- | --- | --- |
+| 그래프 보기 | v0·v1을 바꿔 가며 보기, 관계 종류와 Agent·3D·주요 언어로 거르기, 개수 비교 | 안 씀 |
+| 검색 | 저장소, 기술, 아키텍처를 이름과 별칭으로 찾고 이어진 관계와 원문 링크 보기 | 안 씀 |
+| 질문하기 | 에이전트의 답, 조회한 삼중항, 부분 그래프 보기 | 질문마다 최대 2번 |
+
+로컬에서 먼저 완성하고 같은 코드를 배포합니다.
+
+## 폴더 구조
+```text
+repo-graphrag/
+├── app.py                    # 데모 화면 실행
+├── build_graph.py            # v0, v1 그래프 만들기 실행
+├── visualize.py              # 전후 시각화 실행
+├── agent.py                  # 터미널에서 에이전트 실행
+├── evaluate.py               # 평가 지표 재기 실행
+├── tools/                    # LLM 없이 도는 재사용 도구
+│   ├── README.md             # 입력, 출력, 사용법
+│   ├── collect_repos.py      # 공개 저장소 스냅샷
+│   └── extract_relations.py  # 스냅샷 → 삼중항과 후보
+├── src/repo_graph/
+│   ├── domain/               # 노드·관계 정의와 검사. 외부 라이브러리를 모름
+│   ├── graph/                # 그래프 조립, 조회, 개수 비교
+│   ├── agent/                # State, 노드, LangGraph 조립
+│   ├── evaluation/           # 지표 계산
+│   ├── llm/                  # LLM 연결. 약속(Protocol) 뒤에 둠
+│   └── viz/                  # pyvis 그리기
+├── data/
+│   ├── repos.json            # 허용 목록과 고정 SHA
+│   ├── snapshot/             # 언어와 의존성. 문서 원문은 넣지 않음
+│   ├── tech_names.json       # 기술 이름 합치기와 빼기 규칙
+│   ├── profiles.json         # eple이 확인한 아키텍처와 속성, 근거
+│   ├── triples.json
+│   ├── gold_triples.json     # 원문을 보고 만든 정답표
+│   └── checks.csv            # 확인 문항
+├── output/                   # 전후 HTML, 화면 캡처, 문항 결과
+├── tests/
+├── docs/
+├── pyproject.toml, uv.lock
+├── requirements.txt          # uv가 없는 사람용. uv.lock에서 내보냄
+├── .env.example
+├── README.md
+└── REPORT.md
+```
+
+### 지킬 것
+- 맨 위의 실행 파일 5개는 **얇게** 둡니다. 인자를 받아 `src/`를 부르기만 합니다.
+- `tools/`는 `src/`를 가져오지 않고, 둘은 `data/`의 JSON 형식으로만 만납니다. 그래서 `tools/`만 다른 프로젝트로 옮길 수 있습니다.
+- `domain`은 `networkx`, LangGraph, LLM SDK를 모릅니다.
