@@ -89,7 +89,7 @@ class FakeLLM:
 
 def asking(*replies):
     keys = []
-    return TestClient(create_app(DATA, lambda key: keys.append(key) or FakeLLM(replies))), keys
+    return TestClient(create_app(DATA, lambda provider, key: keys.append((provider, key)) or FakeLLM(replies))), keys
 
 
 def test_new_question_uses_the_visitor_key():
@@ -98,7 +98,7 @@ def test_new_question_uses_the_visitor_key():
     body = res.json()
     assert res.status_code == 200 and body["names"] == ["cue-route"] and body["calls"] == 2
     assert body["facts"][0]["url"].startswith("https://github.com/eple-lab/cue-route/blob/")
-    assert keys == [SECRET] and SECRET not in res.text and res.headers["cache-control"] == "no-store"
+    assert keys == [("gemini", SECRET)] and SECRET not in res.text and res.headers["cache-control"] == "no-store"
 
 
 @pytest.mark.parametrize("reply,status", [(LLMAuthError(SECRET), 401), (RuntimeError(SECRET), 500)])
@@ -126,3 +126,10 @@ def test_limit_opens_again_after_a_minute():
     assert all(limit.allow("a") for _ in range(PER_VISITOR)) and not limit.allow("a") and limit.allow("b")
     now[0] = 61
     assert limit.allow("a")
+
+
+def test_provider_is_chosen_from_the_list():
+    client, keys = asking({"goal": "unknown"})
+    assert client.post("/api/ask", json={"question": "질문", "key": SECRET, "provider": "openai"}).status_code == 200
+    assert client.post("/api/ask", json={"question": "질문", "key": SECRET, "provider": "opencode"}).status_code == 422
+    assert keys == [("openai", SECRET)]

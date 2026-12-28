@@ -2,7 +2,8 @@
 
 하는 일
 1. --yes가 없으면 모델을 부르지 않고 예상 호출 수만 알리고 끝난다.
-2. 키는 환경변수 GEMINI_API_KEY에서만 읽는다. 명령에 적으면 기록에 남기 때문이다.
+2. 제공자, 모델, 키는 환경변수(LLM_PROVIDER 등)에서만 읽는다. 키를 명령에 적으면 기록에 남기 때문이다.
+3. 실패하면 화면용 문구와 함께 응답 번호와 종류를 알린다.
 
 근거: docs/04-cost-plan.md 호출 상한
 
@@ -20,7 +21,11 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 from repo_graph.agent.flow import ask  # noqa: E402
 from repo_graph.graph.store import load_graph  # noqa: E402
 from repo_graph.llm.base import LLMError  # noqa: E402
-from repo_graph.llm.gemini import DEFAULT_MODEL, GeminiClient  # noqa: E402
+from repo_graph.llm.factory import client_from_env  # noqa: E402
+
+
+def describe(err: Exception) -> str:
+    return f"{err.message} ({err})" if isinstance(err, LLMError) else str(err)
 
 
 def main() -> int:
@@ -29,19 +34,20 @@ def main() -> int:
     parser.add_argument("--graph", choices=["v0", "v1"], default="v1")
     parser.add_argument("--yes", action="store_true", help="모델을 실제로 부른다")
     args = parser.parse_args()
-    model = os.environ.get("LLM_MODEL") or DEFAULT_MODEL
-    print(f"모델 {model} · 최대 2번 호출")
+    try:
+        llm = client_from_env(os.environ)
+    except (LLMError, ValueError) as err:
+        print(describe(err), file=sys.stderr)
+        return 1
+    print(f"모델 {llm.model} · 최대 2번 호출", flush=True)
     if not args.yes:
         print("실제로 물어보려면 --yes를 붙이세요.")
         return 0
-    if os.environ.get("LLM_PROVIDER", "gemini") != "gemini":
-        print("지금은 gemini만 연결돼 있습니다.", file=sys.stderr)
-        return 1
     try:
         graph = load_graph(Path("data/triples.json"), args.graph, detail=args.graph == "v1")
-        state = ask(graph, GeminiClient(os.environ.get("GEMINI_API_KEY", ""), model), args.question)
+        state = ask(graph, llm, args.question)
     except (LLMError, ValueError) as err:
-        print(err.message if isinstance(err, LLMError) else err, file=sys.stderr)
+        print(describe(err), file=sys.stderr)
         return 1
     print(f"\n{state['answer']}\n")
     for fact in state["found"]["facts"]:

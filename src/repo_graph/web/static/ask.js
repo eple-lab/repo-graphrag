@@ -10,6 +10,7 @@
  *
  * 이력
  * 2026-12-28  eple  처음 작성
+ * 2026-12-28  eple  모델 고르기 추가
  */
 const RELATION = { USES_TECH: '쓰는 기술', HAS_ARCHITECTURE: '아키텍처', IN_DOMAIN: '도메인', INTEGRATES_WITH: '외부 서비스', MEASURED_BY: '평가지표',
   DEPLOYED_ON: '배포', USES_DATABASE: 'DB', HAS_IMPLEMENTATION: '구현 사례', IMPLEMENTS: '기능', LOCATED_IN: '파일', EXPLAINED_BY: '이유 문서',
@@ -51,6 +52,12 @@ function draw(question, data) {
   if (matchMedia('(max-width: 860px)').matches) $('answer').scrollIntoView({ block: 'start' })
 }
 
+// 다른 회사에 키를 잘못 보내지 않게, 모델을 바꾸면 적어 둔 키를 지운다
+$('provider').addEventListener('change', () => {
+  $('key').value = ''
+  $('key-label').textContent = `${$('provider').value === 'openai' ? 'OpenAI' : 'Gemini'} API 키`
+})
+
 $('ask-form').addEventListener('submit', async (e) => {
   e.preventDefault()
   if ($('send').disabled) return
@@ -62,7 +69,7 @@ $('ask-form').addEventListener('submit', async (e) => {
   $('answer').hidden = true
   $('ask-status').textContent = '그래프에서 찾는 중이에요…'
   try {
-    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, key: visitorKey }) })
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, key: visitorKey, provider: $('provider').value }) })
     const data = await res.json()
     if (res.ok) { draw(question, data); $('ask-status').textContent = '' } else $('ask-status').textContent = data.message
   } catch {

@@ -12,6 +12,7 @@
 이력
 2026-12-28  eple  처음 작성 — 둘러보기와 검색
 2026-12-28  eple  방문자 키로 새 질문 받기 추가
+2026-12-28  eple  Gemini와 OpenAI 가운데 고르기 추가
 """
 
 from __future__ import annotations
@@ -33,7 +34,7 @@ from repo_graph.graph.search import MAX_QUERY, search
 from repo_graph.agent.flow import MAX_QUESTION, ask
 from repo_graph.graph.store import load_graph
 from repo_graph.llm.base import LLMAuthError, LLMBusyError, LLMClient, LLMError
-from repo_graph.llm.gemini import GeminiClient
+from repo_graph.llm.factory import PROVIDERS, make_client
 
 STATIC = Path(__file__).parent / "static"
 DATA = Path(__file__).parents[3] / "data" / "triples.json"
@@ -51,6 +52,7 @@ log = logging.getLogger("repo_graph.web")
 class Ask(BaseModel):
     question: str = Field(min_length=1, max_length=MAX_QUESTION)
     key: SecretStr = Field(min_length=1, max_length=200)
+    provider: str = Field(default="gemini", max_length=20)
 
 
 class RateLimit:
@@ -80,7 +82,7 @@ class RateLimit:
             times.popleft()
 
 
-def create_app(data: Path = DATA, make_llm: Callable[[str], LLMClient] = GeminiClient) -> FastAPI:
+def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = make_client) -> FastAPI:
     """서버를 만든다. 그래프 데이터가 틀리면 켜지지 않는다."""
     graph = load_graph(data, "v1", detail=True)
     keep = ("url", "main_language", "uses_agent", "uses_3d", "absent", "summary", "limit", "first_choice", "kind", "aliases")
@@ -124,10 +126,12 @@ def create_app(data: Path = DATA, make_llm: Callable[[str], LLMClient] = GeminiC
 
     @app.post("/api/ask")
     def new_question(body: Ask, request: Request) -> JSONResponse:
+        if body.provider not in PROVIDERS:
+            return say(422, "고를 수 없는 모델이에요.")
         if not limit.allow(request.client.host if request.client else "?"):
             return say(429, "질문이 많아 잠시 쉬고 있어요. 1분 뒤 다시 해 주세요.")
         try:
-            state = ask(graph, make_llm(body.key.get_secret_value().strip()), body.question)
+            state = ask(graph, make_llm(body.provider, body.key.get_secret_value().strip()), body.question)
         except LLMError as err:
             return say({LLMAuthError: 401, LLMBusyError: 503}.get(type(err), 502), err.message)
         except ValueError as err:

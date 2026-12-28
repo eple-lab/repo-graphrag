@@ -9,60 +9,47 @@
 
 이력
 2026-12-28  eple  처음 작성 — Gemini 연결
+2026-12-28  eple  호출과 오류 구분을 base.py로 옮김
 """
 
 from __future__ import annotations
 
 import json
-import re
 
 import httpx
 
-from repo_graph.llm.base import LLMAuthError, LLMBusyError, LLMError
+from repo_graph.llm.base import LLMError, check_key, post
 
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
-KEY = re.compile(r"[A-Za-z0-9._\-]{20,200}")
 
 
 class GeminiClient:
     def __init__(self, key: str, model: str = DEFAULT_MODEL, http: httpx.Client | None = None) -> None:
-        if not KEY.fullmatch(key):
-            raise LLMAuthError
+        self._key = check_key(key)
         self.model = model
-        self._key = key
-        self._http = http or httpx.Client(timeout=30, follow_redirects=False)
+        self._http = http
 
     def __repr__(self) -> str:
         return f"GeminiClient(model={self.model!r})"
 
     def complete(self, system: str, user: str, schema: dict) -> tuple[dict, dict]:
-        body = {
+        data = post(self._http, URL, {"x-goog-api-key": self._key, "Api-Revision": "2026-05-20"}, {
             "model": self.model,
             "system_instruction": system,
             "input": user,
             "store": False,
             "generation_config": {"max_output_tokens": 2048},
             "response_format": {"type": "text", "mime_type": "application/json", "schema": schema},
-        }
+        })
         try:
-            res = self._http.post(URL, json=body, headers={"x-goog-api-key": self._key, "Api-Revision": "2026-05-20"})
-        except httpx.HTTPError:
-            raise LLMError from None
-        if res.status_code in (401, 403) or (res.status_code == 400 and "api key" in res.text.lower()):
-            raise LLMAuthError
-        if res.status_code in (429, 503):
-            raise LLMBusyError
-        try:
-            res.raise_for_status()
-            data = res.json()
             text = "".join(part["text"] for step in data["steps"] if step["type"] == "model_output"
                            for part in step["content"] if part["type"] == "text")
             answer = json.loads(text)
-        except (httpx.HTTPStatusError, KeyError, TypeError, ValueError):
-            raise LLMError from None
+        except (KeyError, TypeError, ValueError):
+            raise LLMError("응답 형식이 다름") from None
         if data.get("status") != "completed" or not isinstance(answer, dict):
-            raise LLMError
+            raise LLMError("끝까지 답하지 않음")
         usage = data.get("usage") or {}
         return answer, {"input": usage.get("total_input_tokens", 0),
                         "output": usage.get("total_output_tokens", 0) + usage.get("total_thought_tokens", 0)}

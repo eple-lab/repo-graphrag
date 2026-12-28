@@ -2,6 +2,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 에이전트, 조회, Gemini 연결 테스트
+2026-12-28  eple  OpenAI 연결과 제공자 고르기 테스트 추가
 """
 
 import json
@@ -15,7 +16,9 @@ from repo_graph.agent.plan import Plan
 from repo_graph.graph.query import LinkError, link, run_plan
 from repo_graph.graph.store import load_graph
 from repo_graph.llm.base import LLMAuthError, LLMBusyError, LLMError
+from repo_graph.llm.factory import client_from_env
 from repo_graph.llm.gemini import GeminiClient
+from repo_graph.llm.openai import OpenAIClient, strict
 
 DATA = Path(__file__).parents[1] / "data" / "triples.json"
 V0, V1 = load_graph(DATA, "v0"), load_graph(DATA, "v1", detail=True)
@@ -176,10 +179,64 @@ def test_gemini_errors_hide_details(status, body, error):
     client = gemini(status, body)
     with pytest.raises(error) as caught:
         client.complete("s", "u", {})
-    assert type(caught.value) is error and KEY not in str(caught.value) + caught.value.message + repr(client)
+    assert type(caught.value) is error and (status == 200 or str(status) in str(caught.value))
+    assert KEY not in str(caught.value) + caught.value.message + repr(client)
 
 
 @pytest.mark.parametrize("key", ["", "short", "a b" * 20, "x" * 500, "키" * 30])
 def test_bad_key_is_refused_before_any_call(key):
     with pytest.raises(LLMAuthError):
         GeminiClient(key)
+
+
+def openai(status=200, body=None, seen=None):
+    def handle(request):
+        if seen is not None:
+            seen.append(request)
+        return httpx.Response(status, json=body if body is not None else {})
+    return OpenAIClient(KEY, http=httpx.Client(transport=httpx.MockTransport(handle)))
+
+
+def openai_reply(text, status="completed", kind="output_text"):
+    return {"status": status, "output": [{"type": "reasoning"}, {"type": "message", "content": [{"type": kind, "text": text}]}],
+            "usage": {"input_tokens": 7, "output_tokens": 5}}
+
+
+def test_openai_request_and_reply():
+    seen = []
+    schema = {"type": "object", "properties": {"a": {"type": "array", "items": {"type": "object", "properties": {}}}}}
+    assert openai(body=openai_reply('{"a": []}'), seen=seen).complete("지시", "질문", schema) == ({"a": []}, {"input": 7, "output": 5})
+    sent = json.loads(seen[0].content)
+    assert sent["store"] is False and sent["model"] == "gpt-6-luna" and sent["reasoning"] == {"effort": "none"}
+    made = sent["text"]["format"]["schema"]
+    assert made["additionalProperties"] is False and made["properties"]["a"]["items"]["additionalProperties"] is False
+    assert "additionalProperties" not in schema and strict("x") == "x"
+    assert seen[0].headers["authorization"] == f"Bearer {KEY}" and KEY not in seen[0].content.decode()
+
+
+@pytest.mark.parametrize("status,body,error", [
+    (401, {"error": {"code": "invalid_api_key"}}, LLMAuthError), (429, {"error": {"code": "insufficient_quota"}}, LLMBusyError),
+    (500, {}, LLMError), (200, {}, LLMError), (200, openai_reply("글"), LLMError), (200, openai_reply("{}", "incomplete"), LLMError),
+    (200, openai_reply("{}", kind="refusal"), LLMError)])
+def test_openai_errors(status, body, error):
+    with pytest.raises(error) as caught:
+        openai(status, body).complete("s", "u", {})
+    assert type(caught.value) is error and KEY not in str(caught.value)
+
+
+def test_error_detail_keeps_only_a_short_kind():
+    with pytest.raises(LLMBusyError, match="^429 RESOURCE_EXHAUSTED$"):
+        gemini(429, {"error": {"status": "RESOURCE_EXHAUSTED", "message": f"project 123 key {KEY}"}}).complete("s", "u", {})
+    with pytest.raises(LLMError, match="^500$"):
+        gemini(500, {"error": {"status": f"key {KEY}"}}).complete("s", "u", {})
+
+
+def test_provider_from_env():
+    assert client_from_env({"GEMINI_API_KEY": KEY}).model == "gemini-3.5-flash-lite"
+    assert client_from_env({"LLM_PROVIDER": "openai", "OPENAI_API_KEY": KEY}).model == "gpt-6-luna"
+    assert client_from_env({"LLM_PROVIDER": "openai", "OPENAI_API_KEY": KEY, "LLM_MODEL": "other"}).model == "other"
+    with pytest.raises(LLMAuthError):
+        client_from_env({"LLM_PROVIDER": "openai", "GEMINI_API_KEY": KEY})
+    for name in ("opencode", "anthropic", "없음"):
+        with pytest.raises(ValueError):
+            client_from_env({"LLM_PROVIDER": name})
