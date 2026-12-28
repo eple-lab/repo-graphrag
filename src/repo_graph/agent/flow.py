@@ -5,12 +5,14 @@
 2. 찾은 것이 없으면 no_evidence로 가서 LLM을 더 부르지 않고 근거가 없다고 답한다.
 3. answer(LLM): 찾은 사실로 답을 쓴다. → check(코드): 답에 나온 이름이 근거에 있는지 본다.
 4. 근거에 없는 이름이 나오면 그 답을 버리고 조회 결과를 그대로 보여 준다.
+5. 모델이 답할 이름이 없다고 하면 조회 결과로 바꾸지 않고, 근거가 부족하다고 답한다.
 
 근거: docs/02-architecture.md 에이전트 흐름
 
 이력
 2026-12-28  eple  처음 작성 — 에이전트
 2026-12-28  eple  평가를 위해 검사 전의 모델 답을 남김
+2026-12-28  eple  모델이 바르게 거절한 답을 조회 결과로 바꾸던 버그 고침
 """
 
 from __future__ import annotations
@@ -102,6 +104,10 @@ def build_agent(graph: nx.MultiDiGraph, llm: LLMClient):
         return {"answer": text, "names": names, "model_answer": text, "model_names": names, **_add(state, usage)}
 
     def check(state: State) -> State:
+        if state["answer"] and not state["names"]:
+            missing = state["plan"]["unsupported"]
+            text = "찾은 사실만으로는 답할 수 없습니다." + (f" 확인하지 못한 조건: {', '.join(missing)}." if missing else "")
+            return {"answer": text, "failure_stage": "declined"}
         known = _evidence_names(state["found"])
         said, asked = fold(state["answer"]), fold(state["question"])
         # 그래프에 있지만 이번에 찾지 않은 이름을 답에 섞었는지도 본다

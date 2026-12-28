@@ -13,6 +13,7 @@ import pytest
 
 from repo_graph.agent.flow import ask
 from repo_graph.agent.plan import Plan
+from repo_graph.agent.prompts import MEANING
 from repo_graph.graph.query import LinkError, link, run_plan
 from repo_graph.graph.store import load_graph
 from repo_graph.llm.base import LLMAuthError, LLMBusyError, LLMError
@@ -124,6 +125,16 @@ def test_no_evidence_stops_after_one_call(plan, stage):
 def test_made_up_answer_is_replaced(reply):
     state = ask(V1, FakeLLM(GOOD, reply), "에이전트 워크플로이면서 풀스택 웹인 프로젝트는?")
     assert state["failure_stage"] == "answer" and state["names"] == [CUE] and "조회한 결과" in state["answer"]
+
+
+def test_model_may_decline():
+    plan = GOOD | {"unsupported": ["별점이 높은"]}
+    state = ask(V1, FakeLLM(plan, {"answer": "확인하지 못했습니다.", "names": []}), "별점이 높은 풀스택 웹은?")
+    assert state["names"] == [] and state["failure_stage"] == "declined" and "별점이 높은" in state["answer"]
+
+
+def test_same_words_describe_both_graphs():
+    assert MEANING["DEPENDS_ON"] == MEANING["USES_TECH"]
 
 
 def test_question_cannot_close_its_wrapper():

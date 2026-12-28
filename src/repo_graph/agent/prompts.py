@@ -4,6 +4,7 @@
 
 이력
 2026-12-28  eple  처음 작성 — 계획과 답변 지시문
+2026-12-28  eple  전후 비교가 공정하도록 DEPENDS_ON과 USES_TECH의 설명을 같게
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ GUARD = """[지킬 것]
 
 MEANING = {
     "USES_LANGUAGE": "프로젝트에 들어 있는 프로그래밍 언어",
-    "DEPENDS_ON": "프로젝트가 설치해 쓰는 라이브러리",
+    "DEPENDS_ON": "프로젝트가 쓰는 기술, 라이브러리, 프레임워크, SDK",
     "USES_TECH": "프로젝트가 쓰는 기술, 라이브러리, 프레임워크, SDK",
     "HAS_ARCHITECTURE": "구조. 값: {values}",
     "IN_DOMAIN": "도메인, 주제. 값: {values}",

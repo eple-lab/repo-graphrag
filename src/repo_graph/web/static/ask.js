@@ -16,7 +16,7 @@ const RELATION = { USES_TECH: '쓰는 기술', HAS_ARCHITECTURE: '아키텍처',
   DEPLOYED_ON: '배포', USES_DATABASE: 'DB', HAS_IMPLEMENTATION: '구현 사례', IMPLEMENTS: '기능', LOCATED_IN: '파일', EXPLAINED_BY: '이유 문서',
   uses_agent: '에이전트', uses_3d: '3D', main_language: '주요 언어' }
 const NOTE = { link: '질문에 나온 이름을 그래프에서 찾지 못했어요. 둘러보기에서 이름을 확인해 보세요.',
-  retrieve: '조건에 맞는 사실이 그래프에 없어요.', answer: '모델의 답에 근거 없는 내용이 있어, 조회한 결과를 그대로 보여 드려요.' }
+  retrieve: '조건에 맞는 사실이 그래프에 없어요.', declined: '찾은 사실이 질문에 답하기에는 모자라요.', answer: '모델의 답에 근거 없는 내용이 있어, 조회한 결과를 그대로 보여 드려요.' }
 
 function show(name) {
   for (const id of ['browse', 'ask']) {
