@@ -1,0 +1,53 @@
+{
+  "confirmed_fields": ["architecture", "domain", "service", "metric", "deployment", "database", "implementation"],
+  "vocabulary": {
+    "architecture": ["에이전트 워크플로", "풀스택 웹", "브라우저 전용 웹", "정적 사이트", "실시간 통신", "예약 실행", "계층 분리", "노트북 파이프라인"],
+    "domain": ["뉴스·콘텐츠", "교육·학습", "힐링·게임", "개발 도구", "업무 관리", "고객 응대", "문서·지식", "이미지·영상"]
+  },
+  "service_kinds": {
+    "Discord": "메신저",
+    "Google 로그인": "로그인",
+    "Hugging Face Daily Papers": "데이터 출처",
+    "Neon": "클라우드 DB",
+    "Supabase": "클라우드 DB",
+    "YouTube": "영상"
+  },
+  "repos": {
+    "discord-newsletter": {
+      "architecture": {"에이전트 워크플로": "README.md", "계층 분리": "docs/02-enterprise-architecture.md", "예약 실행": ".github/workflows/daily.yml"},
+      "domain": {"뉴스·콘텐츠": "README.md"},
+      "service": {"Discord": "README.md", "Hugging Face Daily Papers": "README.md"},
+      "metric": {},
+      "deployment": {"GitHub Actions": ".github/workflows/daily.yml"},
+      "database": {},
+      "uses_agent": true, "uses_3d": false
+    },
+    "cue-route": {
+      "architecture": {"에이전트 워크플로": "docs/02-architecture.md", "풀스택 웹": "web/package.json"},
+      "domain": {"교육·학습": "README.md"},
+      "service": {"YouTube": "docs/02-architecture.md"},
+      "metric": {"Macro F1": "docs/04-evaluation.md", "정확도": "docs/04-evaluation.md"},
+      "deployment": {"GitHub Pages": ".github/workflows/pages.yml"},
+      "database": {},
+      "uses_agent": true, "uses_3d": false
+    },
+    "healing-forest-trip": {
+      "architecture": {"풀스택 웹": "docs/04-architecture.md", "실시간 통신": "docs/04-architecture.md"},
+      "domain": {"힐링·게임": "README.md"},
+      "service": {"Google 로그인": "README.md", "Neon": "docs/04-architecture.md"},
+      "metric": {},
+      "deployment": {"Render": "render.yaml"},
+      "database": {"PostgreSQL": "docs/04-architecture.md"},
+      "uses_agent": false, "uses_3d": true
+    },
+    "json-viewer": {
+      "architecture": {"브라우저 전용 웹": "README.md"},
+      "domain": {"개발 도구": "README.md"},
+      "service": {},
+      "metric": {},
+      "deployment": {"GitHub Pages": "README.md"},
+      "database": {},
+      "uses_agent": false, "uses_3d": false
+    }
+  }
+}

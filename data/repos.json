@@ -1,0 +1,9 @@
+{
+  "owner": "eple-lab",
+  "repos": [
+    {"name": "discord-newsletter", "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"},
+    {"name": "cue-route", "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"},
+    {"name": "healing-forest-trip", "sha": "979949338cb53f3ea90f626222532269cd93be3a"},
+    {"name": "json-viewer", "sha": "84b20c16a5809031be783dcc358438e9fde85692"}
+  ]
+}

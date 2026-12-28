@@ -1,0 +1,194 @@
+{
+  "repo": "healing-forest-trip",
+  "url": "https://github.com/eple-lab/healing-forest-trip",
+  "sha": "979949338cb53f3ea90f626222532269cd93be3a",
+  "languages": {
+    "TypeScript": 398279,
+    "JavaScript": 67980,
+    "CSS": 52456,
+    "PLpgSQL": 4739,
+    "Shell": 1455
+  },
+  "dependencies": [
+    {
+      "name": "@react-three/drei",
+      "path": "package.json"
+    },
+    {
+      "name": "@react-three/fiber",
+      "path": "package.json"
+    },
+    {
+      "name": "cross-env",
+      "path": "package.json"
+    },
+    {
+      "name": "next",
+      "path": "package.json"
+    },
+    {
+      "name": "next-auth",
+      "path": "package.json"
+    },
+    {
+      "name": "pg",
+      "path": "package.json"
+    },
+    {
+      "name": "react",
+      "path": "package.json"
+    },
+    {
+      "name": "react-dom",
+      "path": "package.json"
+    },
+    {
+      "name": "socket.io",
+      "path": "package.json"
+    },
+    {
+      "name": "socket.io-client",
+      "path": "package.json"
+    },
+    {
+      "name": "three",
+      "path": "package.json"
+    },
+    {
+      "name": "zustand",
+      "path": "package.json"
+    }
+  ],
+  "layout": {
+    "root_index_html": false,
+    "notebooks": [],
+    "src_folders": [
+      "api",
+      "forest",
+      "ui"
+    ],
+    "deploy_files": [
+      "render.yaml"
+    ],
+    "scheduled_workflows": [],
+    "has_pages": false
+  },
+  "paths": [
+    ".env.example",
+    ".eslintrc.json",
+    ".gitattributes",
+    ".githooks/allow-patterns",
+    ".githooks/pre-commit",
+    ".github/ISSUE_TEMPLATE/bug.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/ISSUE_TEMPLATE/feature.yml",
+    ".gitignore",
+    "AGENTS.md",
+    "PRD.md",
+    "README.md",
+    "db/schema.sql",
+    "docs/01-overview.md",
+    "docs/02-experience.md",
+    "docs/03-controls.md",
+    "docs/04-architecture.md",
+    "docs/05-multiplayer.md",
+    "docs/06-world.md",
+    "docs/07-audio.md",
+    "docs/08-security.md",
+    "docs/09-privacy.md",
+    "docs/10-operations.md",
+    "docs/11-performance.md",
+    "docs/12-deployment.md",
+    "docs/13-testing.md",
+    "docs/14-troubleshooting.md",
+    "docs/15-contributing.md",
+    "docs/16-test-plan.md",
+    "docs/17-security-test-plan.md",
+    "docs/18-test-report.md",
+    "docs/19-security-report.md",
+    "docs/20-bugfix-log.md",
+    "docs/21-directions.md",
+    "docs/conversation-summary.md",
+    "next.config.mjs",
+    "package-lock.json",
+    "package.json",
+    "render.yaml",
+    "retrospective.md",
+    "scripts/migrate.mjs",
+    "scripts/prune.mjs",
+    "scripts/security-ratelimit.mjs",
+    "scripts/security-smoke.mjs",
+    "scripts/smoke-character.mjs",
+    "scripts/smoke-scene.mjs",
+    "scripts/smoke-two.mjs",
+    "scripts/smoke-visual.mjs",
+    "server.mjs",
+    "server/db.mjs",
+    "server/security.mjs",
+    "shared/characters.json",
+    "shared/world.json",
+    "src/app/api/auth/[...nextauth]/route.ts",
+    "src/app/api/profile/character/route.ts",
+    "src/app/error.tsx",
+    "src/app/forest/page.tsx",
+    "src/app/global-error.tsx",
+    "src/app/globals.css",
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "src/components/Landing.tsx",
+    "src/components/Providers.tsx",
+    "src/components/forest/AudioSystem.tsx",
+    "src/components/forest/Cabin.tsx",
+    "src/components/forest/Campfire.tsx",
+    "src/components/forest/Clearing.tsx",
+    "src/components/forest/Fire.tsx",
+    "src/components/forest/Fireflies.tsx",
+    "src/components/forest/FirstPersonItems.tsx",
+    "src/components/forest/Forest.tsx",
+    "src/components/forest/ForestExperience.tsx",
+    "src/components/forest/Hammock.tsx",
+    "src/components/forest/InteractionSystem.tsx",
+    "src/components/forest/Lighting.tsx",
+    "src/components/forest/MultiplayerBridge.tsx",
+    "src/components/forest/NoticeBoard.tsx",
+    "src/components/forest/NoticeBridge.tsx",
+    "src/components/forest/Picnic.tsx",
+    "src/components/forest/Player.tsx",
+    "src/components/forest/RemotePlayers.tsx",
+    "src/components/forest/Sky.tsx",
+    "src/components/forest/Stumps.tsx",
+    "src/components/forest/Terrain.tsx",
+    "src/components/ui/CharacterSelect.tsx",
+    "src/components/ui/ChatPanel.tsx",
+    "src/components/ui/DevPanel.tsx",
+    "src/components/ui/HUD.tsx",
+    "src/components/ui/HelpPanel.tsx",
+    "src/components/ui/MiniMap.tsx",
+    "src/components/ui/MobileControls.tsx",
+    "src/components/ui/NoticePanel.tsx",
+    "src/components/ui/RestOverlay.tsx",
+    "src/components/ui/StartOverlay.tsx",
+    "src/components/ui/Toast.tsx",
+    "src/lib/audio.ts",
+    "src/lib/auth.ts",
+    "src/lib/character-ids.ts",
+    "src/lib/characters.ts",
+    "src/lib/dev-tools.ts",
+    "src/lib/input.ts",
+    "src/lib/interaction-bus.ts",
+    "src/lib/minimap.ts",
+    "src/lib/notices.ts",
+    "src/lib/player-state.ts",
+    "src/lib/quality.ts",
+    "src/lib/socket.ts",
+    "src/lib/textures.ts",
+    "src/lib/time.ts",
+    "src/lib/world.ts",
+    "src/middleware.ts",
+    "src/store/game.ts",
+    "src/types/game.ts",
+    "src/types/next-auth.d.ts",
+    "tsconfig.json"
+  ],
+  "problems": []
+}

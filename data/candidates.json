@@ -1,0 +1,94 @@
+{
+  "cue-route": {
+    "architecture": {
+      "에이전트 워크플로": [
+        "pyproject.toml: langgraph"
+      ],
+      "풀스택 웹": [
+        "pyproject.toml: fastapi",
+        "web/package.json: react"
+      ]
+    },
+    "deployment": {
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [
+      "pyproject.toml: langgraph"
+    ],
+    "uses_3d": []
+  },
+  "discord-newsletter": {
+    "architecture": {
+      "에이전트 워크플로": [
+        "pyproject.toml: langgraph"
+      ],
+      "예약 실행": [
+        ".github/workflows/daily.yml"
+      ],
+      "계층 분리": [
+        "src/*/domain",
+        "src/*/llm",
+        "src/*/publishers",
+        "src/*/sources"
+      ]
+    },
+    "deployment": {
+      "GitHub Actions": [
+        ".github/workflows/daily.yml"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [
+      "pyproject.toml: langgraph"
+    ],
+    "uses_3d": []
+  },
+  "healing-forest-trip": {
+    "architecture": {
+      "풀스택 웹": [
+        "package.json: next",
+        "package.json: react"
+      ],
+      "실시간 통신": [
+        "package.json: socket.io"
+      ]
+    },
+    "deployment": {
+      "Render": [
+        "render.yaml"
+      ]
+    },
+    "service": {},
+    "database": {
+      "PostgreSQL": [
+        "package.json: pg"
+      ]
+    },
+    "uses_agent": [],
+    "uses_3d": [
+      "package.json: @react-three/fiber",
+      "package.json: three"
+    ]
+  },
+  "json-viewer": {
+    "architecture": {
+      "브라우저 전용 웹": [
+        "index.html"
+      ]
+    },
+    "deployment": {
+      "GitHub Pages": [
+        "저장소의 Pages 설정"
+      ]
+    },
+    "service": {},
+    "database": {},
+    "uses_agent": [],
+    "uses_3d": []
+  }
+}

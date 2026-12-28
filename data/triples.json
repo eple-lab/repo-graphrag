@@ -1,0 +1,3408 @@
+{
+  "v0": {
+    "repos": [
+      {
+        "name": "cue-route",
+        "url": "https://github.com/eple-lab/cue-route",
+        "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+      },
+      {
+        "name": "discord-newsletter",
+        "url": "https://github.com/eple-lab/discord-newsletter",
+        "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+      },
+      {
+        "name": "healing-forest-trip",
+        "url": "https://github.com/eple-lab/healing-forest-trip",
+        "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+      },
+      {
+        "name": "json-viewer",
+        "url": "https://github.com/eple-lab/json-viewer",
+        "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+      }
+    ],
+    "nodes": [
+      {
+        "type": "Language",
+        "name": "CSS",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "HTML",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "JavaScript",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "PLpgSQL",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "Python",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "Shell",
+        "aliases": []
+      },
+      {
+        "type": "Language",
+        "name": "TypeScript",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "@react-three/drei",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "@react-three/fiber",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "anthropic",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "cross-env",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "fastapi",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "feedparser",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "google-genai",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "langgraph",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "next",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "next-auth",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "openai",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "pg",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "pydantic",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "python-dotenv",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "react",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "react-dom",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "requests",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "socket.io",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "socket.io-client",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "three",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "uvicorn",
+        "aliases": []
+      },
+      {
+        "type": "Library",
+        "name": "zustand",
+        "aliases": []
+      },
+      {
+        "type": "Repo",
+        "name": "cue-route",
+        "aliases": []
+      },
+      {
+        "type": "Repo",
+        "name": "discord-newsletter",
+        "aliases": [
+          "디스코드 뉴스레터"
+        ]
+      },
+      {
+        "type": "Repo",
+        "name": "healing-forest-trip",
+        "aliases": [
+          "숲속여행"
+        ]
+      },
+      {
+        "type": "Repo",
+        "name": "json-viewer",
+        "aliases": [
+          "JSON 뷰어"
+        ]
+      }
+    ],
+    "triples": [
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "CSS",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "HTML",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "JavaScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "Python",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "TypeScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "cue-route",
+          "path": "GitHub 언어 API",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "fastapi",
+        "t_type": "Library",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "google-genai",
+        "t_type": "Library",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "langgraph",
+        "t_type": "Library",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "openai",
+        "t_type": "Library",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "pydantic",
+        "t_type": "Library",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "python-dotenv",
+        "t_type": "Library",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "react",
+        "t_type": "Library",
+        "source": {
+          "repo": "cue-route",
+          "path": "web/package.json",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "react-dom",
+        "t_type": "Library",
+        "source": {
+          "repo": "cue-route",
+          "path": "web/package.json",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "uvicorn",
+        "t_type": "Library",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "Python",
+        "t_type": "Language",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "GitHub 언어 API",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "anthropic",
+        "t_type": "Library",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "feedparser",
+        "t_type": "Library",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "google-genai",
+        "t_type": "Library",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "langgraph",
+        "t_type": "Library",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "openai",
+        "t_type": "Library",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "pydantic",
+        "t_type": "Library",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "python-dotenv",
+        "t_type": "Library",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "requests",
+        "t_type": "Library",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "CSS",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "JavaScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "PLpgSQL",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "Shell",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "TypeScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "GitHub 언어 API",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "@react-three/drei",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "@react-three/fiber",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "cross-env",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "next",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "next-auth",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "pg",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "react",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "react-dom",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "socket.io",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "socket.io-client",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "three",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPENDS_ON",
+        "t": "zustand",
+        "t_type": "Library",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "CSS",
+        "t_type": "Language",
+        "source": {
+          "repo": "json-viewer",
+          "path": "GitHub 언어 API",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "code"
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "HTML",
+        "t_type": "Language",
+        "source": {
+          "repo": "json-viewer",
+          "path": "GitHub 언어 API",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "code"
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "USES_LANGUAGE",
+        "t": "JavaScript",
+        "t_type": "Language",
+        "source": {
+          "repo": "json-viewer",
+          "path": "GitHub 언어 API",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "code"
+      }
+    ]
+  },
+  "v1": {
+    "repos": [
+      {
+        "name": "cue-route",
+        "url": "https://github.com/eple-lab/cue-route",
+        "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4",
+        "main_language": "Python",
+        "uses_agent": true,
+        "uses_3d": false,
+        "absent": [
+          "Database"
+        ]
+      },
+      {
+        "name": "discord-newsletter",
+        "url": "https://github.com/eple-lab/discord-newsletter",
+        "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242",
+        "main_language": "Python",
+        "uses_agent": true,
+        "uses_3d": false,
+        "absent": [
+          "Metric",
+          "Database"
+        ]
+      },
+      {
+        "name": "healing-forest-trip",
+        "url": "https://github.com/eple-lab/healing-forest-trip",
+        "sha": "979949338cb53f3ea90f626222532269cd93be3a",
+        "main_language": "TypeScript",
+        "uses_agent": false,
+        "uses_3d": true,
+        "absent": [
+          "Metric"
+        ]
+      },
+      {
+        "name": "json-viewer",
+        "url": "https://github.com/eple-lab/json-viewer",
+        "sha": "84b20c16a5809031be783dcc358438e9fde85692",
+        "main_language": "JavaScript",
+        "uses_agent": false,
+        "uses_3d": false,
+        "absent": [
+          "Service",
+          "Metric",
+          "Database"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "type": "Architecture",
+        "name": "계층 분리",
+        "aliases": [
+          "계층 구조",
+          "레이어드"
+        ]
+      },
+      {
+        "type": "Architecture",
+        "name": "브라우저 전용 웹",
+        "aliases": [
+          "클라이언트 전용"
+        ]
+      },
+      {
+        "type": "Architecture",
+        "name": "실시간 통신",
+        "aliases": [
+          "멀티플레이",
+          "웹소켓"
+        ]
+      },
+      {
+        "type": "Architecture",
+        "name": "에이전트 워크플로",
+        "aliases": [
+          "워크플로"
+        ]
+      },
+      {
+        "type": "Architecture",
+        "name": "예약 실행",
+        "aliases": [
+          "스케줄",
+          "크론"
+        ]
+      },
+      {
+        "type": "Architecture",
+        "name": "풀스택 웹",
+        "aliases": [
+          "풀스택"
+        ]
+      },
+      {
+        "type": "Database",
+        "name": "PostgreSQL",
+        "aliases": [
+          "Postgres",
+          "포스트그레스"
+        ]
+      },
+      {
+        "type": "Deployment",
+        "name": "GitHub Actions",
+        "aliases": [
+          "깃허브 액션"
+        ]
+      },
+      {
+        "type": "Deployment",
+        "name": "GitHub Pages",
+        "aliases": [
+          "Pages",
+          "깃허브 페이지"
+        ]
+      },
+      {
+        "type": "Deployment",
+        "name": "Render",
+        "aliases": [
+          "렌더"
+        ]
+      },
+      {
+        "type": "Domain",
+        "name": "개발 도구",
+        "aliases": []
+      },
+      {
+        "type": "Domain",
+        "name": "교육·학습",
+        "aliases": [
+          "강의",
+          "교육"
+        ]
+      },
+      {
+        "type": "Domain",
+        "name": "뉴스·콘텐츠",
+        "aliases": [
+          "뉴스"
+        ]
+      },
+      {
+        "type": "Domain",
+        "name": "힐링·게임",
+        "aliases": [
+          "게임",
+          "힐링"
+        ]
+      },
+      {
+        "type": "Metric",
+        "name": "Macro F1",
+        "aliases": [
+          "macro-F1",
+          "매크로 F1"
+        ]
+      },
+      {
+        "type": "Metric",
+        "name": "정확도",
+        "aliases": [
+          "accuracy"
+        ]
+      },
+      {
+        "type": "Repo",
+        "name": "cue-route",
+        "aliases": []
+      },
+      {
+        "type": "Repo",
+        "name": "discord-newsletter",
+        "aliases": [
+          "디스코드 뉴스레터"
+        ]
+      },
+      {
+        "type": "Repo",
+        "name": "healing-forest-trip",
+        "aliases": [
+          "숲속여행"
+        ]
+      },
+      {
+        "type": "Repo",
+        "name": "json-viewer",
+        "aliases": [
+          "JSON 뷰어"
+        ]
+      },
+      {
+        "type": "Service",
+        "name": "Discord",
+        "aliases": [
+          "디스코드"
+        ],
+        "kind": "메신저"
+      },
+      {
+        "type": "Service",
+        "name": "Google 로그인",
+        "aliases": [
+          "Google OAuth",
+          "구글 로그인"
+        ],
+        "kind": "로그인"
+      },
+      {
+        "type": "Service",
+        "name": "Hugging Face Daily Papers",
+        "aliases": [],
+        "kind": "데이터 출처"
+      },
+      {
+        "type": "Service",
+        "name": "Neon",
+        "aliases": [
+          "네온"
+        ],
+        "kind": "클라우드 DB"
+      },
+      {
+        "type": "Service",
+        "name": "YouTube",
+        "aliases": [
+          "유튜브"
+        ],
+        "kind": "영상"
+      },
+      {
+        "type": "Tech",
+        "name": "Anthropic SDK",
+        "aliases": [
+          "Claude API",
+          "anthropic",
+          "클로드"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "FastAPI",
+        "aliases": [
+          "fastapi",
+          "패스트API"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "Google GenAI SDK",
+        "aliases": [
+          "Gemini API",
+          "google-genai",
+          "제미나이"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "LangGraph",
+        "aliases": [
+          "langgraph",
+          "랭그래프"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "Next.js",
+        "aliases": [
+          "next",
+          "넥스트"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "NextAuth.js",
+        "aliases": [
+          "next-auth"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "OpenAI SDK",
+        "aliases": [
+          "OpenAI API",
+          "openai",
+          "오픈AI"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "Pydantic",
+        "aliases": [
+          "pydantic"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "React",
+        "aliases": [
+          "react",
+          "react-dom",
+          "리액트"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "React Three Fiber",
+        "aliases": [
+          "@react-three/drei",
+          "@react-three/fiber",
+          "R3F"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "Requests",
+        "aliases": [
+          "requests"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "Socket.IO",
+        "aliases": [
+          "socket.io",
+          "socket.io-client"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "Three.js",
+        "aliases": [
+          "three",
+          "쓰리제이에스"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "Uvicorn",
+        "aliases": [
+          "uvicorn"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "Zustand",
+        "aliases": [
+          "zustand"
+        ]
+      },
+      {
+        "type": "Tech",
+        "name": "feedparser",
+        "aliases": []
+      },
+      {
+        "type": "Tech",
+        "name": "node-postgres",
+        "aliases": [
+          "pg"
+        ]
+      }
+    ],
+    "triples": [
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "FastAPI",
+        "t_type": "Tech",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Google GenAI SDK",
+        "t_type": "Tech",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "LangGraph",
+        "t_type": "Tech",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "OpenAI SDK",
+        "t_type": "Tech",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Pydantic",
+        "t_type": "Tech",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "React",
+        "t_type": "Tech",
+        "source": {
+          "repo": "cue-route",
+          "path": "web/package.json",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Uvicorn",
+        "t_type": "Tech",
+        "source": {
+          "repo": "cue-route",
+          "path": "pyproject.toml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_ARCHITECTURE",
+        "t": "에이전트 워크플로",
+        "t_type": "Architecture",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/02-architecture.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_ARCHITECTURE",
+        "t": "풀스택 웹",
+        "t_type": "Architecture",
+        "source": {
+          "repo": "cue-route",
+          "path": "web/package.json",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "IN_DOMAIN",
+        "t": "교육·학습",
+        "t_type": "Domain",
+        "source": {
+          "repo": "cue-route",
+          "path": "README.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "YouTube",
+        "t_type": "Service",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/02-architecture.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "MEASURED_BY",
+        "t": "Macro F1",
+        "t_type": "Metric",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/04-evaluation.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "MEASURED_BY",
+        "t": "정확도",
+        "t_type": "Metric",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/04-evaluation.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "DEPLOYED_ON",
+        "t": "GitHub Pages",
+        "t_type": "Deployment",
+        "source": {
+          "repo": "cue-route",
+          "path": ".github/workflows/pages.yml",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Anthropic SDK",
+        "t_type": "Tech",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Google GenAI SDK",
+        "t_type": "Tech",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "LangGraph",
+        "t_type": "Tech",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "OpenAI SDK",
+        "t_type": "Tech",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Pydantic",
+        "t_type": "Tech",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Requests",
+        "t_type": "Tech",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "feedparser",
+        "t_type": "Tech",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "pyproject.toml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_ARCHITECTURE",
+        "t": "에이전트 워크플로",
+        "t_type": "Architecture",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "README.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_ARCHITECTURE",
+        "t": "계층 분리",
+        "t_type": "Architecture",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/02-enterprise-architecture.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_ARCHITECTURE",
+        "t": "예약 실행",
+        "t_type": "Architecture",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": ".github/workflows/daily.yml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "IN_DOMAIN",
+        "t": "뉴스·콘텐츠",
+        "t_type": "Domain",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "README.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "Discord",
+        "t_type": "Service",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "README.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "Hugging Face Daily Papers",
+        "t_type": "Service",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "README.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "DEPLOYED_ON",
+        "t": "GitHub Actions",
+        "t_type": "Deployment",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": ".github/workflows/daily.yml",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Next.js",
+        "t_type": "Tech",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "NextAuth.js",
+        "t_type": "Tech",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "React",
+        "t_type": "Tech",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "React Three Fiber",
+        "t_type": "Tech",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Socket.IO",
+        "t_type": "Tech",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Three.js",
+        "t_type": "Tech",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "Zustand",
+        "t_type": "Tech",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_TECH",
+        "t": "node-postgres",
+        "t_type": "Tech",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "package.json",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_ARCHITECTURE",
+        "t": "풀스택 웹",
+        "t_type": "Architecture",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/04-architecture.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_ARCHITECTURE",
+        "t": "실시간 통신",
+        "t_type": "Architecture",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/04-architecture.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "IN_DOMAIN",
+        "t": "힐링·게임",
+        "t_type": "Domain",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "README.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "Google 로그인",
+        "t_type": "Service",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "README.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "INTEGRATES_WITH",
+        "t": "Neon",
+        "t_type": "Service",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/04-architecture.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "DEPLOYED_ON",
+        "t": "Render",
+        "t_type": "Deployment",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "render.yaml",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "USES_DATABASE",
+        "t": "PostgreSQL",
+        "t_type": "Database",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/04-architecture.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "HAS_ARCHITECTURE",
+        "t": "브라우저 전용 웹",
+        "t_type": "Architecture",
+        "source": {
+          "repo": "json-viewer",
+          "path": "README.md",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "IN_DOMAIN",
+        "t": "개발 도구",
+        "t_type": "Domain",
+        "source": {
+          "repo": "json-viewer",
+          "path": "README.md",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "confirmed"
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "DEPLOYED_ON",
+        "t": "GitHub Pages",
+        "t_type": "Deployment",
+        "source": {
+          "repo": "json-viewer",
+          "path": "README.md",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "confirmed"
+      }
+    ],
+    "detail": {
+      "nodes": [
+        {
+          "type": "Document",
+          "name": "cue-route/docs/04-evaluation.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/04-evaluation.md"
+        },
+        {
+          "type": "Document",
+          "name": "cue-route/docs/05-security.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/05-security.md"
+        },
+        {
+          "type": "Document",
+          "name": "cue-route/docs/09-models.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/09-models.md"
+        },
+        {
+          "type": "Document",
+          "name": "cue-route/docs/decisions/0009-router-candidates.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/decisions/0009-router-candidates.md"
+        },
+        {
+          "type": "Document",
+          "name": "cue-route/docs/decisions/0014-demo-scope.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/decisions/0014-demo-scope.md"
+        },
+        {
+          "type": "Document",
+          "name": "cue-route/docs/decisions/0016-evalset-in-two-rounds.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/docs/decisions/0016-evalset-in-two-rounds.md"
+        },
+        {
+          "type": "Document",
+          "name": "discord-newsletter/docs/decisions/0003-llm-providers.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/docs/decisions/0003-llm-providers.md"
+        },
+        {
+          "type": "Document",
+          "name": "discord-newsletter/docs/decisions/0006-prompt-injection-defense.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/docs/decisions/0006-prompt-injection-defense.md"
+        },
+        {
+          "type": "Document",
+          "name": "discord-newsletter/docs/decisions/0009-verify-by-meaning.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/docs/decisions/0009-verify-by-meaning.md"
+        },
+        {
+          "type": "Document",
+          "name": "discord-newsletter/docs/decisions/0011-card-news.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/docs/decisions/0011-card-news.md"
+        },
+        {
+          "type": "Document",
+          "name": "discord-newsletter/docs/decisions/0013-schedule-time.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/docs/decisions/0013-schedule-time.md"
+        },
+        {
+          "type": "Document",
+          "name": "healing-forest-trip/docs/04-architecture.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/docs/04-architecture.md"
+        },
+        {
+          "type": "Document",
+          "name": "healing-forest-trip/docs/05-multiplayer.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/docs/05-multiplayer.md"
+        },
+        {
+          "type": "Document",
+          "name": "healing-forest-trip/docs/06-world.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/docs/06-world.md"
+        },
+        {
+          "type": "Document",
+          "name": "healing-forest-trip/docs/08-security.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/docs/08-security.md"
+        },
+        {
+          "type": "Document",
+          "name": "json-viewer/docs/PRD.md",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/json-viewer/blob/84b20c16a5809031be783dcc358438e9fde85692/docs/PRD.md"
+        },
+        {
+          "type": "Feature",
+          "name": "3D 공간 걷기",
+          "aliases": [
+            "1인칭 이동"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "JSON 읽기와 오류 위치",
+          "aliases": []
+        },
+        {
+          "type": "Feature",
+          "name": "LLM 결과 검수",
+          "aliases": [
+            "검수",
+            "환각 검수"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "LLM 제공자 바꾸기",
+          "aliases": [
+            "LLM 교체",
+            "프로바이더"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "로그인",
+          "aliases": [
+            "소셜 로그인",
+            "인증"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "문장 분류 라우터",
+          "aliases": [
+            "라우터",
+            "라우팅"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "분류 성능 평가",
+          "aliases": [
+            "성능 평가",
+            "평가셋"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "실시간 멀티플레이",
+          "aliases": [
+            "실시간 동기화"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "예약 실행",
+          "aliases": [
+            "cron"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "입력 정화와 요청 제한",
+          "aliases": [
+            "rate limit",
+            "레이트 리밋"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "저장된 결과로 공개 데모",
+          "aliases": [
+            "녹화 데모",
+            "정적 데모"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "카드 이미지 만들기",
+          "aliases": [
+            "HTML을 이미지로",
+            "카드뉴스"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "큰 데이터 트리 보기",
+          "aliases": [
+            "트리 뷰"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "클라우드 DB 연결",
+          "aliases": [
+            "DB 연결"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "프롬프트 인젝션 방어",
+          "aliases": [
+            "인젝션 방어",
+            "프롬프트 인젝션"
+          ]
+        },
+        {
+          "type": "Feature",
+          "name": "화면 안 검색",
+          "aliases": []
+        },
+        {
+          "type": "File",
+          "name": "cue-route/.github/workflows/pages.yml",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/.github/workflows/pages.yml"
+        },
+        {
+          "type": "File",
+          "name": "cue-route/scripts/evaluate.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/scripts/evaluate.py"
+        },
+        {
+          "type": "File",
+          "name": "cue-route/scripts/record_demo.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/scripts/record_demo.py"
+        },
+        {
+          "type": "File",
+          "name": "cue-route/src/cue_route/injection.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/injection.py"
+        },
+        {
+          "type": "File",
+          "name": "cue-route/src/cue_route/llm/base.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/llm/base.py"
+        },
+        {
+          "type": "File",
+          "name": "cue-route/src/cue_route/llm/claude_cli.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/llm/claude_cli.py"
+        },
+        {
+          "type": "File",
+          "name": "cue-route/src/cue_route/llm/google_api.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/llm/google_api.py"
+        },
+        {
+          "type": "File",
+          "name": "cue-route/src/cue_route/metrics.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/metrics.py"
+        },
+        {
+          "type": "File",
+          "name": "cue-route/src/cue_route/routers/__init__.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/routers/__init__.py"
+        },
+        {
+          "type": "File",
+          "name": "cue-route/src/cue_route/routers/decisions.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/cue-route/blob/e4c1c990c1541b157c786cdbee5b149879f108a4/src/cue_route/routers/decisions.py"
+        },
+        {
+          "type": "File",
+          "name": "discord-newsletter/.github/workflows/daily.yml",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/.github/workflows/daily.yml"
+        },
+        {
+          "type": "File",
+          "name": "discord-newsletter/src/newsletter/cards/renderer.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/src/newsletter/cards/renderer.py"
+        },
+        {
+          "type": "File",
+          "name": "discord-newsletter/src/newsletter/cards/template.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/src/newsletter/cards/template.py"
+        },
+        {
+          "type": "File",
+          "name": "discord-newsletter/src/newsletter/llm/base.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/src/newsletter/llm/base.py"
+        },
+        {
+          "type": "File",
+          "name": "discord-newsletter/src/newsletter/llm/factory.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/src/newsletter/llm/factory.py"
+        },
+        {
+          "type": "File",
+          "name": "discord-newsletter/src/newsletter/nodes/verify.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/src/newsletter/nodes/verify.py"
+        },
+        {
+          "type": "File",
+          "name": "discord-newsletter/src/newsletter/security/audit_log.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/src/newsletter/security/audit_log.py"
+        },
+        {
+          "type": "File",
+          "name": "discord-newsletter/src/newsletter/security/hidden_text.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/src/newsletter/security/hidden_text.py"
+        },
+        {
+          "type": "File",
+          "name": "discord-newsletter/src/newsletter/security/patterns.py",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/discord-newsletter/blob/07fa6cd3616413a1d7d1880e1fcebf1961cd5242/src/newsletter/security/patterns.py"
+        },
+        {
+          "type": "File",
+          "name": "healing-forest-trip/db/schema.sql",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/db/schema.sql"
+        },
+        {
+          "type": "File",
+          "name": "healing-forest-trip/server.mjs",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/server.mjs"
+        },
+        {
+          "type": "File",
+          "name": "healing-forest-trip/server/db.mjs",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/server/db.mjs"
+        },
+        {
+          "type": "File",
+          "name": "healing-forest-trip/server/security.mjs",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/server/security.mjs"
+        },
+        {
+          "type": "File",
+          "name": "healing-forest-trip/src/app/api/auth/[...nextauth]/route.ts",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/src/app/api/auth/%5B...nextauth%5D/route.ts"
+        },
+        {
+          "type": "File",
+          "name": "healing-forest-trip/src/components/forest/MultiplayerBridge.tsx",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/src/components/forest/MultiplayerBridge.tsx"
+        },
+        {
+          "type": "File",
+          "name": "healing-forest-trip/src/components/forest/Player.tsx",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/src/components/forest/Player.tsx"
+        },
+        {
+          "type": "File",
+          "name": "healing-forest-trip/src/lib/auth.ts",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/src/lib/auth.ts"
+        },
+        {
+          "type": "File",
+          "name": "healing-forest-trip/src/lib/world.ts",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/healing-forest-trip/blob/979949338cb53f3ea90f626222532269cd93be3a/src/lib/world.ts"
+        },
+        {
+          "type": "File",
+          "name": "json-viewer/js/parse.js",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/json-viewer/blob/84b20c16a5809031be783dcc358438e9fde85692/js/parse.js"
+        },
+        {
+          "type": "File",
+          "name": "json-viewer/js/search.js",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/json-viewer/blob/84b20c16a5809031be783dcc358438e9fde85692/js/search.js"
+        },
+        {
+          "type": "File",
+          "name": "json-viewer/js/tree.js",
+          "aliases": [],
+          "url": "https://github.com/eple-lab/json-viewer/blob/84b20c16a5809031be783dcc358438e9fde85692/js/tree.js"
+        },
+        {
+          "type": "Implementation",
+          "name": "cue-route · LLM 제공자 바꾸기",
+          "aliases": [],
+          "summary": "모델 연결마다 오류 종류를 맞추고, 답의 형식이 틀리면 한 번만 다시 묻는다",
+          "limit": null,
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "cue-route · 문장 분류 라우터",
+          "aliases": [],
+          "summary": "규칙, Claude CLI, Decisions API 라우터를 같은 평가셋으로 비교해 바꿔 끼운다",
+          "limit": "임베딩 방식은 비교하지 않고 뒤로 미뤘다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "cue-route · 분류 성능 평가",
+          "aliases": [],
+          "summary": "정확도, macro F1, 혼동 행렬을 라이브러리 없이 계산하고, 최종 확인용 문항은 한 번만 연다",
+          "limit": "1차 평가셋이 48건으로 작다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "cue-route · 저장된 결과로 공개 데모",
+          "aliases": [],
+          "summary": "실제 모델로 돌린 결과를 저장해 키와 서버 없이 GitHub Pages에 보여 준다",
+          "limit": "방문자가 새 입력을 넣을 수 없다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "cue-route · 프롬프트 인젝션 방어",
+          "aliases": [],
+          "summary": "지시문처럼 보이는 말을 찾아 표시하고, 방어 지시문과 구분 표시로 막는다",
+          "limit": "찾은 말은 표시만 하고 정리를 멈추지 않는다",
+          "first_choice": false
+        },
+        {
+          "type": "Implementation",
+          "name": "discord-newsletter · LLM 결과 검수",
+          "aliases": [],
+          "summary": "글을 쓴 호출과 다른 호출로 받은 요약과 뜻을 대조하고, 불합격은 뺀다",
+          "limit": "같은 기사의 판정이 실행마다 달라진 적이 있다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "discord-newsletter · LLM 제공자 바꾸기",
+          "aliases": [],
+          "summary": "환경변수로 Claude CLI, Claude API, Gemini, OpenAI 가운데 하나를 고른다. 키가 없으면 시작할 때 바로 실패한다",
+          "limit": "실패해도 다른 제공자로 저절로 넘어가지 않는다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "discord-newsletter · 예약 실행",
+          "aliases": [],
+          "summary": "GitHub Actions로 매일 07:13(KST)에 돌린다",
+          "limit": "정해진 시각보다 늦게 시작할 수 있다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "discord-newsletter · 카드 이미지 만들기",
+          "aliases": [],
+          "summary": "HTML 카드를 창 없는 Chrome으로 1080×1350 PNG로 찍는다",
+          "limit": "Chrome이 설치돼 있어야 한다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "discord-newsletter · 프롬프트 인젝션 방어",
+          "aliases": [],
+          "summary": "외부 글에서 숨김 텍스트와 지시문 패턴을 찾아 그 글을 제외하고 로그를 남긴다. 방어 지시문과 구분 표시도 함께 쓴다",
+          "limit": "정해 둔 표현으로 찾으므로 새로운 표현은 놓칠 수 있다",
+          "first_choice": true
+        },
+        {
+          "type": "Implementation",
+          "name": "healing-forest-trip · 3D 공간 걷기",
+          "aliases": [],
+          "summary": "1인칭 이동, 충돌, 지형 높이를 한 기준으로 처리한다",
+          "limit": null,
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "healing-forest-trip · 로그인",
+          "aliases": [],
+          "summary": "NextAuth로 Google 로그인과 게스트 입장을 받고 JWT로 확인한다",
+          "limit": "게스트는 들어올 때마다 새 사용자로 본다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "healing-forest-trip · 실시간 멀티플레이",
+          "aliases": [],
+          "summary": "Socket.IO로 위치와 대화를 주고받고, 서버가 좌표와 빈도를 다시 검사한다",
+          "limit": "접속자 목록이 한 프로세스에 있어 서버를 여러 대로 늘리지 못한다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "healing-forest-trip · 입력 정화와 요청 제한",
+          "aliases": [],
+          "summary": "보이지 않는 문자를 지우고 길이와 요청 빈도를 제한한다",
+          "limit": null,
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "healing-forest-trip · 클라우드 DB 연결",
+          "aliases": [],
+          "summary": "Neon PostgreSQL에 연결하고, 주소가 없으면 DB 없이 동작한다",
+          "limit": "CA 인증서를 넣어야 서버 인증서까지 검증한다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "json-viewer · JSON 읽기와 오류 위치",
+          "aliases": [],
+          "summary": "크기를 검사한 뒤 읽고, 틀린 줄과 칸을 찾아 한국어로 알린다",
+          "limit": "20,000,000자까지만 받는다",
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "json-viewer · 큰 데이터 트리 보기",
+          "aliases": [],
+          "summary": "줄을 겹치지 않고 한 줄 목록으로 그리고, 자식은 펼칠 때 묶음으로 나눠 그린다",
+          "limit": null,
+          "first_choice": null
+        },
+        {
+          "type": "Implementation",
+          "name": "json-viewer · 화면 안 검색",
+          "aliases": [],
+          "summary": "키와 값에서 글자를 찾아 경로를 돌려준다. 아주 깊은 데이터에서도 멈추지 않는다",
+          "limit": "결과가 정해 둔 개수를 넘으면 찾기를 멈춘다",
+          "first_choice": null
+        }
+      ],
+      "triples": [
+        {
+          "h": "discord-newsletter",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "discord-newsletter · 프롬프트 인젝션 방어",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/security/patterns.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 프롬프트 인젝션 방어",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "프롬프트 인젝션 방어",
+          "t_type": "Feature",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/security/patterns.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 프롬프트 인젝션 방어",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "discord-newsletter/src/newsletter/security/patterns.py",
+          "t_type": "File",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/security/patterns.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 프롬프트 인젝션 방어",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "discord-newsletter/src/newsletter/security/hidden_text.py",
+          "t_type": "File",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/security/hidden_text.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 프롬프트 인젝션 방어",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "discord-newsletter/src/newsletter/security/audit_log.py",
+          "t_type": "File",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/security/audit_log.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 프롬프트 인젝션 방어",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "discord-newsletter/docs/decisions/0006-prompt-injection-defense.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "docs/decisions/0006-prompt-injection-defense.md",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "discord-newsletter · LLM 제공자 바꾸기",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/llm/factory.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "LLM 제공자 바꾸기",
+          "t_type": "Feature",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/llm/factory.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "discord-newsletter/src/newsletter/llm/factory.py",
+          "t_type": "File",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/llm/factory.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "discord-newsletter/src/newsletter/llm/base.py",
+          "t_type": "File",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/llm/base.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "discord-newsletter/docs/decisions/0003-llm-providers.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "docs/decisions/0003-llm-providers.md",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "discord-newsletter · LLM 결과 검수",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/nodes/verify.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · LLM 결과 검수",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "LLM 결과 검수",
+          "t_type": "Feature",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/nodes/verify.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · LLM 결과 검수",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "discord-newsletter/src/newsletter/nodes/verify.py",
+          "t_type": "File",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/nodes/verify.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · LLM 결과 검수",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "discord-newsletter/docs/decisions/0009-verify-by-meaning.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "docs/decisions/0009-verify-by-meaning.md",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "discord-newsletter · 카드 이미지 만들기",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/cards/renderer.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 카드 이미지 만들기",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "카드 이미지 만들기",
+          "t_type": "Feature",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/cards/renderer.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 카드 이미지 만들기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "discord-newsletter/src/newsletter/cards/renderer.py",
+          "t_type": "File",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/cards/renderer.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 카드 이미지 만들기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "discord-newsletter/src/newsletter/cards/template.py",
+          "t_type": "File",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "src/newsletter/cards/template.py",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 카드 이미지 만들기",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "discord-newsletter/docs/decisions/0011-card-news.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "docs/decisions/0011-card-news.md",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "discord-newsletter · 예약 실행",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": ".github/workflows/daily.yml",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 예약 실행",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "예약 실행",
+          "t_type": "Feature",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": ".github/workflows/daily.yml",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 예약 실행",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "discord-newsletter/.github/workflows/daily.yml",
+          "t_type": "File",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": ".github/workflows/daily.yml",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "discord-newsletter · 예약 실행",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "discord-newsletter/docs/decisions/0013-schedule-time.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "discord-newsletter",
+            "path": "docs/decisions/0013-schedule-time.md",
+            "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "cue-route · 프롬프트 인젝션 방어",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/injection.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 프롬프트 인젝션 방어",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "프롬프트 인젝션 방어",
+          "t_type": "Feature",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/injection.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 프롬프트 인젝션 방어",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/src/cue_route/injection.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/injection.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 프롬프트 인젝션 방어",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/src/cue_route/llm/base.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/llm/base.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 프롬프트 인젝션 방어",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "cue-route/docs/05-security.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "cue-route",
+            "path": "docs/05-security.md",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "cue-route · LLM 제공자 바꾸기",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/llm/base.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "LLM 제공자 바꾸기",
+          "t_type": "Feature",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/llm/base.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/src/cue_route/llm/base.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/llm/base.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/src/cue_route/llm/claude_cli.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/llm/claude_cli.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/src/cue_route/llm/google_api.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/llm/google_api.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · LLM 제공자 바꾸기",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "cue-route/docs/09-models.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "cue-route",
+            "path": "docs/09-models.md",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "cue-route · 문장 분류 라우터",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/routers/__init__.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 문장 분류 라우터",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "문장 분류 라우터",
+          "t_type": "Feature",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/routers/__init__.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 문장 분류 라우터",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/src/cue_route/routers/__init__.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/routers/__init__.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 문장 분류 라우터",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/src/cue_route/routers/decisions.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/routers/decisions.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 문장 분류 라우터",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "cue-route/docs/decisions/0009-router-candidates.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "cue-route",
+            "path": "docs/decisions/0009-router-candidates.md",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "cue-route · 분류 성능 평가",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/metrics.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 분류 성능 평가",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "분류 성능 평가",
+          "t_type": "Feature",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/metrics.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 분류 성능 평가",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/src/cue_route/metrics.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "src/cue_route/metrics.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 분류 성능 평가",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/scripts/evaluate.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "scripts/evaluate.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 분류 성능 평가",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "cue-route/docs/04-evaluation.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "cue-route",
+            "path": "docs/04-evaluation.md",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 분류 성능 평가",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "cue-route/docs/decisions/0016-evalset-in-two-rounds.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "cue-route",
+            "path": "docs/decisions/0016-evalset-in-two-rounds.md",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "cue-route · 저장된 결과로 공개 데모",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "cue-route",
+            "path": ".github/workflows/pages.yml",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 저장된 결과로 공개 데모",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "저장된 결과로 공개 데모",
+          "t_type": "Feature",
+          "source": {
+            "repo": "cue-route",
+            "path": ".github/workflows/pages.yml",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 저장된 결과로 공개 데모",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/.github/workflows/pages.yml",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": ".github/workflows/pages.yml",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 저장된 결과로 공개 데모",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "cue-route/scripts/record_demo.py",
+          "t_type": "File",
+          "source": {
+            "repo": "cue-route",
+            "path": "scripts/record_demo.py",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "cue-route · 저장된 결과로 공개 데모",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "cue-route/docs/decisions/0014-demo-scope.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "cue-route",
+            "path": "docs/decisions/0014-demo-scope.md",
+            "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "healing-forest-trip · 실시간 멀티플레이",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "server.mjs",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 실시간 멀티플레이",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "실시간 멀티플레이",
+          "t_type": "Feature",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "server.mjs",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 실시간 멀티플레이",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "healing-forest-trip/server.mjs",
+          "t_type": "File",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "server.mjs",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 실시간 멀티플레이",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "healing-forest-trip/src/components/forest/MultiplayerBridge.tsx",
+          "t_type": "File",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "src/components/forest/MultiplayerBridge.tsx",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 실시간 멀티플레이",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "healing-forest-trip/docs/05-multiplayer.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "docs/05-multiplayer.md",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "healing-forest-trip · 로그인",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "src/lib/auth.ts",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 로그인",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "로그인",
+          "t_type": "Feature",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "src/lib/auth.ts",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 로그인",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "healing-forest-trip/src/lib/auth.ts",
+          "t_type": "File",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "src/lib/auth.ts",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 로그인",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "healing-forest-trip/src/app/api/auth/[...nextauth]/route.ts",
+          "t_type": "File",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "src/app/api/auth/[...nextauth]/route.ts",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 로그인",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "healing-forest-trip/docs/08-security.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "docs/08-security.md",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "healing-forest-trip · 클라우드 DB 연결",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "server/db.mjs",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 클라우드 DB 연결",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "클라우드 DB 연결",
+          "t_type": "Feature",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "server/db.mjs",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 클라우드 DB 연결",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "healing-forest-trip/server/db.mjs",
+          "t_type": "File",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "server/db.mjs",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 클라우드 DB 연결",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "healing-forest-trip/db/schema.sql",
+          "t_type": "File",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "db/schema.sql",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 클라우드 DB 연결",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "healing-forest-trip/docs/04-architecture.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "docs/04-architecture.md",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "healing-forest-trip · 입력 정화와 요청 제한",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "server/security.mjs",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 입력 정화와 요청 제한",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "입력 정화와 요청 제한",
+          "t_type": "Feature",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "server/security.mjs",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 입력 정화와 요청 제한",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "healing-forest-trip/server/security.mjs",
+          "t_type": "File",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "server/security.mjs",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 입력 정화와 요청 제한",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "healing-forest-trip/docs/08-security.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "docs/08-security.md",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "healing-forest-trip · 3D 공간 걷기",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "src/components/forest/Player.tsx",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 3D 공간 걷기",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "3D 공간 걷기",
+          "t_type": "Feature",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "src/components/forest/Player.tsx",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 3D 공간 걷기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "healing-forest-trip/src/components/forest/Player.tsx",
+          "t_type": "File",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "src/components/forest/Player.tsx",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 3D 공간 걷기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "healing-forest-trip/src/lib/world.ts",
+          "t_type": "File",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "src/lib/world.ts",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "healing-forest-trip · 3D 공간 걷기",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "healing-forest-trip/docs/06-world.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "healing-forest-trip",
+            "path": "docs/06-world.md",
+            "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "json-viewer · 큰 데이터 트리 보기",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "json-viewer",
+            "path": "js/tree.js",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer · 큰 데이터 트리 보기",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "큰 데이터 트리 보기",
+          "t_type": "Feature",
+          "source": {
+            "repo": "json-viewer",
+            "path": "js/tree.js",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer · 큰 데이터 트리 보기",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "json-viewer/js/tree.js",
+          "t_type": "File",
+          "source": {
+            "repo": "json-viewer",
+            "path": "js/tree.js",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer · 큰 데이터 트리 보기",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "json-viewer/docs/PRD.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "json-viewer",
+            "path": "docs/PRD.md",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "json-viewer · 화면 안 검색",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "json-viewer",
+            "path": "js/search.js",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer · 화면 안 검색",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "화면 안 검색",
+          "t_type": "Feature",
+          "source": {
+            "repo": "json-viewer",
+            "path": "js/search.js",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer · 화면 안 검색",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "json-viewer/js/search.js",
+          "t_type": "File",
+          "source": {
+            "repo": "json-viewer",
+            "path": "js/search.js",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer · 화면 안 검색",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "json-viewer/docs/PRD.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "json-viewer",
+            "path": "docs/PRD.md",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer",
+          "h_type": "Repo",
+          "r": "HAS_IMPLEMENTATION",
+          "t": "json-viewer · JSON 읽기와 오류 위치",
+          "t_type": "Implementation",
+          "source": {
+            "repo": "json-viewer",
+            "path": "js/parse.js",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer · JSON 읽기와 오류 위치",
+          "h_type": "Implementation",
+          "r": "IMPLEMENTS",
+          "t": "JSON 읽기와 오류 위치",
+          "t_type": "Feature",
+          "source": {
+            "repo": "json-viewer",
+            "path": "js/parse.js",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer · JSON 읽기와 오류 위치",
+          "h_type": "Implementation",
+          "r": "LOCATED_IN",
+          "t": "json-viewer/js/parse.js",
+          "t_type": "File",
+          "source": {
+            "repo": "json-viewer",
+            "path": "js/parse.js",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        },
+        {
+          "h": "json-viewer · JSON 읽기와 오류 위치",
+          "h_type": "Implementation",
+          "r": "EXPLAINED_BY",
+          "t": "json-viewer/docs/PRD.md",
+          "t_type": "Document",
+          "source": {
+            "repo": "json-viewer",
+            "path": "docs/PRD.md",
+            "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+          },
+          "method": "confirmed"
+        }
+      ]
+    }
+  }
+}

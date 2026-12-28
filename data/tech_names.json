@@ -1,0 +1,25 @@
+{
+  "tech": {
+    "Anthropic SDK": ["anthropic"],
+    "FastAPI": ["fastapi"],
+    "feedparser": ["feedparser"],
+    "Google GenAI SDK": ["google-genai"],
+    "LangGraph": ["langgraph"],
+    "Next.js": ["next"],
+    "NextAuth.js": ["next-auth"],
+    "node-postgres": ["pg"],
+    "OpenAI SDK": ["openai"],
+    "Pydantic": ["pydantic"],
+    "React": ["react", "react-dom"],
+    "React Three Fiber": ["@react-three/fiber", "@react-three/drei"],
+    "Requests": ["requests"],
+    "Socket.IO": ["socket.io", "socket.io-client"],
+    "Three.js": ["three"],
+    "Uvicorn": ["uvicorn"],
+    "Zustand": ["zustand"]
+  },
+  "service": {
+    "Supabase": ["@supabase/supabase-js", "@supabase/ssr"]
+  },
+  "skip": ["cross-env", "python-dotenv"]
+}
