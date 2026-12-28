@@ -4,17 +4,22 @@
 
 이력
 2026-12-28  eple  처음 작성 — 23개 데이터 테스트
+2026-12-28  eple  문서 종류, 생성일, 다른 사람 아이디 확인 추가
 """
 
 import json
+import re
 from pathlib import Path
 
 import networkx as nx
 
 from repo_graph.agent.plan import Plan
+from repo_graph.domain.schema import WEAK
 from repo_graph.graph.query import run_plan
 from repo_graph.graph.search import search
 from repo_graph.graph.store import load_graph
+from repo_graph.viz.render import cards
+from repo_graph.web.server import more_link
 
 DATA = Path(__file__).parents[1] / "data"
 V0, V1 = load_graph(DATA / "triples.json", "v0"), load_graph(DATA / "triples.json", "v1", detail=True)
@@ -24,19 +29,19 @@ REPOS = {n for k, n in V1 if k == "Repo"}
 def test_sizes():
     assert len(REPOS) == 23 and (V0.number_of_nodes(), V0.number_of_edges()) == (77, 146)
     base = load_graph(DATA / "triples.json", "v1")
-    assert (base.number_of_nodes(), base.number_of_edges()) == (124, 262)
-    assert (V1.number_of_nodes(), V1.number_of_edges()) == (124 + 315, 262 + 396)
+    assert (base.number_of_nodes(), base.number_of_edges()) == (144, 425)
+    assert (V1.number_of_nodes(), V1.number_of_edges()) == (144 + 314, 425 + 395)
 
 
 def test_snapshots_match_the_allow_list_and_hold_no_text():
     allow = {r["name"]: r["sha"] for r in json.loads((DATA / "repos.json").read_text("utf-8"))["repos"]}
     snaps = [json.loads(p.read_text("utf-8")) for p in (DATA / "snapshot").glob("*.json")]
     assert {s["repo"]: s["sha"] for s in snaps} == allow
-    assert all(set(s) == {"repo", "url", "sha", "languages", "dependencies", "layout", "paths", "problems"} for s in snaps)
+    assert all(set(s) == {"repo", "url", "sha", "created_at", "languages", "dependencies", "layout", "paths", "problems"} for s in snaps)
 
 
 def test_every_repo_is_connected_without_languages():
-    strong = V1.edge_subgraph([e for e in V1.edges(keys=True) if e[2] not in {"USES_LANGUAGE", "USES_HELPER"}])
+    strong = V1.edge_subgraph([e for e in V1.edges(keys=True) if e[2] not in WEAK])
     biggest = max(nx.weakly_connected_components(strong), key=len)
     assert {n for k, n in biggest if k == "Repo"} == REPOS
 
@@ -61,7 +66,8 @@ def test_run_environments():
 
 def test_words_people_use():
     for word, name in {"드라마 뉴스레터": "drama-newsletter", "수파베이스": "Supabase", "쇼핑몰": "쇼핑·커머스", "블로그": "eple-lab.github.io",
-                       "분류 성능 평가": "LLM 성능 평가", "구글 시트": "Google Sheets", "코랩": "Google Colab"}.items():
+                       "분류 성능 평가": "LLM 성능 평가", "구글 시트": "Google Sheets", "코랩": "Google Colab", "PRD": "기획·PRD", "목업": "목업·시안", "보안": "보안 문서",
+                       "player-sync": "PoC"}.items():
         assert search(V1, word)[0]["name"] == name, word
 
 
@@ -90,3 +96,36 @@ def test_check_questions_have_reachable_answers():
             assert names == set(check["expected_names"]), check["id"]
             got = {(f["h"], f["r"], f["t"]) for f in found.facts + found.rejected}
             assert {tuple(g) for g in check["gold_facts"]} <= got, check["id"]
+
+
+def test_documents_mockups_and_pocs():
+    users = lambda name: {n for _, n in V1.predecessors(("DocKind", name))}
+    assert users("PoC") == {"cue-route", "task-hive"}
+    assert users("목업·시안") == {"book-paper-library", "context-lab", "cue-route", "pack-flow"}
+    assert len(users("보안 문서")) == 11 and len(users("기획·PRD")) == 19
+    snaps = {p.stem: set(json.loads(p.read_text("utf-8"))["paths"]) for p in (DATA / "snapshot").glob("*.json")}
+    seen = [(h[1], f) for h, t, files in V1.edges(data="files") if t[0] == "DocKind" for f in files]
+    assert len(seen) == len(set(seen)) and all(f in snaps[repo] for repo, f in seen)
+
+
+def test_documents_do_not_join_projects_unless_asked():
+    pair = ["json-viewer", "yolo-beat"]
+    plain = run_plan(V1, Plan(goal="connect", repos=pair))
+    asked = run_plan(V1, Plan(goal="connect", repos=pair, relations=["HAS_DOC"]))
+    assert "HAS_DOC" not in {f["r"] for f in plain.facts} and "기획·PRD" in asked.names
+
+
+def test_cards_show_dates_and_own_work():
+    info = cards(V1, more_link)
+    cue = info["Repo:cue-route"]
+    assert "저장소 생성일: 2026-12-23" in cue["lines"] and any(line.startswith("PoC: 파일") for line in cue["lines"])
+    assert "저장소 생성일: 2026-12-08" in info["Repo:json-viewer"]["lines"]
+    assert info["DocKind:PoC"]["href"] == "/#DocKind%3APoC" and info["DocKind:PoC"]["chips"] == ["Repo:cue-route", "Repo:task-hive"]
+    assert info["Tech:React"]["href"] is None
+
+
+def test_personal_records_of_teammates_are_left_out():
+    """팀원 아이디가 붙은 기록은 경로도 남기지 않는다. 아이디 자체는 여기에 적지 않는다."""
+    item = next(r for r in json.loads((DATA / "repos.json").read_text("utf-8"))["repos"] if r["name"] == "pack-flow")
+    paths = json.loads((DATA / "snapshot" / "pack-flow.json").read_text("utf-8"))["paths"]
+    assert not [p for p in paths if re.search(item["hide"], p)] and "docs/records/ai-cases.md" in paths

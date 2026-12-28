@@ -17,6 +17,7 @@
 2026-12-28  eple  Gemini와 OpenAI 가운데 고르기 추가
 2026-12-28  eple  결과 확인 화면 붙이기와 끄는 설정 추가
 2026-12-28  eple  그래프 화면, 경량 에이전트와 팀 프로젝트 표시 추가
+2026-12-28  eple  문서 종류와 저장소 생성일 추가
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ from collections import deque
 from collections.abc import Callable
 from pathlib import Path
 from threading import Lock
+from urllib.parse import quote
 
 from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
@@ -58,12 +60,19 @@ CHECK_HEADERS = {name: value for name, value in HEADERS.items() if name != "Cont
 PER_VISITOR, PER_SERVER, WINDOW = 6, 30, 60.0  # 60초 동안의 새 질문 수
 log = logging.getLogger("repo_graph.web")
 
-# 그래프 화면의 켜고 끄기와 처음 상태. 언어, 보조 도구, 배포는 여러 곳을 한꺼번에 이어 가리기 쉬워 끈다.
+# 그래프 화면의 켜고 끄기와 처음 상태. 언어, 보조 도구, 배포, 문서는 여러 곳을 한꺼번에 이어 가리기 쉬워 끈다.
 # 도메인은 끄면 선 없이 떠 있는 프로젝트가 생겨 켠다
 V1_TOGGLES = {"Tech": True, "Architecture": True, "Domain": True, "Service": True, "Metric": False,
-              "Deployment": False, "Database": True, "Language": False, "Helper": False}
+              "Deployment": False, "Database": True, "Language": False, "Helper": False, "DocKind": False}
 V0_TOGGLES = {"Language": True, "Library": True}
 DETAIL_LIMIT = 200  # 한 프로젝트의 구현 사례와 파일이 다 들어가는 수
+
+
+def more_link(kind: str, name: str) -> str | None:
+    """안내 칸에서 더 볼 곳. 프로젝트는 상세 그래프, 문서 종류는 둘러보기의 파일 목록이다."""
+    if kind == "Repo":
+        return f"/graph/{name}"
+    return f"/#{quote(f'{kind}:{name}')}" if kind == "DocKind" else None
 
 
 def graph_views(data: Path, full, check: bool) -> dict:
@@ -76,7 +85,7 @@ def graph_views(data: Path, full, check: bool) -> dict:
 
     views = {
         "v1": page("바꾼 후 (v1): 무엇을 어떤 구조로 만들었나", v1, toggles=V1_TOGGLES, single=True,
-                   cards=cards(v1, lambda repo: f"/graph/{repo}")),
+                   cards=cards(v1, more_link)),
         "v0": page("바꾸기 전 (v0): 무엇을 쓰나", v0, toggles=V0_TOGGLES, single=True, cards=cards(v0)),
     }
     detail = full.edge_subgraph([e for e in full.edges(keys=True) if e[2] in DETAIL]).copy()
@@ -129,11 +138,12 @@ def create_app(data: Path = DATA, make_llm: Callable[[str, str], LLMClient] = ma
     """서버를 만든다. 그래프 데이터가 틀리면 켜지지 않는다."""
     graph = load_graph(data, "v1", detail=True)
     check_screen = os.environ.get("CHECK_SCREEN", "1") != "0"
-    keep = ("url", "main_language", "uses_agent", "light_agent", "uses_3d", "team", "absent", "summary", "limit", "first_choice", "kind", "aliases")
+    keep = ("url", "sha", "main_language", "uses_agent", "light_agent", "uses_3d", "team", "absent", "summary", "limit", "first_choice", "kind", "aliases", "created")
     payload = {
         "nodes": [{"type": kind, "name": name, **{k: d[k] for k in keep if k in d}}
                   for (kind, name), d in graph.nodes(data=True)],
-        "edges": [{"h": list(h), "r": r, "t": list(t), "path": d["source"]["path"]}
+        "edges": [{"h": list(h), "r": r, "t": list(t), "path": d["source"]["path"],
+                   **({"files": d["files"]} if d["files"] else {})}
                   for h, t, r, d in graph.edges(keys=True, data=True)],
         "check": check_screen,
     }

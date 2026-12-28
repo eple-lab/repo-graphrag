@@ -8,6 +8,7 @@
 2026-12-28  eple  서비스 종류 테스트 추가
 2026-12-28  eple  구현 사례 상세 층 테스트 추가
 2026-12-28  eple  언어와 보조 도구 테스트 추가
+2026-12-28  eple  문서 종류와 생성일 테스트 추가
 """
 
 import copy
@@ -201,3 +202,32 @@ def test_missing_files_fail_without_a_path(tmp_path, capsys):
     assert e.main(["--data", str(tmp_path)]) == 1
     err = capsys.readouterr().err
     assert "repos.json" in err and str(tmp_path) not in err
+
+
+KINDS = json.loads((Path(__file__).parents[1] / "data" / "doc_kinds.json").read_text("utf-8"))
+
+
+@pytest.mark.parametrize("path,kind", [
+    ("docs/poc/03-player-sync.md", "PoC"), ("poc/poc03_player_sync.html", "PoC"), ("docs/poc/README.md", "PoC"),
+    ("docs/mockups/lab-wireframe.html", "목업·시안"), ("docs/ui-mockup-2.html", "목업·시안"),
+    ("docs/decisions/0006-prompt-injection-defense.md", "결정 기록"), ("docs/decisions/0003-llm-providers.md", "결정 기록"),
+    ("docs/01-prd.md", "기획·PRD"), ("docs/SECURITY.md", "보안 문서"), ("docs/17-security-test-plan.md", "보안 문서"),
+    ("docs/08-open-questions.md", "열린 질문"), ("docs/11-api-contract.md", "데이터·API"), ("AGENTS.md", "AI 작업 지침"),
+    ("README.md", None), ("src/security.py", None), ("docs/_template.md", None), ("docs/poc/_template.md", None),
+    ("poc/results/poc01.json", None), ("tests/fixtures/prd.md", None), ("docs/03-routing.md", None)])
+def test_document_kinds(path, kind):
+    assert e.documents([path], KINDS) == ({kind: [path]} if kind else {})
+
+
+def test_document_edges_keep_every_file(inputs):
+    snap = next(s for s in inputs[0] if s["repo"] == "json-viewer")
+    snap["paths"] += ["docs/decisions/0001-a.md", "docs/decisions/README.md"]
+    graph = e.extract(*inputs, KINDS)[0]["v1"]
+    edge = next(t for t in graph["triples"] if t["h"] == "json-viewer" and t["t"] == "결정 기록")
+    assert edge["files"] == ["docs/decisions/README.md", "docs/decisions/0001-a.md"]
+    assert edge["source"]["path"] == "docs/decisions/README.md" and edge["method"] == "code"
+
+
+def test_created_day_is_korean_time():
+    assert e.created_day({"created_at": "2026-12-07T15:22:12Z"}) == "2026-12-08"
+    assert e.created_day({}) is None

@@ -35,6 +35,8 @@ v0은 "어떤 패키지가 설치돼 있나"만 압니다. "무엇을 어떤 구
 | 추가 | 노드의 `aliases`(별칭), 저장소의 `absent`(없음을 확인한 항목) | 별칭 표, 빈 값 |
 | 추가 | `Repo.uses_agent`, `Repo.uses_3d` 속성 | 코드가 근거와 후보를 내고 eple이 확인 |
 | 켜고 끔 | `(Repo)-[USES_LANGUAGE]->(Language)`, `(Repo)-[USES_HELPER]->(Helper)` | 코드. 너무 흔한 연결이라 화면에서 꺼진 채로 시작하고, 두 프로젝트를 이을 때는 직접 물었을 때만 씀 ([D-0012](decisions/0012-language-as-toggle.md)) |
+| 켜고 끔 | `(Repo)-[HAS_DOC]->(DocKind)` 문서 종류, 목업, PoC | 코드. 파일 이름을 `doc_kinds.json`에 대어 가르고, 파일 목록은 관계의 `files`에 남김 ([D-0015](decisions/0015-document-kinds.md)) |
+| 추가 | `Repo.created` 속성 | GitHub에 저장소를 만든 날 (한국 시간) |
 | 추가 | `Repo.main_language` 속성 | 가장 많이 쓴 언어 하나 |
 
 ```mermaid
@@ -141,6 +143,7 @@ README의 낱말 수로는 Agent와 3D 여부를 정하지 않습니다. 예를 
 | `tech_names.json`의 `tech` | 패키지 이름 → 기술 | `react-dom` → React |
 | `tech_names.json`의 `service` | 패키지 이름 → 서비스 | `@supabase/ssr` → Supabase |
 | `tech_names.json`의 `skip` | 그래프에 넣지 않을 패키지 | `python-dotenv` |
+| `doc_kinds.json` | 파일 이름 → 문서 종류. 위에 적은 종류가 먼저 | `docs/05-security.md` → 보안 문서 |
 | `aliases.json` | 사람이 부르는 말 → 노드 | 네온 → Neon |
 | `profiles.json`의 `vocabulary` | 고를 수 있는 아키텍처와 도메인 | 풀스택 웹, 뉴스·콘텐츠 |
 | `profiles.json`의 `service_kinds` | 서비스의 종류 | Neon → 클라우드 DB |

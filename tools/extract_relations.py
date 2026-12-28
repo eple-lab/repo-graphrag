@@ -7,9 +7,10 @@
 4. 값이 빈 항목은 '없음을 확인함'(absent)으로 남긴다. 적지 않은 항목은 '모름'이므로 부정 질문의 답에 쓰면 안 된다.
 5. 노드마다 별칭을 붙인다. 별칭 하나가 두 노드를 가리키면 오류를 낸다.
 6. 구현 사례(implementations.json)를 저장소 → 구현 → 파일·문서로 잇는 상세 층을 만든다. 없는 파일을 적으면 오류를 낸다.
-7. 이름표에 없는 패키지, 적은 값과 후보의 차이는 숨기지 않고 알린다. 네트워크와 LLM을 쓰지 않는다.
+7. 파일 이름을 문서 종류 사전(doc_kinds.json)에 대어, 저장소마다 어떤 문서·목업·PoC가 있는지 잇는다. 파일 하나는 한 종류에만 넣는다.
+8. 이름표에 없는 패키지, 적은 값과 후보의 차이는 숨기지 않고 알린다. 네트워크와 LLM을 쓰지 않는다.
 
-근거: docs/03-graph-schema.md, docs/decisions/0005-code-first-extraction.md, 0007, 0009, 0010, 0012
+근거: docs/03-graph-schema.md, docs/decisions/0005-code-first-extraction.md, 0007, 0009, 0010, 0012, 0015
 
 이력
 2026-12-28  eple  처음 작성 — 관계 추출
@@ -18,13 +19,16 @@
 2026-12-28  eple  구현 사례 상세 층과 근거 파일 확인 추가
 2026-12-28  eple  v1에도 언어와 보조 도구를 넣고, 기술 관계에 원래 패키지 이름을 남김
 2026-12-28  eple  경량 에이전트, 팀 프로젝트, 원문에서 확인한 기술 추가
+2026-12-28  eple  문서 종류(목업, PoC 포함)와 저장소 생성일 추가
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
@@ -149,6 +153,30 @@ def check_path(snap: dict, path: str) -> None:
         raise ExtractError(f"{snap['repo']}: 근거 파일 {path}이(가) 저장소에 없음")
 
 
+def created_day(snap: dict) -> str | None:
+    """GitHub에 저장소를 만든 날. 한국 시간으로 적는다."""
+    stamp = snap.get("created_at")
+    return stamp and datetime.fromisoformat(stamp).astimezone(timezone(timedelta(hours=9))).date().isoformat()
+
+
+def documents(paths: list[str], doc_kinds: dict) -> dict[str, list[str]]:
+    """파일을 이름으로 갈라 {문서 종류: 파일들}을 돌려준다. 앞에 적은 종류가 먼저이고, 대표할 파일을 맨 앞에 둔다."""
+    skip = re.compile(doc_kinds["skip"], re.I)
+    rules = [(k["name"], re.compile(k["pattern"], re.I), re.compile(k.get("files", r"\.md$"), re.I), k.get("readme", False))
+             for k in doc_kinds["kinds"]]
+    is_readme = lambda path: path.rsplit("/", 1)[-1].lower() == "readme.md"
+    found: dict[str, list[str]] = {}
+    for path in paths:
+        for name, pattern, files, readme in rules:
+            if skip.search(path) and not (readme and is_readme(path)):
+                continue
+            if files.search(path) and pattern.search(path):
+                found.setdefault(name, []).append(path)
+                break
+    return {name: sorted(items, key=lambda p: (not is_readme(p), not p.endswith(".md"), p.count("/"), p))
+            for name, items in sorted(found.items())}
+
+
 def implementation_layer(snaps: list[dict], data: dict, aliases: dict, method: str) -> dict:
     """저장소 안으로 들어가는 상세 층. 같은 기능을 만든 저장소들은 Feature에서 만난다."""
     by_repo = {s["repo"]: s for s in snaps}
@@ -188,7 +216,7 @@ def implementation_layer(snaps: list[dict], data: dict, aliases: dict, method: s
 
 
 def extract(snaps: list[dict], tech_names: dict, profiles: dict, aliases: dict,
-            implementations: dict) -> tuple[dict, dict, list[str]]:
+            implementations: dict, doc_kinds: dict | None = None) -> tuple[dict, dict, list[str]]:
     """(그래프, 후보, 알림)을 돌려준다. 같은 입력이면 항상 같은 결과가 나온다."""
     table, skip = alias_table(tech_names)
     confirmed = set(profiles["confirmed_fields"])
@@ -218,7 +246,10 @@ def extract(snaps: list[dict], tech_names: dict, profiles: dict, aliases: dict,
         v1 += [triple(snap, "USES_HELPER", n, "Helper", p, "code") for n, p in sorted(helpers.items())]
         v1 += [triple(snap, "USES_LANGUAGE", lang, "Language", "GitHub 언어 API", "code") for lang in sorted(langs)]
 
-        node = {"name": repo, "url": snap["url"], "sha": snap["sha"],
+        docs = documents(snap["paths"], doc_kinds) if doc_kinds else {}
+        v1 += [triple(snap, "HAS_DOC", n, "DocKind", files[0], "code") | {"files": files} for n, files in docs.items()]
+
+        node = {"name": repo, "url": snap["url"], "sha": snap["sha"], "created": created_day(snap),
                 "main_language": max(sorted(langs), key=langs.get) if langs else None,
                 "uses_agent": None, "light_agent": None, "uses_3d": None, "team": False, "absent": []}
         cands[repo] = cand = candidates(snap, tech_names["service"])
@@ -295,7 +326,7 @@ def main(argv: list[str] | None = None) -> int:
         snaps = [read(args.data / "snapshot" / f"{name}.json") for name in allowlist]
         graph, cands, notes = extract(snaps, read(args.data / "tech_names.json"), read(args.data / "profiles.json"),
                                       read(args.data / "aliases.json"),
-                                      read(args.data / "implementations.json"))
+                                      read(args.data / "implementations.json"), read(args.data / "doc_kinds.json"))
     except ExtractError as err:
         print(f"추출하지 못했습니다: {err}", file=sys.stderr)
         return 1

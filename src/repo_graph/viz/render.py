@@ -13,6 +13,7 @@
 2026-12-28  eple  처음 작성 — pyvis 그리기
 2026-12-28  eple  약한 연결 켜고 끄기, 안내 칸, 상세 화면 링크
 2026-12-28  eple  pyvis 화면을 걷어 내고, 사이트와 HTML이 같은 스크립트와 데이터를 쓰게 함
+2026-12-28  eple  문서 종류, 생성일, 안내 칸의 프로젝트 태그 추가
 """
 
 from __future__ import annotations
@@ -35,11 +36,13 @@ COLORS = {
     "Architecture": "#e07b39", "Domain": "#5b9a68", "Service": "#9467bd", "Metric": "#c44e52",
     "Deployment": "#d4a72c", "Database": "#2a9d8f", "Implementation": "#e07b39",
     "Feature": "#5b9a68", "File": "#b0b7bf", "Document": "#d4a72c", "Helper": "#b0b7bf",
+    "DocKind": "#a1785c",
 }
 LABELS = {
     "Repo": "프로젝트", "Language": "언어", "Library": "라이브러리", "Tech": "기술", "Architecture": "아키텍처",
     "Domain": "도메인", "Service": "외부 서비스", "Metric": "평가지표", "Deployment": "배포", "Database": "DB",
     "Implementation": "구현 사례", "Feature": "기능", "File": "파일", "Document": "이유 문서", "Helper": "보조 도구",
+    "DocKind": "문서·목업·PoC",
 }
 # 관계 이름은 static/ask.js의 RELATION과 같게 둔다. 거기에 없는 라이브러리 관계는 여기서 정한다
 RELATION = {
@@ -47,6 +50,7 @@ RELATION = {
     "MEASURED_BY": "평가지표", "DEPLOYED_ON": "배포", "USES_DATABASE": "DB", "HAS_IMPLEMENTATION": "구현 사례",
     "IMPLEMENTS": "기능", "LOCATED_IN": "파일", "EXPLAINED_BY": "이유 문서", "uses_agent": "에이전트", "uses_3d": "3D",
     "main_language": "주요 언어", "USES_LANGUAGE": "언어", "USES_HELPER": "보조 도구", "DEPENDS_ON": "쓰는 라이브러리",
+    "HAS_DOC": "있는 문서",
 }
 NEW_RELATIONS = {"HAS_ARCHITECTURE", "IN_DOMAIN", "INTEGRATES_WITH", "MEASURED_BY", "DEPLOYED_ON", "USES_DATABASE"}
 
@@ -66,26 +70,36 @@ def agent_word(info: dict) -> str:
     return "아님" if info.get("uses_agent") is False else "확인하지 않음"
 
 
-def cards(graph: nx.MultiDiGraph, href: Callable[[str], str | None] = lambda repo: None) -> dict[str, dict]:
-    """노드를 눌렀을 때 보일 안내. 쓰는 프로젝트는 잘라 내기 전 그래프에서 센다. href는 상세 화면 주소를 만든다."""
+def own_work(graph: nx.MultiDiGraph, repo: tuple[str, str]) -> list[str]:
+    """프로젝트에 있는 목업과 PoC. 파일 이름으로 찾으므로 없을 때는 '없음'이라고 하지 않고 적지 않는다."""
+    files = {tail[1]: names for _, tail, names in graph.out_edges(repo, data="files") if tail[0] == "DocKind"}
+    return [f"{kind}: 파일 {len(files[kind])}개" for kind in ("목업·시안", "PoC") if kind in files]
+
+
+def cards(graph: nx.MultiDiGraph, href: Callable[[str, str], str | None] = lambda kind, name: None) -> dict[str, dict]:
+    """노드를 눌렀을 때 보일 안내. 쓰는 프로젝트는 잘라 내기 전 그래프에서 센다. chips는 태그로 보일 노드,
+    href는 (종류, 이름)으로 만든 더 볼 곳의 주소, go는 그 단추의 글이다."""
     out = {}
     for (kind, name), info in graph.nodes(data=True):
         if kind == "Repo":
-            out[f"{kind}:{name}"] = {"title": name, "href": href(name), "lines": [
+            out[f"{kind}:{name}"] = {"title": name, "href": href(kind, name), "go": "구현 상세 보기 (세부 그래프) →", "chips": [], "lines": [
                 f"주요 언어: {info.get('main_language') or '알 수 없음'}",
                 f"에이전트: {agent_word(info)}",
                 f"3D: {'있음' if info.get('uses_3d') else '없음'}",
+                *([f"저장소 생성일: {info['created']}"] if info.get("created") else []),
+                *own_work(graph, (kind, name)),
                 *(["팀 프로젝트"] if info.get("team") else [])]}
             continue
         used = sorted(graph.in_edges((kind, name), data="packages"))
         repos = sorted({head[1] for head, *_ in used if head[0] == "Repo"})
         if not repos:
             continue
-        lines = [f"쓰는 프로젝트 {len(repos)}곳: {', '.join(repos)}"]
+        lines = [f"{'있는' if kind == 'DocKind' else '쓰는'} 프로젝트 {len(repos)}곳"]
         if kind == "Tech":
             packages = sorted({p for *_, names in used for p in names or []})
             lines.insert(0, f"패키지 이름: {', '.join(packages) or '기록 없음'}")
-        out[f"{kind}:{name}"] = {"title": name, "href": None, "lines": lines}
+        out[f"{kind}:{name}"] = {"title": name, "href": href(kind, name), "go": "파일 목록 보기 →", "lines": lines,
+                                   "chips": [f"Repo:{repo}" for repo in repos]}
     return out
 
 

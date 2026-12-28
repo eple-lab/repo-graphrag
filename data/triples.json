@@ -2447,6 +2447,7 @@
         "name": "3d-viewer",
         "url": "https://github.com/eple-lab/3d-viewer",
         "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727",
+        "created": "2026-11-13",
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": false,
@@ -2460,6 +2461,7 @@
         "name": "book-paper-library",
         "url": "https://github.com/eple-lab/book-paper-library",
         "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0",
+        "created": "2026-12-03",
         "main_language": "TypeScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2473,6 +2475,7 @@
         "name": "context-lab",
         "url": "https://github.com/eple-lab/context-lab",
         "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32",
+        "created": "2026-12-02",
         "main_language": "JavaScript",
         "uses_agent": true,
         "light_agent": false,
@@ -2489,6 +2492,7 @@
         "name": "cs-router-agent",
         "url": "https://github.com/eple-lab/cs-router-agent",
         "sha": "ca3419798b887384ac6cea4252375e6891465c67",
+        "created": "2026-12-22",
         "main_language": "Python",
         "uses_agent": true,
         "light_agent": false,
@@ -2504,6 +2508,7 @@
         "name": "cue-route",
         "url": "https://github.com/eple-lab/cue-route",
         "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4",
+        "created": "2026-12-23",
         "main_language": "Python",
         "uses_agent": true,
         "light_agent": false,
@@ -2517,6 +2522,7 @@
         "name": "dalbit-lake",
         "url": "https://github.com/eple-lab/dalbit-lake",
         "sha": "5ee9d8d6a94b1a4dadf9b3436255500edb524a8a",
+        "created": "2026-10-27",
         "main_language": "JavaScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2532,6 +2538,7 @@
         "name": "discord-newsletter",
         "url": "https://github.com/eple-lab/discord-newsletter",
         "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242",
+        "created": "2026-12-18",
         "main_language": "Python",
         "uses_agent": true,
         "light_agent": false,
@@ -2546,6 +2553,7 @@
         "name": "docu-revive-ocr",
         "url": "https://github.com/eple-lab/docu-revive-ocr",
         "sha": "02fbcd757289a7928d11333fa067b458ee377781",
+        "created": "2026-11-12",
         "main_language": "Jupyter Notebook",
         "uses_agent": false,
         "light_agent": false,
@@ -2560,6 +2568,7 @@
         "name": "drama-newsletter",
         "url": "https://github.com/eple-lab/drama-newsletter",
         "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e",
+        "created": "2026-12-21",
         "main_language": "Python",
         "uses_agent": true,
         "light_agent": false,
@@ -2573,6 +2582,7 @@
         "name": "eple-lab.github.io",
         "url": "https://github.com/eple-lab/eple-lab.github.io",
         "sha": "f7ed512fa499e0ccd9ad7ea463598cf6b1fb93aa",
+        "created": "2026-10-23",
         "main_language": "HTML",
         "uses_agent": false,
         "light_agent": false,
@@ -2588,6 +2598,7 @@
         "name": "flux-pose-controller",
         "url": "https://github.com/eple-lab/flux-pose-controller",
         "sha": "eb22d396709de452b09b5d180c3ace30d09af877",
+        "created": "2026-11-11",
         "main_language": "Jupyter Notebook",
         "uses_agent": false,
         "light_agent": false,
@@ -2602,6 +2613,7 @@
         "name": "healing-forest-trip",
         "url": "https://github.com/eple-lab/healing-forest-trip",
         "sha": "979949338cb53f3ea90f626222532269cd93be3a",
+        "created": "2026-11-03",
         "main_language": "TypeScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2615,6 +2627,7 @@
         "name": "honey-voice-log",
         "url": "https://github.com/eple-lab/honey-voice-log",
         "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d",
+        "created": "2026-11-14",
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": true,
@@ -2628,6 +2641,7 @@
         "name": "json-viewer",
         "url": "https://github.com/eple-lab/json-viewer",
         "sha": "84b20c16a5809031be783dcc358438e9fde85692",
+        "created": "2026-12-08",
         "main_language": "JavaScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2643,6 +2657,7 @@
         "name": "llm-chatbot",
         "url": "https://github.com/eple-lab/llm-chatbot",
         "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7",
+        "created": "2026-11-09",
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": true,
@@ -2658,6 +2673,7 @@
         "name": "mockup-dessert",
         "url": "https://github.com/eple-lab/mockup-dessert",
         "sha": "e6c1cd30537f87cd78634fba1bed944df54e704e",
+        "created": "2026-10-29",
         "main_language": "TypeScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2673,6 +2689,7 @@
         "name": "news-pick",
         "url": "https://github.com/eple-lab/news-pick",
         "sha": "f25475fcb009d78933137d5f5f422b6df9c8a404",
+        "created": "2026-10-23",
         "main_language": null,
         "uses_agent": true,
         "light_agent": false,
@@ -2689,6 +2706,7 @@
         "name": "pack-flow",
         "url": "https://github.com/eple-lab/pack-flow",
         "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf",
+        "created": "2026-11-19",
         "main_language": "TypeScript",
         "uses_agent": false,
         "light_agent": true,
@@ -2700,6 +2718,7 @@
         "name": "pair-programming",
         "url": "https://github.com/eple-lab/pair-programming",
         "sha": "8c5231135696619984d2feb27e2d3f11b7880d3c",
+        "created": "2026-10-27",
         "main_language": "HTML",
         "uses_agent": false,
         "light_agent": false,
@@ -2715,6 +2734,7 @@
         "name": "qrcode-generator",
         "url": "https://github.com/eple-lab/qrcode-generator",
         "sha": "3e0300d42287519a609efbf77ab4f13e1a1e5b5a",
+        "created": "2026-12-12",
         "main_language": "HTML",
         "uses_agent": false,
         "light_agent": false,
@@ -2730,6 +2750,7 @@
         "name": "task-hive",
         "url": "https://github.com/eple-lab/task-hive",
         "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66",
+        "created": "2026-11-17",
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": false,
@@ -2743,6 +2764,7 @@
         "name": "todo",
         "url": "https://github.com/eple-lab/todo",
         "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267",
+        "created": "2026-10-29",
         "main_language": "JavaScript",
         "uses_agent": false,
         "light_agent": false,
@@ -2756,6 +2778,7 @@
         "name": "yolo-beat",
         "url": "https://github.com/eple-lab/yolo-beat",
         "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b",
+        "created": "2026-11-12",
         "main_language": "Python",
         "uses_agent": false,
         "light_agent": false,
@@ -2860,6 +2883,162 @@
         "name": "Render",
         "aliases": [
           "렌더"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "AI 작업 지침",
+        "aliases": [
+          "AGENTS.md",
+          "CLAUDE.md"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "PoC",
+        "aliases": [
+          "사전 실험",
+          "피오씨"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "결정 기록",
+        "aliases": [
+          "ADR",
+          "결정 문서"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "계획·목표",
+        "aliases": [
+          "로드맵",
+          "작업 계획",
+          "체크리스트"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "기능·프로그램 목록",
+        "aliases": [
+          "기능 목록",
+          "프로그램 목록"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "기획·PRD",
+        "aliases": [
+          "PRD",
+          "기획서",
+          "요구사항"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "데이터·API",
+        "aliases": [
+          "API 문서",
+          "데이터 모델"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "라이선스 문서",
+        "aliases": [
+          "라이선스"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "매뉴얼·규칙",
+        "aliases": [
+          "매뉴얼",
+          "코드 가이드"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "모델·LLM",
+        "aliases": []
+      },
+      {
+        "type": "DocKind",
+        "name": "목업·시안",
+        "aliases": [
+          "mockup",
+          "목업",
+          "시안",
+          "와이어프레임"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "보고서·회고",
+        "aliases": [
+          "보고서",
+          "회고"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "보안 문서",
+        "aliases": [
+          "보안"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "실행·배포",
+        "aliases": [
+          "런북",
+          "배포 문서",
+          "실행 방법"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "아키텍처 문서",
+        "aliases": [
+          "구조 문서"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "열린 질문",
+        "aliases": []
+      },
+      {
+        "type": "DocKind",
+        "name": "작업 일지·이어받기",
+        "aliases": [
+          "handoff",
+          "worklog",
+          "이어받기 노트",
+          "작업 일지"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "테스트 문서",
+        "aliases": [
+          "테스트 전략"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "평가 기록",
+        "aliases": [
+          "측정 기록",
+          "평가 문서"
+        ]
+      },
+      {
+        "type": "DocKind",
+        "name": "화면 설계",
+        "aliases": [
+          "화면 문서"
         ]
       },
       {
@@ -3660,6 +3839,71 @@
       {
         "h": "3d-viewer",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "3d-viewer",
+          "path": "docs/PRD.md",
+          "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
+        },
+        "method": "code",
+        "files": [
+          "docs/PRD.md"
+        ]
+      },
+      {
+        "h": "3d-viewer",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "3d-viewer",
+          "path": "docs/PUBLISHING.md",
+          "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
+        },
+        "method": "code",
+        "files": [
+          "docs/PUBLISHING.md",
+          "docs/RUNNING.md"
+        ]
+      },
+      {
+        "h": "3d-viewer",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "3d-viewer",
+          "path": "docs/ARCHITECTURE.md",
+          "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
+        },
+        "method": "code",
+        "files": [
+          "docs/ARCHITECTURE.md"
+        ]
+      },
+      {
+        "h": "3d-viewer",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "평가 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "3d-viewer",
+          "path": "docs/MEASUREMENTS.md",
+          "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
+        },
+        "method": "code",
+        "files": [
+          "docs/MEASUREMENTS.md"
+        ]
+      },
+      {
+        "h": "3d-viewer",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "브라우저 전용 웹",
         "t_type": "Architecture",
@@ -3891,6 +4135,166 @@
       {
         "h": "book-paper-library",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/02-decisions.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-decisions.md"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/05-work-plan.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/05-work-plan.md"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/01-prd.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/01-prd.md"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "목업·시안",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/ui-mockup-2.html",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/ui-mockup-2.html"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보고서·회고",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/07-wrap-up.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/07-wrap-up.md"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/04-security.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/04-security.md"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/09-engine-setup.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/09-engine-setup.md"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/03-architecture.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/03-architecture.md"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/06-acceptance.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/06-acceptance.md"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "평가 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "book-paper-library",
+          "path": "docs/08-judge-comparison.md",
+          "sha": "44e9acf75a1abcffa816865fb9a5f782b2320fe0"
+        },
+        "method": "code",
+        "files": [
+          "docs/08-judge-comparison.md"
+        ]
+      },
+      {
+        "h": "book-paper-library",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "브라우저 전용 웹",
         "t_type": "Architecture",
@@ -3991,6 +4395,134 @@
           "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
         },
         "method": "code"
+      },
+      {
+        "h": "context-lab",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "context-lab",
+          "path": "docs/decisions.md",
+          "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+        },
+        "method": "code",
+        "files": [
+          "docs/decisions.md"
+        ]
+      },
+      {
+        "h": "context-lab",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "context-lab",
+          "path": "docs/prd.md",
+          "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+        },
+        "method": "code",
+        "files": [
+          "docs/prd.md"
+        ]
+      },
+      {
+        "h": "context-lab",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "매뉴얼·규칙",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "context-lab",
+          "path": "docs/02-rules-design.md",
+          "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-rules-design.md"
+        ]
+      },
+      {
+        "h": "context-lab",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "목업·시안",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "context-lab",
+          "path": "docs/mockups/lab-wireframe.html",
+          "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+        },
+        "method": "code",
+        "files": [
+          "docs/mockups/lab-wireframe.html"
+        ]
+      },
+      {
+        "h": "context-lab",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "context-lab",
+          "path": "docs/security-checklist.md",
+          "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+        },
+        "method": "code",
+        "files": [
+          "docs/security-checklist.md"
+        ]
+      },
+      {
+        "h": "context-lab",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "context-lab",
+          "path": "docs/01-setup-troubles.md",
+          "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+        },
+        "method": "code",
+        "files": [
+          "docs/01-setup-troubles.md"
+        ]
+      },
+      {
+        "h": "context-lab",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "context-lab",
+          "path": "docs/handoff-lab.md",
+          "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+        },
+        "method": "code",
+        "files": [
+          "docs/handoff-lab.md"
+        ]
+      },
+      {
+        "h": "context-lab",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "평가 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "context-lab",
+          "path": "docs/04-main-results.md",
+          "sha": "4641cc5fd33afb05e5befc8b70a17ab0275efb32"
+        },
+        "method": "code",
+        "files": [
+          "docs/04-main-results.md"
+        ]
       },
       {
         "h": "context-lab",
@@ -4149,6 +4681,171 @@
           "sha": "ca3419798b887384ac6cea4252375e6891465c67"
         },
         "method": "code"
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/decisions/README.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/decisions/README.md",
+          "docs/decisions/0001-mvp-scope.md",
+          "docs/decisions/0002-data-usage.md",
+          "docs/decisions/0003-router-choice.md",
+          "docs/decisions/0004-judge-not-adopted.md",
+          "docs/decisions/0005-vote-not-adopted.md",
+          "docs/decisions/0006-clarify-question.md",
+          "docs/decisions/0007-recheck-before-clarify.md",
+          "docs/decisions/0008-lookup-tools.md",
+          "docs/decisions/0009-no-promises.md",
+          "docs/decisions/0010-no-answer-mode.md",
+          "docs/decisions/0011-partial-set-is-order.md",
+          "docs/decisions/0012-return-fee-is-return.md",
+          "docs/decisions/0013-first-intent.md",
+          "docs/decisions/0014-intent-split-on.md",
+          "docs/decisions/0015-manual-is-the-standard.md",
+          "docs/decisions/0016-reason-in-guide.md",
+          "docs/decisions/0017-fees-in-code.md"
+        ]
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/02-admin-lookup-plan.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-admin-lookup-plan.md",
+          "docs/10-intent-split-plan.md"
+        ]
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기능·프로그램 목록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/04-features.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/04-features.md",
+          "docs/05-programs.md"
+        ]
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/00-mvp-plan.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/00-mvp-plan.md",
+          "docs/01-clarify-plan.md"
+        ]
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/07-security.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/07-security.md"
+        ]
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/03-architecture.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/03-architecture.md"
+        ]
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "열린 질문",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/09-open-questions.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/09-open-questions.md"
+        ]
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/handoff.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/handoff.md",
+          "docs/worklog.md"
+        ]
+      },
+      {
+        "h": "cs-router-agent",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "평가 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cs-router-agent",
+          "path": "docs/06-evaluation.md",
+          "sha": "ca3419798b887384ac6cea4252375e6891465c67"
+        },
+        "method": "code",
+        "files": [
+          "docs/06-evaluation.md"
+        ]
       },
       {
         "h": "cs-router-agent",
@@ -4396,6 +5093,289 @@
       {
         "h": "cue-route",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "PoC",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/poc/README.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/poc/README.md",
+          "docs/poc/01-claude-cli-router.md",
+          "docs/poc/02-claude-cli-batch.md",
+          "docs/poc/03-player-sync.md",
+          "docs/poc/04-transcript-merge.md",
+          "docs/poc/05-dynamic-graph.md",
+          "docs/poc/06-decisions-router.md",
+          "docs/poc/07-segment-compare.md",
+          "poc/poc01_claude_cli_router.py",
+          "poc/poc02_claude_cli_batch.py",
+          "poc/poc03_player_sync.html",
+          "poc/poc04_transcript_merge.py",
+          "poc/poc05_dynamic_graph.py",
+          "poc/poc06_decisions_router.py",
+          "poc/poc07_segment_compare.py"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/decisions/README.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/decisions/README.md",
+          "docs/decisions/0001-topic-and-user.md",
+          "docs/decisions/0002-categories.md",
+          "docs/decisions/0003-review-as-next-step.md",
+          "docs/decisions/0004-jokes-and-handoff.md",
+          "docs/decisions/0005-config-driven-graph.md",
+          "docs/decisions/0006-transcript-paste.md",
+          "docs/decisions/0007-player-sync.md",
+          "docs/decisions/0008-local-model.md",
+          "docs/decisions/0009-router-candidates.md",
+          "docs/decisions/0010-screen-stack.md",
+          "docs/decisions/0011-synthetic-data.md",
+          "docs/decisions/0012-recheck-before-review.md",
+          "docs/decisions/0013-limited-tools.md",
+          "docs/decisions/0014-demo-scope.md",
+          "docs/decisions/0015-run-logs.md",
+          "docs/decisions/0016-evalset-in-two-rounds.md",
+          "docs/decisions/0017-route-only-mode.md",
+          "docs/decisions/0018-segment-by-ending.md",
+          "docs/decisions/0019-transcript-manual.md",
+          "docs/decisions/0020-parallel-development.md",
+          "docs/decisions/0021-transcript-extractor.md",
+          "docs/decisions/0022-lecture-flow-words.md",
+          "docs/decisions/0023-router-and-goals.md",
+          "docs/decisions/0024-questions-and-emphasis.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/06-plan.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/06-plan.md",
+          "docs/07-goal-checklist.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기능·프로그램 목록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/programs.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/programs.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/00-overview.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/00-overview.md",
+          "docs/01-prd.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "데이터·API",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/11-api.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/11-api.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "매뉴얼·규칙",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/manual/transcript-manual.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/manual/transcript-manual.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "모델·LLM",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/09-models.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/09-models.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "목업·시안",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/mockups/README.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/mockups/README.md",
+          "docs/mockups/lecture-v1.html"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보고서·회고",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "REPORT.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "REPORT.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/05-security.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/05-security.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/02-architecture.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-architecture.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "열린 질문",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/08-open-questions.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/08-open-questions.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/handoff.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/handoff.md",
+          "docs/worklog.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "평가 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "cue-route",
+          "path": "docs/04-evaluation.md",
+          "sha": "e4c1c990c1541b157c786cdbee5b149879f108a4"
+        },
+        "method": "code",
+        "files": [
+          "docs/04-evaluation.md",
+          "docs/12-evaluation-log.md"
+        ]
+      },
+      {
+        "h": "cue-route",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "에이전트 워크플로",
         "t_type": "Architecture",
@@ -4522,6 +5502,22 @@
           "sha": "5ee9d8d6a94b1a4dadf9b3436255500edb524a8a"
         },
         "method": "code"
+      },
+      {
+        "h": "dalbit-lake",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "dalbit-lake",
+          "path": "docs/fireflies-prd.md",
+          "sha": "5ee9d8d6a94b1a4dadf9b3436255500edb524a8a"
+        },
+        "method": "code",
+        "files": [
+          "docs/fireflies-prd.md"
+        ]
       },
       {
         "h": "dalbit-lake",
@@ -4717,6 +5713,180 @@
       {
         "h": "discord-newsletter",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/decisions/README.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/decisions/README.md",
+          "docs/decisions/0001-five-stage-langgraph.md",
+          "docs/decisions/0002-enterprise-layered-structure.md",
+          "docs/decisions/0003-llm-providers.md",
+          "docs/decisions/0004-audience-and-sources.md",
+          "docs/decisions/0005-done-criteria.md",
+          "docs/decisions/0006-prompt-injection-defense.md",
+          "docs/decisions/0007-python-uv.md",
+          "docs/decisions/0008-selection-by-comparison.md",
+          "docs/decisions/0009-verify-by-meaning.md",
+          "docs/decisions/0010-publish-dry-run-default.md",
+          "docs/decisions/0011-card-news.md",
+          "docs/decisions/0012-card-edit-node.md",
+          "docs/decisions/0013-schedule-time.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기능·프로그램 목록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/programs.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/programs.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/00-overview.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/00-overview.md",
+          "docs/01-prd.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "모델·LLM",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/03-llm-providers.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/03-llm-providers.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/04-security.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/04-security.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/07-runbook.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/07-runbook.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/02-enterprise-architecture.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-enterprise-architecture.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "열린 질문",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/06-open-questions.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/06-open-questions.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/worklog.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/worklog.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "discord-newsletter",
+          "path": "docs/05-test-strategy.md",
+          "sha": "07fa6cd3616413a1d7d1880e1fcebf1961cd5242"
+        },
+        "method": "code",
+        "files": [
+          "docs/05-test-strategy.md"
+        ]
+      },
+      {
+        "h": "discord-newsletter",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "에이전트 워크플로",
         "t_type": "Architecture",
@@ -4830,6 +6000,111 @@
           "sha": "02fbcd757289a7928d11333fa067b458ee377781"
         },
         "method": "code"
+      },
+      {
+        "h": "docu-revive-ocr",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "docu-revive-ocr",
+          "path": "docs/decisions/README.md",
+          "sha": "02fbcd757289a7928d11333fa067b458ee377781"
+        },
+        "method": "code",
+        "files": [
+          "docs/decisions/README.md",
+          "docs/decisions/0001-ocr-engine.md",
+          "docs/decisions/0002-browser-ocr.md",
+          "docs/decisions/0003-colab-pipeline-for-assignment.md",
+          "docs/decisions/0004-rule-based-table-restore.md",
+          "docs/decisions/0005-review-csv-format.md",
+          "docs/decisions/0006-strict-number-matching.md",
+          "docs/decisions/0007-cpu-runtime.md",
+          "docs/decisions/0008-commit-and-permissions.md"
+        ]
+      },
+      {
+        "h": "docu-revive-ocr",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "docu-revive-ocr",
+          "path": "docs/TODO.md",
+          "sha": "02fbcd757289a7928d11333fa067b458ee377781"
+        },
+        "method": "code",
+        "files": [
+          "docs/TODO.md",
+          "docs/ocr-checklist.md"
+        ]
+      },
+      {
+        "h": "docu-revive-ocr",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "docu-revive-ocr",
+          "path": "PRD.md",
+          "sha": "02fbcd757289a7928d11333fa067b458ee377781"
+        },
+        "method": "code",
+        "files": [
+          "PRD.md"
+        ]
+      },
+      {
+        "h": "docu-revive-ocr",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "docu-revive-ocr",
+          "path": "docs/usage.md",
+          "sha": "02fbcd757289a7928d11333fa067b458ee377781"
+        },
+        "method": "code",
+        "files": [
+          "docs/usage.md"
+        ]
+      },
+      {
+        "h": "docu-revive-ocr",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "docu-revive-ocr",
+          "path": "docs/architecture.md",
+          "sha": "02fbcd757289a7928d11333fa067b458ee377781"
+        },
+        "method": "code",
+        "files": [
+          "docs/architecture.md"
+        ]
+      },
+      {
+        "h": "docu-revive-ocr",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "docu-revive-ocr",
+          "path": "docs/worklog.md",
+          "sha": "02fbcd757289a7928d11333fa067b458ee377781"
+        },
+        "method": "code",
+        "files": [
+          "docs/worklog.md"
+        ]
       },
       {
         "h": "docu-revive-ocr",
@@ -5065,6 +6340,233 @@
       {
         "h": "drama-newsletter",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/decisions/README.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/decisions/README.md",
+          "docs/decisions/0001-five-stage-langgraph.md",
+          "docs/decisions/0002-enterprise-layered-structure.md",
+          "docs/decisions/0003-llm-providers.md",
+          "docs/decisions/0004-audience-and-sources.md",
+          "docs/decisions/0005-done-criteria.md",
+          "docs/decisions/0006-prompt-injection-defense.md",
+          "docs/decisions/0007-python-uv.md",
+          "docs/decisions/0008-selection-by-comparison.md",
+          "docs/decisions/0009-verify-by-meaning.md",
+          "docs/decisions/0010-publish-dry-run-default.md",
+          "docs/decisions/0011-card-news.md",
+          "docs/decisions/0012-card-edit-node.md",
+          "docs/decisions/0013-schedule-time.md",
+          "docs/decisions/0014-drama-audience-and-sources.md",
+          "docs/decisions/0015-selection-by-score-and-label.md",
+          "docs/decisions/0016-verify-facts-and-rewrite.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기능·프로그램 목록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/programs.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/programs.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/00-overview.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/00-overview.md",
+          "docs/01-prd.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "모델·LLM",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/03-llm-providers.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/03-llm-providers.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보고서·회고",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "REPORT.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "REPORT.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/04-security.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/04-security.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/07-runbook.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/07-runbook.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/02-enterprise-architecture.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-enterprise-architecture.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "열린 질문",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/06-open-questions.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/06-open-questions.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/handoff.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/handoff.md",
+          "docs/worklog.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/05-test-strategy.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/05-test-strategy.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "평가 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "eval/results/verify-20261221-1844.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "eval/results/verify-20261221-1844.md",
+          "eval/results/verify-20261221-1911.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "화면 설계",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "drama-newsletter",
+          "path": "docs/08-design-notes.md",
+          "sha": "0e6c36bda0a7bac65281fccdc372d7dc8d47799e"
+        },
+        "method": "code",
+        "files": [
+          "docs/08-design-notes.md"
+        ]
+      },
+      {
+        "h": "drama-newsletter",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "에이전트 워크플로",
         "t_type": "Architecture",
@@ -5243,6 +6745,131 @@
           "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
         },
         "method": "code"
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "docs/decisions/README.md",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "code",
+        "files": [
+          "docs/decisions/README.md",
+          "docs/decisions/0001-참조이미지-2장-방식-A안.md",
+          "docs/decisions/0002-GGUF-Q4-텍스트인코더.md",
+          "docs/decisions/0003-출력-0.4MP-참조-0.25MP.md",
+          "docs/decisions/0004-cfg-1.0-4스텝-seed42.md",
+          "docs/decisions/0005-샘플-짝과-성별-교차.md",
+          "docs/decisions/0006-사진-업로드-방식-REPO_URL-빈칸.md",
+          "docs/decisions/0007-colab-mcp-local-등록과-타임아웃.md",
+          "docs/decisions/0008-스크래치패드에서-실행.md",
+          "docs/decisions/0009-output_01-그대로-제출.md",
+          "docs/decisions/0010-저장소-이름-변경-rename.md",
+          "docs/decisions/0011-한글-제목-영어로.md",
+          "docs/decisions/0012-커밋-작성자와-공개-전-확인.md"
+        ]
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "docs/prd.md",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "code",
+        "files": [
+          "docs/prd.md"
+        ]
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "모델·LLM",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "prompts.md",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "code",
+        "files": [
+          "prompts.md"
+        ]
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "docs/mcp-setup.md",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "code",
+        "files": [
+          "docs/mcp-setup.md"
+        ]
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "docs/architecture.md",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "code",
+        "files": [
+          "docs/architecture.md"
+        ]
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "docs/worklog.md",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "code",
+        "files": [
+          "docs/worklog.md",
+          "docs/bugfix/2026-11-11-korean-plot-titles.md"
+        ]
+      },
+      {
+        "h": "flux-pose-controller",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "flux-pose-controller",
+          "path": "docs/test/202611112103/cell-log.md",
+          "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
+        },
+        "method": "code",
+        "files": [
+          "docs/test/202611112103/cell-log.md"
+        ]
       },
       {
         "h": "flux-pose-controller",
@@ -5560,6 +7187,208 @@
           "sha": "979949338cb53f3ea90f626222532269cd93be3a"
         },
         "method": "code"
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "AI 작업 지침",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "AGENTS.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "AGENTS.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/21-directions.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "docs/21-directions.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "PRD.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "PRD.md",
+          "docs/01-overview.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "매뉴얼·규칙",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/15-contributing.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "docs/15-contributing.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보고서·회고",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "retrospective.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "retrospective.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/08-security.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "docs/08-security.md",
+          "docs/09-privacy.md",
+          "docs/17-security-test-plan.md",
+          "docs/19-security-report.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/10-operations.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "docs/10-operations.md",
+          "docs/12-deployment.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/04-architecture.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "docs/04-architecture.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/14-troubleshooting.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "docs/14-troubleshooting.md",
+          "docs/20-bugfix-log.md",
+          "docs/conversation-summary.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/13-testing.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "docs/13-testing.md",
+          "docs/16-test-plan.md",
+          "docs/18-test-report.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "평가 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/11-performance.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "docs/11-performance.md"
+        ]
+      },
+      {
+        "h": "healing-forest-trip",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "화면 설계",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "healing-forest-trip",
+          "path": "docs/02-experience.md",
+          "sha": "979949338cb53f3ea90f626222532269cd93be3a"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-experience.md",
+          "docs/03-controls.md"
+        ]
       },
       {
         "h": "healing-forest-trip",
@@ -5900,6 +7729,102 @@
       {
         "h": "honey-voice-log",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "honey-voice-log",
+          "path": "docs/PRD.md",
+          "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+        },
+        "method": "code",
+        "files": [
+          "docs/PRD.md"
+        ]
+      },
+      {
+        "h": "honey-voice-log",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "라이선스 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "honey-voice-log",
+          "path": "docs/LICENSES.md",
+          "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+        },
+        "method": "code",
+        "files": [
+          "docs/LICENSES.md"
+        ]
+      },
+      {
+        "h": "honey-voice-log",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "모델·LLM",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "honey-voice-log",
+          "path": "docs/MODELS.md",
+          "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+        },
+        "method": "code",
+        "files": [
+          "docs/MODELS.md"
+        ]
+      },
+      {
+        "h": "honey-voice-log",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "honey-voice-log",
+          "path": "docs/SECURITY.md",
+          "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+        },
+        "method": "code",
+        "files": [
+          "docs/SECURITY.md"
+        ]
+      },
+      {
+        "h": "honey-voice-log",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "honey-voice-log",
+          "path": "docs/DEPLOY-RENDER.md",
+          "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+        },
+        "method": "code",
+        "files": [
+          "docs/DEPLOY-RENDER.md"
+        ]
+      },
+      {
+        "h": "honey-voice-log",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "honey-voice-log",
+          "path": "docs/ARCHITECTURE.md",
+          "sha": "6e1990d5524d6821f5c3a8adc041b3f9fbef082d"
+        },
+        "method": "code",
+        "files": [
+          "docs/ARCHITECTURE.md"
+        ]
+      },
+      {
+        "h": "honey-voice-log",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "풀스택 웹",
         "t_type": "Architecture",
@@ -6030,6 +7955,38 @@
       {
         "h": "json-viewer",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "json-viewer",
+          "path": "docs/PLAN.md",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "code",
+        "files": [
+          "docs/PLAN.md"
+        ]
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "json-viewer",
+          "path": "docs/PRD.md",
+          "sha": "84b20c16a5809031be783dcc358438e9fde85692"
+        },
+        "method": "code",
+        "files": [
+          "docs/PRD.md"
+        ]
+      },
+      {
+        "h": "json-viewer",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "브라우저 전용 웹",
         "t_type": "Architecture",
@@ -6104,6 +8061,118 @@
           "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
         },
         "method": "code"
+      },
+      {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": "docs/ROADMAP.md",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "code",
+        "files": [
+          "docs/ROADMAP.md"
+        ]
+      },
+      {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": "docs/PRD.md",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "code",
+        "files": [
+          "docs/PRD.md"
+        ]
+      },
+      {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "데이터·API",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": "docs/API.md",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "code",
+        "files": [
+          "docs/API.md"
+        ]
+      },
+      {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": "docs/DEPLOYMENT.md",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "code",
+        "files": [
+          "docs/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": "docs/ARCHITECTURE.md",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "code",
+        "files": [
+          "docs/ARCHITECTURE.md"
+        ]
+      },
+      {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": "docs/CHANGELOG.md",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "code",
+        "files": [
+          "docs/CHANGELOG.md"
+        ]
+      },
+      {
+        "h": "llm-chatbot",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "llm-chatbot",
+          "path": "docs/TESTING.md",
+          "sha": "ba7ba34f7559bea67d567a83ba601be99dd1eac7"
+        },
+        "method": "code",
+        "files": [
+          "docs/TESTING.md"
+        ]
       },
       {
         "h": "llm-chatbot",
@@ -6258,6 +8327,55 @@
       {
         "h": "mockup-dessert",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "AI 작업 지침",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "mockup-dessert",
+          "path": "AGENTS.md",
+          "sha": "e6c1cd30537f87cd78634fba1bed944df54e704e"
+        },
+        "method": "code",
+        "files": [
+          "AGENTS.md"
+        ]
+      },
+      {
+        "h": "mockup-dessert",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "mockup-dessert",
+          "path": "docs/목업-데이터-판단.md",
+          "sha": "e6c1cd30537f87cd78634fba1bed944df54e704e"
+        },
+        "method": "code",
+        "files": [
+          "docs/목업-데이터-판단.md",
+          "docs/선택-근거.md"
+        ]
+      },
+      {
+        "h": "mockup-dessert",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "mockup-dessert",
+          "path": "docs/PRD.md",
+          "sha": "e6c1cd30537f87cd78634fba1bed944df54e704e"
+        },
+        "method": "code",
+        "files": [
+          "docs/PRD.md"
+        ]
+      },
+      {
+        "h": "mockup-dessert",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "풀스택 웹",
         "t_type": "Architecture",
@@ -6293,6 +8411,23 @@
           "sha": "e6c1cd30537f87cd78634fba1bed944df54e704e"
         },
         "method": "confirmed"
+      },
+      {
+        "h": "news-pick",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "AI 작업 지침",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "news-pick",
+          "path": "CLAUDE.md",
+          "sha": "f25475fcb009d78933137d5f5f422b6df9c8a404"
+        },
+        "method": "code",
+        "files": [
+          "CLAUDE.md",
+          ".claude/skills/news-package/SKILL.md"
+        ]
       },
       {
         "h": "news-pick",
@@ -6433,6 +8568,352 @@
           "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
         },
         "method": "code"
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "AI 작업 지침",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "AGENTS.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "AGENTS.md",
+          "CLAUDE.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/02-decisions.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-decisions.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "DevelopDoc/FINAL_CHECKLIST.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "DevelopDoc/FINAL_CHECKLIST.md",
+          "DevelopDoc/WORK_UNITS.md",
+          "docs/06-work-plan.md",
+          "docs/pack-flow-plan.md",
+          "docs/work-units/WU-00-skeleton.md",
+          "docs/work-units/WU-11-dashboard.md",
+          "docs/work-units/WU-12-trades.md",
+          "docs/work-units/WU-13-bulk.md",
+          "docs/work-units/WU-14-history-cancel.md",
+          "docs/work-units/WU-15-demo-polish.md",
+          "docs/work-units/WU-16-items.md",
+          "docs/work-units/WU-21-inventory-core.md",
+          "docs/work-units/WU-22-seed-e2e.md",
+          "docs/work-units/WU-23-inventory-cancel-bulk.md",
+          "docs/work-units/WU-24-regression.md",
+          "docs/work-units/WU-31-llm.md",
+          "docs/work-units/WU-32-reorder.md",
+          "docs/work-units/WU-33-draft-po.md",
+          "docs/work-units/WU-34-chat.md",
+          "docs/work-units/WU-35-ai-ops.md",
+          "docs/work-units/WU-41-api-core.md",
+          "docs/work-units/WU-42-auth-tests-deploy.md",
+          "docs/work-units/WU-43-bulk-seed-api.md",
+          "docs/work-units/WU-44-final.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기능·프로그램 목록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/09-features.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/09-features.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "DevelopDoc/PRD.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "DevelopDoc/PRD.md",
+          "docs/00-overview.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "데이터·API",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/03-data-model.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/03-data-model.md",
+          "docs/04-api-contract.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "라이선스 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/LICENSES.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/LICENSES.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "매뉴얼·규칙",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/12-coding-guide.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/12-coding-guide.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "모델·LLM",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/records/llm-usage.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/records/llm-usage.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "목업·시안",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/wireframes.html",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/wireframes.html"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보고서·회고",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/records/presentation-20261126.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/records/presentation-20261126.md",
+          "docs/records/retrospective-eple.md",
+          "docs/records/templates/retrospective.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/05-security.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/05-security.md",
+          "docs/records/security-check-1125.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/records/eple-supabase-setup.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/records/eple-supabase-setup.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "DevelopDoc/TECH_SPEC.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "DevelopDoc/TECH_SPEC.md",
+          "docs/01-enterprise-architecture.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "열린 질문",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/08-open-questions.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/08-open-questions.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/11-issues.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/11-issues.md",
+          "docs/13-fixes.md",
+          "docs/eple-HANDOFF.md",
+          "docs/daily/day-01.md",
+          "docs/daily/day-02.md",
+          "docs/daily/day-03.md",
+          "docs/daily/day-04.md",
+          "docs/daily/day-05.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/07-test-strategy.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/07-test-strategy.md",
+          "docs/records/regression-20261124-1415.md",
+          "docs/records/regression-20261124-1600.md",
+          "docs/records/regression-20261125-1056.md",
+          "docs/records/test-report.md",
+          "docs/work-units/WU-45-regression-runner.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "평가 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/records/performance.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/records/performance.md"
+        ]
+      },
+      {
+        "h": "pack-flow",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "화면 설계",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "pack-flow",
+          "path": "docs/10-screens.md",
+          "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+        },
+        "method": "code",
+        "files": [
+          "docs/10-screens.md"
+        ]
       },
       {
         "h": "pack-flow",
@@ -6823,6 +9304,231 @@
       {
         "h": "task-hive",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "PoC",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/poc/README.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/poc/README.md",
+          "docs/poc/poc-01-llm-summary.md",
+          "docs/poc/poc-02-tts-korean-voices.md",
+          "docs/poc/poc-03-colab-gpu-memory.md",
+          "docs/poc/poc-04-calendar-scope.md",
+          "docs/poc/poc-05-docs-image.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/02-decisions.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-decisions.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/06-roadmap.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/06-roadmap.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/00-problem-definition.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/00-problem-definition.md",
+          "docs/01-requirements.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "데이터·API",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/11-api-contract.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/11-api-contract.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/05-security.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/05-security.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/13-deploy-render.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/13-deploy-render.md",
+          "docs/14-run-guide.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/03-architecture.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/03-architecture.md",
+          "docs/10-frontend-architecture.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "열린 질문",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/07-open-questions.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/07-open-questions.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/12-fixes.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/12-fixes.md",
+          "docs/HANDOFF.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/09-verification.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/09-verification.md",
+          "docs/checks/colab-usage.md",
+          "docs/checks/docs-image-insert.md",
+          "docs/checks/google-oauth-7day-expiry.md",
+          "docs/test-records/20261118-deploy/hive-export.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "평가 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/08-performance-review.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/08-performance-review.md",
+          "eval/results/20261117-173927_llama32-ollama.md",
+          "eval/results/20261118-011158_qwen4b-colab.md",
+          "eval/results/20261118-011158_qwen4b-colab_log.md",
+          "eval/results/20261118-171033_app-render-colab.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "화면 설계",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "task-hive",
+          "path": "docs/04-screens.md",
+          "sha": "31b975a8bde061e13b1d2022f1910357b81c0f66"
+        },
+        "method": "code",
+        "files": [
+          "docs/04-screens.md"
+        ]
+      },
+      {
+        "h": "task-hive",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "풀스택 웹",
         "t_type": "Architecture",
@@ -7021,6 +9727,187 @@
       {
         "h": "todo",
         "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/decisions.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/decisions.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/roadmap.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/roadmap.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/PRD.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/PRD.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "데이터·API",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/api.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/api.md",
+          "docs/database.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "매뉴얼·규칙",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/business-rules.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/business-rules.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보고서·회고",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/retrospective.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/retrospective.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "보안 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/security.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/security.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "실행·배포",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/deployment.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/deployment.md",
+          "docs/operations.md",
+          "docs/supabase-setup.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/architecture.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/architecture.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/bugfix.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/bugfix.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "todo",
+          "path": "docs/test-report-2026-10-31.md",
+          "sha": "9e9949e803b2509391e4e9ca9093f0c5d5c0f267"
+        },
+        "method": "code",
+        "files": [
+          "docs/test-report-2026-10-31.md",
+          "docs/testing.md",
+          "docs/verification.md"
+        ]
+      },
+      {
+        "h": "todo",
+        "h_type": "Repo",
         "r": "HAS_ARCHITECTURE",
         "t": "풀스택 웹",
         "t_type": "Architecture",
@@ -7169,6 +10056,103 @@
           "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
         },
         "method": "code"
+      },
+      {
+        "h": "yolo-beat",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "결정 기록",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "yolo-beat",
+          "path": "docs/07-decisions.md",
+          "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
+        },
+        "method": "code",
+        "files": [
+          "docs/07-decisions.md"
+        ]
+      },
+      {
+        "h": "yolo-beat",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "계획·목표",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "yolo-beat",
+          "path": "docs/04-getting-started-checklist.md",
+          "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
+        },
+        "method": "code",
+        "files": [
+          "docs/04-getting-started-checklist.md"
+        ]
+      },
+      {
+        "h": "yolo-beat",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "기획·PRD",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "yolo-beat",
+          "path": "docs/01-prd.md",
+          "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
+        },
+        "method": "code",
+        "files": [
+          "docs/01-prd.md"
+        ]
+      },
+      {
+        "h": "yolo-beat",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "아키텍처 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "yolo-beat",
+          "path": "docs/02-architecture.md",
+          "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
+        },
+        "method": "code",
+        "files": [
+          "docs/02-architecture.md",
+          "docs/03-folder-structure.md"
+        ]
+      },
+      {
+        "h": "yolo-beat",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "작업 일지·이어받기",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "yolo-beat",
+          "path": "docs/05-dev-log.md",
+          "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
+        },
+        "method": "code",
+        "files": [
+          "docs/05-dev-log.md"
+        ]
+      },
+      {
+        "h": "yolo-beat",
+        "h_type": "Repo",
+        "r": "HAS_DOC",
+        "t": "테스트 문서",
+        "t_type": "DocKind",
+        "source": {
+          "repo": "yolo-beat",
+          "path": "docs/06-test-log.md",
+          "sha": "1cdd3fb21234741646f5c3d6f48b8ccc970a564b"
+        },
+        "method": "code",
+        "files": [
+          "docs/06-test-log.md"
+        ]
       },
       {
         "h": "yolo-beat",
@@ -7564,12 +10548,6 @@
           "name": "pack-flow/docs/records/ai-limits.md",
           "aliases": [],
           "url": "https://github.com/eple-lab/pack-flow/blob/441303a730b7c890f47bb3c06c0baca4612aeaaf/docs/records/ai-limits.md"
-        },
-        {
-          "type": "Document",
-          "name": "pack-flow/docs/records/skygaul-llm-poc.md",
-          "aliases": [],
-          "url": "https://github.com/eple-lab/pack-flow/blob/441303a730b7c890f47bb3c06c0baca4612aeaaf/docs/records/skygaul-llm-poc.md"
         },
         {
           "type": "Document",
@@ -13298,19 +16276,6 @@
           "source": {
             "repo": "pack-flow",
             "path": "docs/02-decisions.md",
-            "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
-          },
-          "method": "confirmed"
-        },
-        {
-          "h": "pack-flow · LLM 제공자 바꾸기",
-          "h_type": "Implementation",
-          "r": "EXPLAINED_BY",
-          "t": "pack-flow/docs/records/skygaul-llm-poc.md",
-          "t_type": "Document",
-          "source": {
-            "repo": "pack-flow",
-            "path": "docs/records/skygaul-llm-poc.md",
             "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
           },
           "method": "confirmed"

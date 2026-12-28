@@ -4,6 +4,7 @@
 2026-12-28  eple  처음 작성 — 저장소 수집 테스트
 2026-12-28  eple  배포 단서 테스트 추가
 2026-12-28  eple  경로 목록 테스트 추가
+2026-12-28  eple  생성일과 저장하지 않을 경로 테스트 추가
 """
 
 import json
@@ -18,7 +19,8 @@ SHA = "a" * 40
 def fake(meta=None, files=None, truncated=False):
     """GitHub 응답을 흉내 낸다. 부른 주소를 calls에 남긴다."""
     files = files or {}
-    info = {"private": False, "visibility": "public", "fork": False, "full_name": "me/demo", "default_branch": "main"}
+    info = {"private": False, "visibility": "public", "fork": False, "full_name": "me/demo", "default_branch": "main",
+            "created_at": "2026-11-01T16:00:00Z"}
     info |= meta or {}
     calls = []
 
@@ -84,6 +86,12 @@ def test_paths_skip_binary_files():
     assert got["paths"] == ["a.py"]
 
 
+def test_created_date_and_hidden_paths():
+    files = {"docs/review-someone.md": "", "docs/review.md": ""}
+    got = c.collect_one("me", "demo", SHA, fake(files=files), r"^docs/review-[^/]+\.md$")
+    assert got["paths"] == ["docs/review.md"] and got["created_at"] == "2026-11-01T16:00:00Z"
+
+
 def test_strange_package_names_are_dropped():
     assert c.package_name("<script>alert(1)</script>") is None
     assert c.package_name("") is None
@@ -95,6 +103,8 @@ def test_strange_package_names_are_dropped():
     {"owner": "me", "repos": [{"name": "../secret"}]},
     {"owner": "me", "repos": [{"name": "a"}, {"name": "a"}]},
     {"owner": "me", "repos": [{"name": "a", "sha": "main"}]},
+    {"owner": "me", "repos": [{"name": "a", "hide": "("}]},
+    {"owner": "me", "repos": [{"name": "a", "hide": ["x"]}]},
 ])
 def test_bad_allowlist(tmp_path, data):
     path = tmp_path / "repos.json"

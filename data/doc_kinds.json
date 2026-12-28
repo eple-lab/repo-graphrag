@@ -1,0 +1,25 @@
+{
+  "skip": "(^|/)(node_modules|fixtures|archetypes|practice|outputs?|content|data|ISSUE_TEMPLATE)/|(^|/)(_template|baseline_template|PULL_REQUEST_TEMPLATE)\\.md$|(^|/)README\\.md$",
+  "kinds": [
+    {"name": "PoC", "pattern": "(^|/)poc(/|[-_]?\\d)|[-_]poc\\.md$", "files": "\\.(md|html|py|ipynb|js|ts)$", "readme": true},
+    {"name": "목업·시안", "pattern": "mock-?ups?[-/.\\d]|wireframe|prototype|시안", "files": "\\.(md|html)$", "readme": true},
+    {"name": "AI 작업 지침", "pattern": "(^|/)(CLAUDE|AGENTS|SKILL)\\.md$"},
+    {"name": "결정 기록", "pattern": "(^|/)(decisions?|adr)/|decisions?\\.md$|선택-근거|판단\\.md$", "readme": true},
+    {"name": "열린 질문", "pattern": "open-questions?"},
+    {"name": "보안 문서", "pattern": "secur|privacy"},
+    {"name": "기획·PRD", "pattern": "(^|[^a-z])prd([^a-z]|$)|requirement|problem-definition|overview|mvp-plan|clarify-plan"},
+    {"name": "아키텍처 문서", "pattern": "architect|tech_spec|folder-structure"},
+    {"name": "테스트 문서", "pattern": "(^|/)docs/(test|test-records|checks)/|test-(strategy|plan|report|log)|testing|(^|[-_/])tests?\\.md$|verification|acceptance|regression-"},
+    {"name": "계획·목표", "pattern": "(^|[-_/])(plan|roadmap|goals?|checklist|todo|directions)([-_.]|$)|work[-_]units"},
+    {"name": "평가 기록", "pattern": "evaluat|measurement|main-results|performance|judge-comparison|(^|/)eval/results/"},
+    {"name": "데이터·API", "pattern": "data-model|schema|(^|[-_/])(api|erd|database)([-_.]|$)"},
+    {"name": "화면 설계", "pattern": "screen|design-notes|experience|(^|[-_/])(ui|controls)([-_.]|$)"},
+    {"name": "실행·배포", "pattern": "deploy|runbook|running|run-guide|operations|publishing|setup|hosting|(^|/)usage\\.md$"},
+    {"name": "모델·LLM", "pattern": "(^|[-_/])(models?|llm|prompts?|tts)([-_.]|$)|llm-providers"},
+    {"name": "작업 일지·이어받기", "pattern": "worklog|dev-log|changelog|handoff|(^|/)daily/|cell-log|conversation|bugfix|(^|[-_/])(fixes|issues)|troubles"},
+    {"name": "보고서·회고", "pattern": "(^|/)REPORT\\.md$|wrap-up|retrospect|code-review|presentation"},
+    {"name": "기능·프로그램 목록", "pattern": "features|programs"},
+    {"name": "매뉴얼·규칙", "pattern": "manual|coding-guide|contributing|(^|[-_/])rules"},
+    {"name": "라이선스 문서", "pattern": "licen[sc]e"}
+  ]
+}

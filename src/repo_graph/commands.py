@@ -12,6 +12,7 @@
 2026-12-28  eple  처음 작성 — 그래프 만들기와 시각화 명령
 2026-12-28  eple  약한 연결 덧붙이기, 안내 칸, 프로젝트별 상세 화면
 2026-12-28  eple  저장소 23개: 라이브러리 공유, 잘렸다는 안내, 상세는 하나만
+2026-12-28  eple  문서 종류도 덧붙임
 """
 
 from __future__ import annotations
@@ -75,12 +76,12 @@ def strong_only(graph: nx.MultiDiGraph) -> nx.MultiDiGraph:
 
 
 def base_view(graph: nx.MultiDiGraph) -> nx.MultiDiGraph:
-    """약한 연결 없이 주변을 자른 뒤, 거기 보이는 프로젝트의 언어와 보조 도구를 덧붙인다."""
+    """약한 연결 없이 주변을 자른 뒤, 거기 보이는 프로젝트의 언어, 보조 도구, 문서 종류를 덧붙인다."""
     near = neighborhood(strong_only(graph), START, RADIUS, LIMIT)
     weak = [e for e in graph.edges(keys=True) if e[2] in WEAK and e[0] in near]
     view = graph.subgraph([*near, *(tail for _, tail, _ in weak)]).copy()
     if view.number_of_nodes() > LIMIT:
-        print(f"알림: 언어와 보조 도구를 켜면 노드가 {view.number_of_nodes()}개로 {LIMIT}개를 넘습니다.", file=sys.stderr)
+        print(f"알림: 꺼 둔 항목을 모두 켜면 노드가 {view.number_of_nodes()}개로 {LIMIT}개를 넘습니다.", file=sys.stderr)
     return view
 
 
@@ -103,7 +104,7 @@ def visualize(data: Path = Path("data/triples.json"), out: Path = Path("output")
     repo = START[1]
     _save(out / "graph_v0.html", render_html(neighborhood(v0, START, RADIUS, LIMIT), "바꾸기 전 (v0): 무엇을 쓰나",
                                              cards=cards(v0), note=cut_note(v0), lib=LIB))
-    info = cards(v1, lambda name: detail_name(name) if name == repo else None)
+    info = cards(v1, lambda kind, name: detail_name(name) if (kind, name) == START else None)
     _save(out / "graph_v1.html", render_html(base_view(v1), "바꾼 후 (v1): 무엇을 어떤 구조로 만들었나", toggle=True,
                                              cards=info, note=cut_note(strong_only(v1)), lib=LIB))
     detail = full.edge_subgraph([e for e in full.edges(keys=True) if e[2] in DETAIL]).copy()

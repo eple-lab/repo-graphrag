@@ -1,6 +1,6 @@
 # 저장소 관계 추출 도구
 
-공개 GitHub 저장소에서 언어, 라이브러리, 아키텍처·배포·DB 후보를 뽑고 사람이 정한 값과 합쳐 그래프용 JSON으로 만듭니다. **LLM을 부르지 않고**, Python 3.12 표준 라이브러리만 씁니다. 다른 프로젝트에서는 `.py` 파일 두 개와 `data/`의 설정 다섯 개를 복사해 쓰면 됩니다.
+공개 GitHub 저장소에서 언어, 라이브러리, 아키텍처·배포·DB 후보를 뽑고 사람이 정한 값과 합쳐 그래프용 JSON으로 만듭니다. **LLM을 부르지 않고**, Python 3.12 표준 라이브러리만 씁니다. 다른 프로젝트에서는 `.py` 파일 두 개와 `data/`의 설정 여섯 개를 복사해 쓰면 됩니다.
 
 | 도구 | 하는 일 | 네트워크 |
 | --- | --- | --- |
@@ -21,17 +21,18 @@ uv run python tools/extract_relations.py
 정상이면 이렇게 나옵니다.
 ```text
 v0 Language 10  Library 44  Repo 23  노드 77  USES_LANGUAGE 66  DEPENDS_ON 80  관계 146
-v1 Architecture 8  …  Repo 23  Service 13  Tech 40  노드 124  …  관계 262
-v1 상세 Document 71  Feature 45  File 120  Implementation 79  노드 315  …  관계 396
+v1 Architecture 8  …  Repo 23  Service 13  Tech 40  노드 144  …  관계 425
+v1 상세 Document 70  Feature 45  File 120  Implementation 79  노드 314  …  관계 395
 ```
 `확인 필요:`로 시작하는 줄이 나오면 이름표에 없는 패키지, 깨진 의존성 파일, 확인하지 않은 값이 있다는 뜻입니다.
 
 ## 설정 파일
 | 파일 | 내용 | 누가 고치나 |
 | --- | --- | --- |
-| `data/repos.json` | 계정, 저장소 허용 목록, 고정할 커밋(`sha`) | 사람 |
+| `data/repos.json` | 계정, 저장소 허용 목록, 고정할 커밋(`sha`), 저장하지 않을 경로(`hide`, 정규식) | 사람 |
 | `data/tech_names.json` | 합칠 패키지 이름(`tech`), 서비스로 볼 패키지(`service`), 뺄 패키지(`skip`) | 사람 |
 | `data/profiles.json` | 아키텍처, 도메인, 서비스, 평가지표, 배포, DB, Agent·3D 여부와 근거 파일. `confirmed_fields`에는 확인받은 항목만, `service_kinds`에는 서비스의 종류를 적음 | 사람 |
+| `data/doc_kinds.json` | 파일 이름으로 문서 종류를 가르는 규칙. 위에서부터 처음 맞는 종류에 넣음 | 사람 |
 | `data/aliases.json` | 노드의 별칭. 기술의 패키지 이름은 저절로 들어감 | 사람 |
 | `data/implementations.json` | 구현 사례: 기능, 한 줄 설명, 한계, 파일, 이유를 적은 문서, 먼저 볼 곳 | 사람 |
 | `data/candidates.json` | 코드가 짐작한 값과 근거. 그래프에는 들어가지 않음 | 도구 |

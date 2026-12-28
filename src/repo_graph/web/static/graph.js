@@ -14,6 +14,7 @@
  * 2026-12-28  eple  처음 작성 — 켜고 끄기와 안내 칸
  * 2026-12-28  eple  저장소 23개에 맞게 다시 씀 — 종류별 거르기, 이웃 강조, 사이트 화면
  * 2026-12-28  eple  전체 선택·해제, 이름 복사, 모든 노드에 안내 칸, 상세 보기를 단추 모양으로
+ * 2026-12-28  eple  이어진 프로젝트를 누를 수 있는 태그로, 단추 간격 정리
  */
 (async () => {
   const root = document.getElementById("graph");
@@ -109,12 +110,12 @@
   const canvas = make("div", { id: "mynetwork" });
   const title = make("h2");
   const body = make("div");
-  const more = make("a", { href: "#", className: "go", textContent: "구현 상세 보기 (세부 그래프) →" });
+  const more = make("a", { href: "#", className: "go" });
   const copier = make("button", { type: "button", textContent: "이름 복사" });
   const copied = make("p", { className: "copied" });
   copied.setAttribute("role", "status");
   const closer = make("button", { type: "button", textContent: "닫기" });
-  const card = make("aside", { id: "card", hidden: true }, title, body, more, copier, closer, copied);
+  const card = make("aside", { id: "card", hidden: true }, title, body, more, make("div", { className: "acts" }, copier, closer), copied);
   card.setAttribute("aria-live", "polite");
   root.replaceChildren(bar, legend, make("p", { className: "note", textContent: data.note, hidden: !data.note }),
     make("div", { className: "stage" }, canvas, card));
@@ -259,8 +260,18 @@
 
   // 서버가 준 안내가 없는 노드(도메인, 언어, 파일 등)는 종류와 이어진 프로젝트만 보여 준다
   const plainCard = (n) => {
-    const users = [...new Set(data.edges.filter((e) => e.to === n.id).map((e) => byId.get(e.from).label))].sort();
-    return { title: n.name, lines: [data.kinds[n.kind].label, ...(users.length ? [`이어진 곳 ${users.length}: ${users.join(", ")}`] : [])] };
+    const users = [...new Set(data.edges.filter((e) => e.to === n.id).map((e) => e.from))].sort();
+    return { title: n.name, chips: users, lines: [data.kinds[n.kind].label, ...(users.length ? [`이어진 곳 ${users.length}곳`] : [])] };
+  };
+
+  // 이어진 노드를 태그로 보여 준다. 이 화면에 있으면 눌러서 옮겨 가고, 잘려서 없으면 글자만 둔다
+  const chip = (id) => {
+    const node = byId.get(id);
+    if (!node) return make("span", { className: "chip", textContent: id.slice(id.indexOf(":") + 1) });
+    return make("button", { type: "button", className: "chip", textContent: node.label, onclick: () => {
+      select(id);
+      closer.focus({ preventScroll: true }); // 누른 태그가 사라지므로 초점을 안내 칸 안에 남긴다
+    } });
   };
 
   const select = (id) => {
@@ -271,9 +282,12 @@
     if (chooser) chooser.value = projects.some((n) => n.id === focus) ? focus : "";
     if (info) {
       title.textContent = info.title;
-      body.replaceChildren(...info.lines.map((text) => make("p", { textContent: text })));
+      body.replaceChildren(...info.lines.map((text) => make("p", { textContent: text })),
+        ...(info.chips?.length ? [make("div", { className: "chips" }, ...info.chips.map(chip))] : []));
+      card.scrollTop = 0;
       more.hidden = !info.href;
       if (info.href) more.setAttribute("href", info.href);
+      more.textContent = info.go ?? "자세히 보기 →";
     }
     redraw();
   };

@@ -71,7 +71,8 @@
     },
     {
       "name": "pack-flow",
-      "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf"
+      "sha": "441303a730b7c890f47bb3c06c0baca4612aeaaf",
+      "hide": "^docs/records/((ai-cases|ai-usage|retrospective|review)-(?!eple)[^/]+|[^/]+-llm-poc)\\.md$"
     },
     {
       "name": "pair-programming",

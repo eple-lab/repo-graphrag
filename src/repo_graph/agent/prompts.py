@@ -7,6 +7,7 @@
 2026-12-28  eple  전후 비교가 공정하도록 DEPENDS_ON과 USES_TECH의 설명을 같게
 2026-12-28  eple  언어는 직접 물었을 때만 연결에 쓰게 함(전후 모두)
 2026-12-28  eple  경량 에이전트 설명 추가
+2026-12-28  eple  문서 종류 설명 추가
 """
 
 from __future__ import annotations
@@ -25,6 +26,7 @@ MEANING = {
     "DEPENDS_ON": "프로젝트가 쓰는 기술, 라이브러리, 프레임워크, SDK",
     "USES_TECH": "프로젝트가 쓰는 기술, 라이브러리, 프레임워크, SDK",
     "USES_HELPER": "설정이나 실행을 돕는 보조 패키지. 값: {values}",
+    "HAS_DOC": "저장소에 있는 문서 종류. 목업과 PoC도 여기서 찾는다. 두 프로젝트를 이을 때는 문서를 직접 물었을 때만 쓴다. 값: {values}",
     "HAS_ARCHITECTURE": "구조. 값: {values}",
     "IN_DOMAIN": "도메인, 주제. 값: {values}",
     "INTEGRATES_WITH": "이어 쓰는 외부 서비스(로그인, 클라우드 DB, 메신저 등). 값: {values}",

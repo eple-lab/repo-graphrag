@@ -918,8 +918,7 @@
         "src/lib/llm.ts"
       ],
       "docs": [
-        "docs/02-decisions.md",
-        "docs/records/skygaul-llm-poc.md"
+        "docs/02-decisions.md"
       ],
       "first_choice": null
     },

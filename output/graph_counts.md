@@ -12,14 +12,16 @@
 | Architecture | 0 | 8 | +8 |
 | Database | 0 | 2 | +2 |
 | Deployment | 0 | 3 | +3 |
+| DocKind | 0 | 20 | +20 |
 | Domain | 0 | 10 | +10 |
 | Helper | 0 | 6 | +6 |
 | Metric | 0 | 9 | +9 |
 | Service | 0 | 13 | +13 |
 | Tech | 0 | 40 | +40 |
-| **노드 합계** | **77** | **124** | **+47** |
+| **노드 합계** | **77** | **144** | **+67** |
 | USES_LANGUAGE | 66 | 66 | +0 |
 | DEPENDS_ON | 80 | 0 | -80 |
+| HAS_DOC | 0 | 163 | +163 |
 | HAS_ARCHITECTURE | 0 | 28 | +28 |
 | IN_DOMAIN | 0 | 23 | +23 |
 | INTEGRATES_WITH | 0 | 22 | +22 |
@@ -28,7 +30,7 @@
 | USES_TECH | 0 | 71 | +71 |
 | USES_HELPER | 0 | 9 | +9 |
 | USES_DATABASE | 0 | 5 | +5 |
-| **관계 합계** | **146** | **262** | **+116** |
+| **관계 합계** | **146** | **425** | **+279** |
 
 ## v1 상세 층
 
@@ -37,8 +39,8 @@
 | Implementation | 79 |
 | Feature | 45 |
 | File | 120 |
-| Document | 71 |
+| Document | 70 |
 | HAS_IMPLEMENTATION | 79 |
 | IMPLEMENTS | 79 |
 | LOCATED_IN | 146 |
-| EXPLAINED_BY | 92 |
+| EXPLAINED_BY | 91 |

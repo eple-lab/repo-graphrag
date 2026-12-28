@@ -15,11 +15,12 @@
  * 2026-12-28  eple  언어와 보조 도구 묶음 추가
  * 2026-12-28  eple  경량 에이전트·팀 프로젝트 표시, 도메인 거르기, 기능 더 보기, 그래프로 보기
  * 2026-12-28  eple  언제든 처음 화면으로 돌아가는 "한눈에 보기" 추가
+ * 2026-12-28  eple  문서 종류(목업, PoC 포함)와 파일 링크, 저장소 생성일 추가
  */
 const KIND = { Repo: '프로젝트', Implementation: '구현 사례', Feature: '기능', Tech: '기술', Architecture: '아키텍처', Domain: '도메인',
   Service: '외부 서비스', Metric: '평가지표', Deployment: '배포', Database: 'DB', Language: '언어',
-  Helper: '보조 도구', File: '파일', Document: '이유를 적은 문서' }
-const GROUPS = ['Implementation', 'Tech', 'Architecture', 'Domain', 'Service', 'Database', 'Deployment', 'Metric', 'Language', 'Helper']
+  Helper: '보조 도구', DocKind: '문서·목업·PoC', File: '파일', Document: '이유를 적은 문서' }
+const GROUPS = ['Implementation', 'DocKind', 'Tech', 'Architecture', 'Domain', 'Service', 'Database', 'Deployment', 'Metric', 'Language', 'Helper']
 const $ = (id) => document.getElementById(id)
 const key = (type, name) => `${type}:${name}`
 const nodes = new Map()
@@ -42,6 +43,13 @@ const repoOf = (n) => n.name.split(n.type === 'Implementation' ? ' · ' : '/')[0
 function link(n, text) {
   const safe = typeof n.url === 'string' && n.url.startsWith('https://github.com/')
   return safe ? el('a', { href: n.url, target: '_blank', rel: 'noopener noreferrer', textContent: text }) : el('span', { textContent: text })
+}
+
+/** 프로젝트에 있는 그 종류의 파일들. 커밋을 고정한 GitHub 주소로 잇는다. */
+function docFiles(repo, kind) {
+  const files = edges.find((e) => e.from === repo.id && e.to === kind.id)?.files ?? []
+  const path = (f) => f.split('/').map(encodeURIComponent).join('/')
+  return files.map((f) => ({ name: `${repo.name}/${f}`, type: 'File', url: `${repo.url}/blob/${repo.sha}/${path(f)}` }))
 }
 
 function tag(n, text = shortName(n)) {
@@ -78,7 +86,8 @@ function repoBranch(repo) {
   return branch(repo.name, repo.id, () => GROUPS.filter((type) => out(repo.id, type).length).map((type) => {
     const items = out(repo.id, type)
     const group = branch(`${KIND[type]} ${items.length}`, null, () => items.map((n) => branch(shortName(n), n.id,
-      type === 'Implementation' ? () => [...out(n.id, 'File'), ...out(n.id, 'Document')].map((f) => branch(shortName(f), f.id)) : null,
+      type === 'Implementation' ? () => [...out(n.id, 'File'), ...out(n.id, 'Document')].map((f) => branch(shortName(f), f.id))
+        : type === 'DocKind' ? () => docFiles(repo, n).map((f) => el('li', { className: 'doc' }, link(f, shortName(f)))) : null,
       type === 'Implementation' ? teamBadge(n) : null)))
     if (type === 'Implementation') group.open(true)
     return group
@@ -128,13 +137,13 @@ const VIEWS = {
   Repo: (n) => [
     el('p', {}, link(n, 'GitHub에서 보기'),
       el('a', { className: 'detail-link', href: `/graph/${encodeURIComponent(n.name)}`, textContent: '그래프로 보기' })),
-    el('p', {}, `${AGENT[agentOf(n)] ?? '에이전트 확인하지 않음'} · 3D ${yesNo(n.uses_3d)} · 주요 언어 ${n.main_language ?? '확인하지 않음'}`, teamBadge(n)),
+    el('p', {}, `${AGENT[agentOf(n)] ?? '에이전트 확인하지 않음'} · 3D ${yesNo(n.uses_3d)} · 주요 언어 ${n.main_language ?? '확인하지 않음'}${n.created ? ` · 저장소 생성일 ${n.created}` : ''}`, teamBadge(n)),
     ...GROUPS.flatMap((type) => {
       const items = out(n.id, type)
       const empty = n.absent.includes(type) ? '없음' : '확인하지 않음'
-      if (!items.length && ['Tech', 'Implementation', 'Language', 'Helper'].includes(type)) return []
+      if (!items.length && ['DocKind', 'Tech', 'Implementation', 'Language', 'Helper'].includes(type)) return []
       return [el('h3', { textContent: KIND[type] }), items.length
-        ? el('div', { className: 'tags' }, ...items.map((x) => tag(x, x.kind ? `${x.name} · ${x.kind}` : shortName(x))))
+        ? el('div', { className: 'tags' }, ...items.map((x) => tag(x, x.kind ? `${x.name} · ${x.kind}` : type === 'DocKind' ? `${x.name} · ${docFiles(n, x).length}` : shortName(x))))
         : el('p', { className: 'muted', textContent: empty })]
     })],
   Implementation: (n) => {
@@ -145,6 +154,9 @@ const VIEWS = {
       others.length ? el('h3', { textContent: '같은 기능을 만든 다른 프로젝트' }) : null,
       others.length ? el('div', { className: 'tags' }, ...others.map((x) => tag(x, repoOf(x) + (x.first_choice ? ' · 먼저 볼 곳' : '')))) : null]
   },
+  DocKind: (n) => [el('p', { className: 'muted', textContent: '파일 이름으로 가른 것이라, 이름이 다른 문서는 빠졌을 수 있어요.' }),
+    ...into(n.id).map((repo) => el('div', { className: 'case' }, el('h3', {}, tag(repo), teamBadge(repo)),
+      el('ul', { className: 'files' }, ...docFiles(repo, n).map((f) => el('li', {}, link(f, shortName(f)))))))],
   Feature: (n) => into(n.id).sort((a, b) => Number(b.first_choice === true) - Number(a.first_choice === true)).map((x) =>
     el('div', { className: 'case' }, el('h3', {}, tag(x, repoOf(x)), x.first_choice ? el('span', { className: 'first', textContent: '  먼저 볼 곳' }) : null, teamBadge(x)), ...caseBody(x))),
   File: (n) => [el('p', {}, link(n, 'GitHub에서 열기')), el('h3', { textContent: '이 파일이 나오는 구현 사례' }),
@@ -221,7 +233,7 @@ async function start() {
     if (!res.ok) throw new Error('graph')
     const data = await res.json()
     for (const n of data.nodes) nodes.set(key(n.type, n.name), { ...n, id: key(n.type, n.name) })
-    edges = data.edges.map((e) => ({ from: key(...e.h), to: key(...e.t), rel: e.r }))
+    edges = data.edges.map((e) => ({ from: key(...e.h), to: key(...e.t), rel: e.r, files: e.files }))
     $('go-check').hidden = data.check !== true
   } catch {
     $('count').textContent = '그래프를 불러오지 못했어요. 새로고침해 주세요.'
