@@ -3720,7 +3720,7 @@
           "path": "index.html",
           "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -3734,7 +3734,7 @@
           "path": "index.html",
           "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -3748,7 +3748,7 @@
           "path": "notebook/room3d.ipynb",
           "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -3762,7 +3762,7 @@
           "path": "notebook/room3d.ipynb",
           "sha": "c5429b8e2bed0042dc0f001d505e1373b0b86727"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -4534,7 +4534,7 @@
           "path": "fireflies/index.html",
           "sha": "5ee9d8d6a94b1a4dadf9b3436255500edb524a8a"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -4855,7 +4855,7 @@
           "path": "notebooks/ocr_table_colab.ipynb",
           "sha": "02fbcd757289a7928d11333fa067b458ee377781"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -4869,7 +4869,7 @@
           "path": "notebooks/ocr_table_colab.ipynb",
           "sha": "02fbcd757289a7928d11333fa067b458ee377781"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -5242,7 +5242,7 @@
           "path": "pose_tool.ipynb",
           "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -5256,7 +5256,7 @@
           "path": "pose_tool.ipynb",
           "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -5270,7 +5270,7 @@
           "path": "pose_tool.ipynb",
           "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {
@@ -5284,7 +5284,7 @@
           "path": "pose_tool.ipynb",
           "sha": "eb22d396709de452b09b5d180c3ace30d09af877"
         },
-        "method": "proposed",
+        "method": "confirmed",
         "packages": []
       },
       {

@@ -6,7 +6,8 @@
     "metric",
     "deployment",
     "database",
-    "implementation"
+    "implementation",
+    "tech"
   ],
   "vocabulary": {
     "architecture": [
