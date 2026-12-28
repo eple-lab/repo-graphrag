@@ -356,7 +356,7 @@
       home = network.getPositions();
       redraw(); // 감춘 노드가 보이지 않게 밀고 당기지 않도록 먼저 뺀다
       // 자리를 잡을 때의 힘을 그대로 쓰면 1초에 천 점 넘게 튄다. 눈으로 따라갈 수 있게 빠르기를 묶고 더 빨리 가라앉힌다
-      network.setOptions({ physics: { enabled: true, maxVelocity: 5, minVelocity: 0.1, timestep: 0.2, adaptiveTimestep: false,
+      network.setOptions({ physics: { enabled: true, maxVelocity: 1.7, minVelocity: 0.05, timestep: 0.2, adaptiveTimestep: false,
         forceAtlas2Based: { damping: 0.9, avoidOverlap: 0.2 } } });
       network.startSimulation();
     } else {
